@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ko">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>우리WON모바일</title>
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+        <link rel="stylesheet" href="css/s4_selector03.css">
+    </head>
+    <body>
+        <header class="header"></header>
+
+        <!-- 플로팅 메뉴 (체크박스 + label로 열고 닫음, JS 없음) -->
+        <input type="checkbox" id="floatingManuToggle" class="floatingManu__toggle">
+
+        <div class="floatingManu">
+            <div class="floatingManu__bubble">AI챗봇에게 물어보세요!</div>
+            <label for="floatingManuToggle" class="floatingManu__button">
+                <span class="floatingManu__buttonAi">AI</span>
+                <span class="floatingManu__buttonText">챗봇</span>
+            </label>
+        </div>
+
+        <div class="floatingManu__popup">
+            <div class="floatingManu__head">
+                <div>
+                    <p class="floatingManu__title">AI챗봇과 대화중</p>
+                    <p class="floatingManu__date">2026.12.22</p>
+                </div>
+                <label for="floatingManuToggle" class="floatingManu__close">✕</label>
+            </div>
+
+            <div class="floatingManu__body">
+                <div class="floatingManu__greeting">
+                    <p>고객님, 안녕하세요!</p>
+                    <p>궁금한 내용을 챗봇에게 말씀해주세요.</p>
+                </div>
+
+                <ul class="floatingManu__tabs">
+                    <li><button type="button">가입/번호이동</button></li>
+                    <li><button type="button">요금납부</button></li>
+                    <li><button type="button">유심관리</button></li>
+                    <li><button type="button">로밍</button></li>
+                    <li><button type="button">부가서비스</button></li>
+                    <li><button type="button">요금제</button></li>
+                    <li><button type="button">혜택</button></li>
+                </ul>
+
+                <section class="floatingManu__section">
+                    <h4>요즘 이 질문을 많이 해요.</h4>
+                    <ul class="floatingManu__list">
+                        <li>유심 구입 가능한가요?</li>
+                        <li>셀프 개통 방법 알려주세요!</li>
+                        <li>어떤 경우에 가입이 제한되나요?</li>
+                        <li>요금제를 추천해 주세요</li>
+                    </ul>
+                </section>
+
+                <div class="floatingManu__banner">우리WON모바일 제휴카드 혜택 이벤트 이미지</div>
+
+                <section class="floatingManu__section">
+                    <h4>진행중인 이벤트</h4>
+                    <p class="floatingManu__sub">가장 인기있는 요금제를 추천합니다!</p>
+                    <ul class="floatingManu__list">
+                        <li>우리WON청년드림 100GB+</li>
+                        <li>우리WON더블쿠폰LTE 71GB+</li>
+                        <li>우리WON더블쿠폰 LTE 100GB+</li>
+                        <li>우리WON청년드림 71GB+</li>
+                    </ul>
+                </section>
+
+                <section class="floatingManu__section floatingManu__notice">
+                    <h4>공지사항</h4>
+                    <p>가입/개통문의 증대로 고객센터 연결이 원활하지 않습니다.</p>
+                    <p>보다 나은 서비스 제공을 위해 최선을 다하겠습니다.</p>
+                    <span class="floatingManu__time">15:55</span>
+                </section>
+            </div>
+
+            <div class="floatingManu__inputBar">
+                <input type="text" class="floatingManu__input" placeholder="메시지를 입력해 주세요">
+            </div>
+        </div>
+    </body>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="js/s4_selector03.js"></script>
+</html>

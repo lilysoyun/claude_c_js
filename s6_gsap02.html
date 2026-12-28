@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ko">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>s6_gsap02 | GSAP 무한 카드 갤러리 (seamless loop · ScrollTrigger · Draggable)</title>
+        <link rel="stylesheet" href="css/s6_gsap02.css">
+    </head>
+    <body>
+        <!-- 스크롤 · 버튼 · 드래그로 넘기는 무한 카드 갤러리 -->
+        <div class="gallery">
+            <ul class="cards">
+                <li></li>
+                <li></li>
+                <li></li>
+                <li></li>
+                <li></li>
+                <li></li>
+                <li></li>
+                <li></li>
+                <li></li>
+                <li></li>
+                <li></li>
+                <li></li>
+                <li></li>
+                <li></li>
+            </ul>
+            <div class="actions">
+                <button type="button" class="prev">Prev</button>
+                <button type="button" class="next">Next</button>
+            </div>
+        </div>
+        <div class="drag-proxy"></div>
+    </body>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/Draggable.min.js"></script>
+    <script src="js/s6_gsap02.js"></script>
+</html>

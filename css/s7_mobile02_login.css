@@ -1,0 +1,181 @@
+/* s7_mobile02_login | 로그인 */
+
+/* 헤더 검색 아이콘 링크 */
+.icon-link {
+    color: #1B1616;
+}
+
+/* 이미지 영역 */
+.login-hero {
+    height: 240px;
+    background: #9ABAD7;
+}
+
+/* 폼 */
+.form-section {
+    padding: 40px 10px 0;
+}
+
+.form-title {
+    margin: 0;
+    font-size: 40px;
+    line-height: 1;
+    font-weight: 900;
+}
+
+.form-lead {
+    margin: 16px 0 0;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.fields {
+    margin-top: 30px;
+    border-top: 1px solid #1B1616;
+}
+
+.field {
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid #1B1616;
+}
+
+.field__label {
+    flex: none;
+    width: 104px;
+    padding-left: 10px;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.field__input {
+    flex: 1;
+    min-width: 0;
+    height: 60px;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 16px;
+    color: #1B1616;
+}
+
+.field__input[aria-invalid="true"] {
+    color: #B3261E;
+}
+
+.field__toggle {
+    flex: none;
+    width: 56px;
+    height: 44px;
+    border: 0;
+    background: none;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    cursor: pointer;
+}
+
+.form-error {
+    margin: 12px 10px 0;
+    font-size: 14px;
+    font-weight: 700;
+    color: #B3261E;
+}
+
+.keep {
+    margin: 8px 0 14px;
+    padding: 0 10px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.keep input {
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    accent-color: #1B1616;
+}
+
+.primary-btn--block {
+    width: 100%;
+}
+
+.form-links {
+    margin-top: 10px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.form-links button {
+    height: 48px;
+    border: 0;
+    background: none;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.form-links .is-strong {
+    font-weight: 800;
+}
+
+/* 다른 방법으로 로그인 */
+.other {
+    padding: 60px 10px 84px;
+}
+
+.other__title {
+    margin: 0 0 18px;
+    font-size: 23px;
+    font-weight: 900;
+}
+
+.other__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-top: 1px solid #1B1616;
+}
+
+.other__btn {
+    height: 56px;
+    border: 0;
+    border-bottom: 1px solid #1B1616;
+    background: none;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.other__btn--left {
+    border-right: 1px solid #1B1616;
+}
+
+.other__btn--full {
+    grid-column: 1 / -1;
+    padding: 0 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* 로그인 완료 */
+.welcome {
+    padding: 40px 10px 84px;
+}
+
+.welcome__title {
+    margin: 0;
+    font-size: 40px;
+    line-height: 1;
+    font-weight: 900;
+}
+
+.welcome__text {
+    margin: 16px 0 30px;
+    font-size: 15px;
+    line-height: 1.6;
+}

@@ -1,0 +1,545 @@
+/* 검색 오버레이: 헤더 아래 영역을 50% 어둡게 */
+.search-overlay {
+    display: none;
+    position: fixed;
+    top: 64px;
+    left: 0;
+    width: 100%;
+    height: calc(100% - 64px);
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 998;
+}
+
+.search-overlay.is-open {
+    display: block;
+}
+
+/* 검색창: 헤더 바로 아래 위치 (우리WON모바일 검색 레이아웃 참고) */
+.search-panel {
+    display: none;
+    position: fixed;
+    top: 64px;
+    left: 0;
+    width: 100%;
+    box-sizing: border-box;
+    max-height: calc(100vh - 64px);
+    overflow-y: auto;
+    padding: 24px 16px 32px;
+    background-color: #ffffff;
+    z-index: 999;
+}
+
+.search-panel.is-open {
+    display: block;
+}
+
+/* 검색 입력 행 */
+.search-form {
+    position: relative;
+    display: flex;
+    align-items: center;
+    max-width: 480px;
+    margin: 0 auto;
+}
+
+/* 돋보기 아이콘 (우측 입력창 안) */
+.search-form::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: 16px;
+    width: 20px;
+    height: 20px;
+    transform: translateY(-50%);
+    background: url("../assets/free-icon-magnifier-2319177.png") center / contain no-repeat;
+    pointer-events: none;
+}
+
+.search-input {
+    flex: 1;
+    box-sizing: border-box;
+    width: 100%;
+    height: 48px;
+    padding: 0 48px 0 16px;
+    font-size: 16px;
+    color: #343a40;
+    background-color: #f3f4f6;
+    border: none;
+    border-radius: 8px;
+    outline: none;
+}
+
+.search-input::placeholder {
+    color: #888888;
+}
+
+.search-input:focus {
+    box-shadow: 0 0 0 2px #2589f4;
+}
+
+/* 닫기 버튼 (입력창 우측 바깥) */
+.search-close {
+    position: absolute;
+    top: 50%;
+    right: -56px;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    font-size: 20px;
+    line-height: 1;
+    color: #212528;
+    background: none;
+    border: none;
+    cursor: pointer;
+    transform: translateY(-50%);
+}
+
+/* 검색창 하단 내용 카드 */
+.search-body {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    box-sizing: border-box;
+    max-width: 480px;
+    margin: 16px auto 0;
+    padding: 24px;
+    background-color: #ffffff;
+    border: 1px solid #e5e5e5;
+    border-radius: 12px;
+}
+
+/* 중복 안내 문구는 입력창 placeholder로 대체 */
+.search-hint {
+    display: none;
+}
+
+.search-section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.search-section-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    color: #212528;
+}
+
+.search-autosave {
+    padding: 0;
+    font-size: 14px;
+    font-weight: 500;
+    color: #6d747b;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.search-note {
+    font-size: 13px;
+    color: rgba(12, 23, 35, 0.6);
+}
+
+.search-empty {
+    margin: 16px 0 0;
+    font-size: 15px;
+    color: #6d747b;
+}
+
+/* 인기 검색어: 세로 우선 2열 */
+.search-popular-list {
+    display: grid;
+    grid-template-rows: repeat(3, auto);
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    gap: 12px 16px;
+    margin: 16px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.search-popular-item {
+    display: flex;
+    align-items: center;
+    font-size: 14px;
+    color: #343a40;
+}
+
+.search-rank {
+    margin: 0 12px 0 10px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #2589f4;
+}
+
+/* 추천 검색어 칩 */
+.search-chip-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+.search-chip {
+    padding: 8px 12px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #2589f4;
+    background-color: #eaf4ff;
+    border: none;
+    border-radius: 16px;
+    cursor: pointer;
+}
+
+/* 챗봇 버튼 */
+.search-chatbot {
+    position: relative;
+    box-sizing: border-box;
+    width: 100%;
+    height: 48px;
+    padding: 0 44px 0 20px;
+    font-size: 14px;
+    font-weight: 700;
+    text-align: left;
+    color: #2589f4;
+    background-color: #ffffff;
+    border: none;
+    border-radius: 24px;
+    box-shadow: 0 3px 12px rgba(0, 45, 125, 0.16);
+    cursor: pointer;
+}
+
+.search-chatbot::after {
+    content: "›";
+    position: absolute;
+    top: 50%;
+    right: 20px;
+    font-size: 20px;
+    color: #2589f4;
+    transform: translateY(-50%);
+}
+
+/* 플로팅 메뉴 (체크박스 토글, JS 없이 동작) */
+.floatingManu__toggle {
+    position: fixed;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.floatingManu {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 1000;
+}
+
+/* AI 챗봇 말풍선 (버튼 위쪽) */
+.floatingManu__bubble {
+    position: absolute;
+    right: 0;
+    bottom: 80px;
+    box-sizing: border-box;
+    padding: 10px 16px;
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+    color: #ffffff;
+    background: linear-gradient(135deg, #5b7cf7 0%, #3a6ff0 100%);
+    border-radius: 18px;
+    box-shadow: 0 4px 12px rgba(0, 45, 125, 0.25);
+}
+
+/* 말풍선 꼬리 */
+.floatingManu__bubble::after {
+    content: "";
+    position: absolute;
+    right: 28px;
+    bottom: -6px;
+    width: 12px;
+    height: 12px;
+    background: #3a6ff0;
+    transform: rotate(45deg);
+}
+
+/* AI 챗봇 버튼 */
+.floatingManu__button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 64px;
+    height: 64px;
+    color: #ffffff;
+    text-align: center;
+    line-height: 1.1;
+    background: linear-gradient(135deg, #8a4dff 0%, #4a7cf7 100%);
+    border-radius: 50%;
+    box-shadow: 0 6px 18px rgba(74, 90, 220, 0.4);
+    cursor: pointer;
+}
+
+.floatingManu__buttonAi {
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.floatingManu__buttonText {
+    font-size: 12px;
+    font-weight: 500;
+}
+
+/* 팝업창 */
+.floatingManu__popup {
+    display: none;
+    position: fixed;
+    right: 24px;
+    bottom: 104px;
+    z-index: 1001;
+    flex-direction: column;
+    box-sizing: border-box;
+    width: 360px;
+    max-height: calc(100vh - 120px);
+    overflow: hidden;
+    background-color: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.18);
+}
+
+.floatingManu__toggle:checked ~ .floatingManu__popup {
+    display: flex;
+}
+
+.floatingManu__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    color: #ffffff;
+    background-color: #2589f4;
+}
+
+.floatingManu__title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.floatingManu__date {
+    margin: 4px 0 0;
+    font-size: 12px;
+    opacity: 0.85;
+}
+
+.floatingManu__close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    font-size: 18px;
+    color: #ffffff;
+    cursor: pointer;
+}
+
+.floatingManu__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 16px;
+    padding: 20px;
+    overflow-y: auto;
+    background-color: #f5f7fa;
+}
+
+.floatingManu__body > * {
+    flex-shrink: 0;
+}
+
+.floatingManu__greeting {
+    padding: 14px 16px;
+    font-size: 14px;
+    color: #343a40;
+    background-color: #ffffff;
+    border-radius: 12px 12px 12px 0;
+}
+
+.floatingManu__greeting p {
+    margin: 0;
+}
+
+.floatingManu__greeting p:first-child {
+    margin-bottom: 6px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #212528;
+}
+
+.floatingManu__tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.floatingManu__tabs button {
+    padding: 8px 12px;
+    font-size: 13px;
+    color: #343a40;
+    background-color: #ffffff;
+    border: 1px solid #e5e5e5;
+    border-radius: 16px;
+    cursor: pointer;
+}
+
+.floatingManu__section {
+    padding: 16px;
+    background-color: #ffffff;
+    border-radius: 12px;
+}
+
+.floatingManu__section h4 {
+    margin: 0 0 12px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #212528;
+}
+
+.floatingManu__sub {
+    margin: -6px 0 12px;
+    font-size: 13px;
+    color: #6d747b;
+}
+
+.floatingManu__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.floatingManu__list li {
+    padding: 10px 0;
+    font-size: 14px;
+    color: #343a40;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.floatingManu__list li:last-child {
+    border-bottom: none;
+}
+
+.floatingManu__banner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    height: 96px;
+    padding: 0 16px;
+    font-size: 13px;
+    color: #ffffff;
+    text-align: center;
+    background: linear-gradient(135deg, #4a90ff 0%, #2589f4 60%, #1a5fc4 100%);
+    border-radius: 12px;
+}
+
+.floatingManu__notice {
+    font-size: 13px;
+    color: #495057;
+}
+
+.floatingManu__notice p {
+    margin: 0 0 4px;
+    line-height: 1.5;
+}
+
+.floatingManu__time {
+    display: block;
+    margin-top: 8px;
+    font-size: 12px;
+    color: #adb5bd;
+    text-align: right;
+}
+
+/* 메인 배너 (Swiper, 792 x 379) */
+.main-banner {
+    --swiper-navigation-size: 16px;
+    --swiper-navigation-color: #ffffff;
+    position: relative;
+    margin: 0;
+    flex-shrink: 0;
+    box-sizing: border-box;
+    width: 792px;
+    height: 379px;
+    overflow: hidden;
+    border-radius: 8px;
+    color: #ffffff;
+}
+
+.main-banner__slide {
+    position: relative;
+    height: 100%;
+}
+
+.main-banner__image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: left center;
+}
+
+/* 하단 컨트롤 (이전 · 1 / N · 다음), 배너 하단 왼쪽 정렬 */
+.main-banner__controls {
+    position: absolute;
+    left: 20px;
+    bottom: 20px;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.main-banner .main-banner__prev,
+.main-banner .main-banner__next {
+    position: static;
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    padding: 0;
+    color: #ffffff;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.main-banner .main-banner__pagination.swiper-pagination-fraction {
+    position: static;
+    width: auto;
+    font-size: 12px;
+    line-height: 12px;
+    color: #ffffff;
+}
+
+.floatingManu__inputBar {
+    padding: 12px 16px;
+    background-color: #ffffff;
+    border-top: 1px solid #e5e5e5;
+}
+
+.floatingManu__input {
+    box-sizing: border-box;
+    width: 100%;
+    height: 42px;
+    padding: 0 16px;
+    font-size: 14px;
+    background-color: #f3f4f6;
+    border: none;
+    border-radius: 21px;
+    outline: none;
+}

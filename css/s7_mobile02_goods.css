@@ -1,0 +1,667 @@
+/* s7_mobile02_goods | 크리스마스 굿즈 (목록 · 상세 · 장바구니) */
+
+/* 헤더 장바구니 버튼 */
+.header__bag-btn {
+    height: 44px;
+    padding: 0 8px;
+    border: 0;
+    background: none;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+}
+
+.header__bag-count {
+    background: #1B1616;
+    color: #FCFAEE;
+    border-radius: 5px;
+    font-size: 12px;
+    line-height: 1.25;
+    font-weight: 800;
+    padding: 5px 8px;
+    white-space: nowrap;
+}
+
+/* 메뉴 버튼 (목록에서 카테고리로 이동) */
+.menu__link--btn,
+.menu__bottom-link--btn {
+    border: 0;
+    background: none;
+    cursor: pointer;
+    text-align: left;
+    padding: 0;
+}
+
+.menu__link--btn {
+    min-height: 58px;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.menu__bottom-link--btn {
+    display: grid;
+    place-items: center;
+    font-size: 16px;
+    font-weight: 800;
+}
+
+/* 히어로 */
+.goods-hero {
+    position: relative;
+    height: 380px;
+    background: #F08A9C;
+    overflow: hidden;
+}
+
+.goods-hero__title {
+    position: absolute;
+    left: 10px;
+    top: 22px;
+    margin: 0;
+    font-size: 40px;
+    line-height: 1;
+    font-weight: 900;
+}
+
+/* 검색 */
+.search {
+    padding: 0 10px;
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid #1B1616;
+}
+
+.search__label {
+    padding-right: 14px;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.search__input {
+    flex: 1;
+    min-width: 0;
+    height: 52px;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 16px;
+    color: #1B1616;
+}
+
+/* 분류 · 자리 */
+.list {
+    padding-top: 26px;
+}
+
+.scroll-x {
+    overflow-x: auto;
+}
+
+.cat-row {
+    display: flex;
+    gap: 22px;
+    padding: 0 10px;
+    width: max-content;
+}
+
+.cat-btn {
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    font-size: 15px;
+    font-weight: 400;
+    white-space: nowrap;
+    cursor: pointer;
+    text-underline-offset: 6px;
+}
+
+.cat-btn.is-on {
+    font-weight: 800;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+}
+
+.place-row {
+    display: flex;
+    gap: 6px;
+    padding: 4px 10px 12px;
+    width: max-content;
+}
+
+.place-chip {
+    height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+}
+
+.place-chip span {
+    display: inline-flex;
+    align-items: center;
+    height: 34px;
+    padding: 0 13px;
+    border-radius: 17px;
+    background: #EFECDF;
+    color: #1B1616;
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.place-chip.is-on span {
+    background: #1B1616;
+    color: #FCFAEE;
+}
+
+/* 툴바 */
+.toolbar {
+    height: 56px;
+    padding: 0 4px 0 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #1B1616;
+}
+
+.toolbar__left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 14px;
+}
+
+.toolbar__count {
+    font-weight: 700;
+}
+
+.sort-select {
+    height: 44px;
+    border: 0;
+    background: none;
+    font: inherit;
+    color: #1B1616;
+    cursor: pointer;
+}
+
+.toolbar__views {
+    display: flex;
+}
+
+.view-btn {
+    opacity: 0.4;
+}
+
+.view-btn.is-on {
+    opacity: 1;
+}
+
+/* 상품 그리드 (두 줄) */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.card {
+    position: relative;
+    border-bottom: 1px solid #1B1616;
+}
+
+.card:nth-child(odd) {
+    border-right: 1px solid #1B1616;
+}
+
+.card__media {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: #F5F3E7;
+    cursor: pointer;
+}
+
+.card__media .thumb {
+    height: auto;
+    aspect-ratio: 480 / 504;
+}
+
+.card__info {
+    padding: 13px 10px 10px;
+}
+
+.card__name {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.4;
+    font-weight: 700;
+}
+
+.card__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 2px;
+}
+
+.card__price {
+    font-size: 16px;
+    font-weight: 800;
+}
+
+/* 상품 한 줄 보기 */
+.row-card {
+    position: relative;
+    display: flex;
+    border-bottom: 1px solid #1B1616;
+}
+
+.row-card__media {
+    flex: none;
+    width: 148px;
+    padding: 0;
+    border: 0;
+    border-right: 1px solid #1B1616;
+    background: #F5F3E7;
+    cursor: pointer;
+}
+
+.row-card__media .thumb {
+    height: 156px;
+}
+
+.row-card__body {
+    flex: 1;
+    min-width: 0;
+    padding: 14px 10px 10px 14px;
+    display: flex;
+    flex-direction: column;
+}
+
+.row-card__name {
+    margin: 0;
+    padding-right: 40px;
+    font-size: 16px;
+    line-height: 1.4;
+    font-weight: 700;
+}
+
+.row-card__desc {
+    margin: 4px 0 0;
+    padding-right: 36px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.row-card__body .card__row {
+    margin-top: auto;
+}
+
+/* 공통 썸네일 (이미지 준비 중) */
+.thumb {
+    display: block;
+    width: 100%;
+    height: 164px;
+    background: #F5F3E7;
+}
+
+.thumb--lg {
+    height: auto;
+    aspect-ratio: 480 / 504;
+}
+
+/* 찜 · 담기 */
+.like-btn {
+    position: absolute;
+    right: 2px;
+    top: 2px;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+}
+
+.add-btn {
+    min-width: 52px;
+    height: 44px;
+    padding: 0 10px;
+    border: 1px solid #1B1616;
+    background: transparent;
+    color: #1B1616;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.add-btn.is-in {
+    background: #1B1616;
+    color: #FCFAEE;
+}
+
+/* 빈 결과 */
+.empty {
+    padding: 72px 10px;
+    text-align: center;
+    border-bottom: 1px solid #1B1616;
+}
+
+.empty p {
+    margin: 0 0 18px;
+    font-size: 15px;
+}
+
+/* 페이지 */
+.pager {
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+    padding-top: 36px;
+}
+
+.pager__btn {
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 3px;
+    background: #EFECDF;
+    color: #1B1616;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.pager__btn.is-on {
+    background: #1B1616;
+    color: #FCFAEE;
+}
+
+/* 주문 전 안내 */
+.guide {
+    padding: 72px 10px 84px;
+}
+
+.guide__title {
+    margin: 0 0 18px;
+    font-size: 23px;
+    font-weight: 900;
+}
+
+.spec {
+    margin: 0;
+    border-top: 1px solid #1B1616;
+    font-size: 15px;
+}
+
+.spec__row {
+    display: grid;
+    grid-template-columns: 124px minmax(0, 1fr);
+    padding: 16px 10px;
+    border-bottom: 1px solid #1B1616;
+}
+
+.spec dt {
+    font-weight: 700;
+}
+
+.spec dd {
+    margin: 0;
+}
+
+.spec__row--qty,
+.spec__row--check {
+    align-items: center;
+    padding: 6px 10px;
+}
+
+/* 상세 */
+.detail {
+    padding-bottom: 84px;
+}
+
+.detail__media {
+    position: relative;
+    background: #F5F3E7;
+}
+
+.detail__media img,
+.detail__media .thumb {
+    display: block;
+    width: 100%;
+}
+
+.detail__back {
+    position: absolute;
+    left: 4px;
+    top: 4px;
+    background: none;
+}
+
+.detail__body {
+    padding: 36px 10px 0;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.tag {
+    display: inline-flex;
+    align-items: center;
+    height: 34px;
+    padding: 0 13px;
+    border-radius: 17px;
+    background: #EFECDF;
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.detail__name {
+    margin: 16px 0 0;
+    font-size: 26px;
+    line-height: 1.25;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+.detail__desc {
+    margin: 8px 0 0;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.detail__price {
+    margin: 18px 0 0;
+    font-size: 26px;
+    font-weight: 800;
+}
+
+.detail .spec {
+    margin-top: 30px;
+}
+
+.detail__actions {
+    margin-top: 34px;
+    display: flex;
+    gap: 10px;
+}
+
+.like-btn--box {
+    position: static;
+    flex: none;
+    width: 56px;
+    height: 56px;
+    border: 1px solid #1B1616;
+}
+
+.detail__actions .primary-btn {
+    flex: 1;
+}
+
+.added {
+    margin-top: 10px;
+    min-height: 56px;
+    padding: 0 6px 0 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #FBE443;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.added__btn {
+    height: 44px;
+    padding: 0 10px;
+    border: 0;
+    background: none;
+    font-size: 15px;
+    font-weight: 800;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    cursor: pointer;
+}
+
+/* 수량 · 체크 */
+.stepper {
+    display: flex;
+    align-items: center;
+}
+
+.stepper__btn {
+    width: 44px;
+    height: 44px;
+    border: 0;
+    background: none;
+    display: grid;
+    place-items: center;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.stepper__btn--first {
+    margin-left: -14px;
+}
+
+.stepper__num {
+    min-width: 28px;
+    text-align: center;
+    font-weight: 700;
+}
+
+.check {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+}
+
+.check input {
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    accent-color: #1B1616;
+}
+
+/* 장바구니 */
+.cart {
+    padding: 16px 0 84px;
+    min-height: 420px;
+}
+
+.cart__back {
+    margin-left: 4px;
+    background: none;
+}
+
+.cart__title {
+    margin: 26px 10px 24px;
+    font-size: 40px;
+    line-height: 1;
+    font-weight: 900;
+}
+
+.cart__empty {
+    padding: 0 10px;
+}
+
+.cart__empty p {
+    margin: 0 0 26px;
+    font-size: 15px;
+}
+
+.cart__lines {
+    border-top: 1px solid #1B1616;
+}
+
+.cart-line {
+    display: flex;
+    border-bottom: 1px solid #1B1616;
+}
+
+.cart-line__thumb {
+    flex: none;
+    width: 112px;
+    height: 118px;
+    border-right: 1px solid #1B1616;
+}
+
+.cart-line__body {
+    flex: 1;
+    min-width: 0;
+    padding: 12px 4px 4px 14px;
+    display: flex;
+    flex-direction: column;
+}
+
+.cart-line__name {
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.cart-line__note {
+    margin-top: 2px;
+    font-size: 13px;
+}
+
+.cart-line__foot {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.cart-line__price {
+    padding-right: 8px;
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.cart__summary {
+    padding: 26px 10px 0;
+}
+
+.cart__total {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.cart__total-price {
+    font-size: 26px;
+    font-weight: 800;
+}
+
+.cart__ship {
+    margin: 6px 0 26px;
+    font-size: 13px;
+}

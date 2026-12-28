@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ko">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>s6_gsap01_scroll | GSAP ScrollTrigger 종합 템플릿 (타임라인 · 스크롤 등장 · 카운터 · 고정 · 패럴럭스 · 클립 · 글자 스크럽 · batch · 가로 스크롤 · 스냅)</title>
+        <link rel="stylesheet" href="css/s6_gsap01_scroll.css">
+    </head>
+    <body>
+        <!-- 1. 타임라인 + 마우스 반응 버튼 -->
+        <header class="hero">
+            <p class="hero__eyebrow">1 · 타임라인 + 마우스 반응 버튼 (gsap.timeline · quickTo)</p>
+            <h1 class="hero__title">
+                <span class="hero__mask"><span class="hero__word">Move</span></span>
+                <span class="hero__mask"><span class="hero__word">with</span></span>
+                <span class="hero__mask"><span class="hero__word">GSAP</span></span>
+            </h1>
+            <p class="hero__text">타임라인으로 순서를 묶고, 마우스를 따라 움직이는 버튼을 담은 예시입니다. 아래로 스크롤하면 각 기능이 차례로 나타납니다.</p>
+            <button type="button" class="hero__button">더 보기</button>
+        </header>
+
+        <!-- 2. 스크롤 트리거 + stagger -->
+        <section class="cards-section">
+            <h2 class="section__title">2 · 스크롤 등장 (ScrollTrigger + stagger)</h2>
+            <ul class="cards">
+                <li class="card">
+                    <h3 class="card__title">타임라인</h3>
+                    <p class="card__text">여러 동작을 순서대로 묶고, 위치 값으로 겹침 시간을 조절합니다.</p>
+                </li>
+                <li class="card">
+                    <h3 class="card__title">스크롤 트리거</h3>
+                    <p class="card__text">요소가 화면의 정해진 위치에 닿을 때 애니메이션을 시작합니다.</p>
+                </li>
+                <li class="card">
+                    <h3 class="card__title">고정 스크롤</h3>
+                    <p class="card__text">섹션을 화면에 붙여 두고, 스크롤 양에 맞춰 진행 막대를 채웁니다.</p>
+                </li>
+            </ul>
+        </section>
+
+        <!-- 3. 숫자 카운터 -->
+        <section class="stats-section">
+            <h2 class="section__title">3 · 숫자 카운터 (onUpdate + ScrollTrigger once)</h2>
+            <ul class="stats">
+                <li class="stat">
+                    <p class="stat__number" data-value="120">120</p>
+                    <p class="stat__label">프로젝트</p>
+                </li>
+                <li class="stat">
+                    <p class="stat__number" data-value="5400">5,400</p>
+                    <p class="stat__label">방문 고객</p>
+                </li>
+                <li class="stat">
+                    <p class="stat__number" data-value="98">98</p>
+                    <p class="stat__label">만족도 (%)</p>
+                </li>
+            </ul>
+        </section>
+
+        <!-- 4. 고정 스크롤 (pin + scrub) -->
+        <h2 class="section__title section__title--pin">4 · 고정 스크롤 (pin + scrub 진행 막대)</h2>
+        <section class="pin-section">
+            <div class="pin">
+                <div class="pin__track">
+                    <div class="pin__bar"></div>
+                </div>
+                <div class="pin__panel">
+                    <p class="pin__step">STEP 01</p>
+                    <h2 class="pin__title">기획</h2>
+                </div>
+                <div class="pin__panel">
+                    <p class="pin__step">STEP 02</p>
+                    <h2 class="pin__title">제작</h2>
+                </div>
+                <div class="pin__panel">
+                    <p class="pin__step">STEP 03</p>
+                    <h2 class="pin__title">공개</h2>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. 패럴럭스 -->
+        <section class="para-section">
+            <h2 class="section__title">5 · 패럴럭스 (data-speed + scrub)</h2>
+            <div class="para-box">
+                <div class="para-box__shape" data-speed="0.8"></div>
+                <div class="para-box__ring" data-speed="-0.5"></div>
+                <p class="para-box__text" data-speed="0.3">요소마다 다른 속도로 움직여 깊이감을 줍니다.</p>
+            </div>
+        </section>
+
+        <!-- 6. 클립 패스 + 이미지 축소 -->
+        <section class="clip-section">
+            <h2 class="section__title">6 · 클립 패스 + 이미지 축소 (clipPath · scale scrub)</h2>
+            <div class="clip-frame">
+                <div class="clip-img"></div>
+            </div>
+            <p class="clip-caption">화면에 들어오면 사각형이 열리며 나타납니다.</p>
+        </section>
+
+        <!-- 7. 글자 스크럽 -->
+        <section class="scrub-section">
+            <h2 class="section__title">7 · 글자 스크럽 (timeline scrub + stagger)</h2>
+            <p class="scrub-text">스크롤을 내리는 속도에 맞춰 문장의 글자가 하나씩 또렷해집니다. 읽는 흐름을 손에 쥐듯이 천천히 보여 줄 수 있습니다.</p>
+        </section>
+
+        <!-- 8. batch -->
+        <section class="batch-section">
+            <h2 class="section__title">8 · 배치 (ScrollTrigger.batch)</h2>
+            <ul class="batch-grid">
+                <li class="batch-item">
+                    <h3 class="batch-item__title">카드 01</h3>
+                    <p class="batch-item__text">여러 요소를 묶어 한 번에 처리합니다.</p>
+                </li>
+                <li class="batch-item">
+                    <h3 class="batch-item__title">카드 02</h3>
+                    <p class="batch-item__text">화면에 들어온 묶음만 애니메이션합니다.</p>
+                </li>
+                <li class="batch-item">
+                    <h3 class="batch-item__title">카드 03</h3>
+                    <p class="batch-item__text">요소가 많아도 스크롤 이벤트 부담이 적습니다.</p>
+                </li>
+                <li class="batch-item">
+                    <h3 class="batch-item__title">카드 04</h3>
+                    <p class="batch-item__text">stagger로 순서를 나눠 등장시킵니다.</p>
+                </li>
+                <li class="batch-item">
+                    <h3 class="batch-item__title">카드 05</h3>
+                    <p class="batch-item__text">once 옵션으로 한 번만 재생할 수 있습니다.</p>
+                </li>
+                <li class="batch-item">
+                    <h3 class="batch-item__title">카드 06</h3>
+                    <p class="batch-item__text">목록형 페이지에 잘 맞는 방식입니다.</p>
+                </li>
+            </ul>
+        </section>
+
+        <!-- 9. 가로 스크롤 고정 -->
+        <h2 class="section__title section__title--pin">9 · 가로 스크롤 고정 (pin + containerAnimation + snap)</h2>
+        <section class="horizontal">
+            <div class="horizontal__progress">
+                <div class="horizontal__bar"></div>
+            </div>
+
+            <div class="horizontal__track">
+                <article class="panel panel--1">
+                    <div class="panel__visual">
+                        <span class="panel__num">01</span>
+                    </div>
+                    <h3 class="panel__title">발견</h3>
+                    <p class="panel__text">새로운 아이디어를 모으고 방향을 정합니다.</p>
+                </article>
+                <article class="panel panel--2">
+                    <div class="panel__visual">
+                        <span class="panel__num">02</span>
+                    </div>
+                    <h3 class="panel__title">설계</h3>
+                    <p class="panel__text">구조와 화면 흐름을 나눠서 그립니다.</p>
+                </article>
+                <article class="panel panel--3">
+                    <div class="panel__visual">
+                        <span class="panel__num">03</span>
+                    </div>
+                    <h3 class="panel__title">제작</h3>
+                    <p class="panel__text">디자인과 개발을 같은 속도로 진행합니다.</p>
+                </article>
+                <article class="panel panel--4">
+                    <div class="panel__visual">
+                        <span class="panel__num">04</span>
+                    </div>
+                    <h3 class="panel__title">검증</h3>
+                    <p class="panel__text">여러 기기에서 확인하고 고칩니다.</p>
+                </article>
+                <article class="panel panel--5">
+                    <div class="panel__visual">
+                        <span class="panel__num">05</span>
+                    </div>
+                    <h3 class="panel__title">공개</h3>
+                    <p class="panel__text">사용자에게 처음으로 보여 줍니다.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- 10. 스냅 섹션 + 상태 전환 -->
+        <h2 class="section__title section__title--pin">10 · 스냅 섹션 + 상태 전환 (snap · onToggle · toggleActions)</h2>
+        <div class="snap-wrap">
+            <nav class="dots-wrap" aria-label="스냅 섹션 이동">
+                <div class="dots">
+                    <a class="dots__link is-active" href="#s1" aria-label="섹션 1"></a>
+                    <a class="dots__link" href="#s2" aria-label="섹션 2"></a>
+                    <a class="dots__link" href="#s3" aria-label="섹션 3"></a>
+                    <a class="dots__link" href="#s4" aria-label="섹션 4"></a>
+                </div>
+            </nav>
+
+            <section class="snap-panel snap-panel--1" id="s1">
+                <p class="snap-panel__label">01</p>
+                <h3 class="snap-panel__title">시작</h3>
+                <p class="snap-panel__text">스크롤을 멈추면 가장 가까운 섹션으로 자연스럽게 붙습니다.</p>
+            </section>
+            <section class="snap-panel snap-panel--2" id="s2">
+                <p class="snap-panel__label">02</p>
+                <h3 class="snap-panel__title">전환</h3>
+                <p class="snap-panel__text">섹션이 중앙에 오면 점 메뉴의 상태가 바뀝니다.</p>
+            </section>
+            <section class="snap-panel snap-panel--3" id="s3">
+                <p class="snap-panel__label">03</p>
+                <h3 class="snap-panel__title">상태</h3>
+                <p class="snap-panel__text">onToggle, isActive로 화면의 상태를 한 곳에서 관리합니다.</p>
+            </section>
+            <section class="snap-panel snap-panel--4" id="s4">
+                <p class="snap-panel__label">04</p>
+                <h3 class="snap-panel__title">마무리</h3>
+                <p class="snap-panel__text">점 메뉴를 눌러 원하는 섹션으로 이동해 보세요.</p>
+            </section>
+        </div>
+
+        <!-- 11. 고정 타임라인 + 라벨 스냅 -->
+        <h2 class="section__title section__title--pin">11 · 고정 타임라인 (addLabel + labelsDirectional 스냅)</h2>
+        <section class="label-section">
+            <div class="label-shape" aria-hidden="true"></div>
+            <div class="label-texts">
+                <p class="label-text">사각형으로 시작해서</p>
+                <p class="label-text">원으로 바뀌고</p>
+                <p class="label-text">크게 펼쳐집니다</p>
+            </div>
+        </section>
+
+        <!-- 12. 카드 쌓기 -->
+        <section class="stack-section">
+            <h2 class="section__title">12 · 카드 쌓기 (pin + pinSpacing: false + endTrigger)</h2>
+            <div class="stack">
+                <article class="stack__card stack__card--1">
+                    <div class="stack__inner stack__inner--1">
+                        <h3 class="stack__title">첫 번째 카드</h3>
+                        <p class="stack__text">화면 위쪽에 닿으면 그 자리에 고정됩니다.</p>
+                    </div>
+                </article>
+                <article class="stack__card stack__card--2">
+                    <div class="stack__inner stack__inner--2">
+                        <h3 class="stack__title">두 번째 카드</h3>
+                        <p class="stack__text">다음 카드가 올라와 위에 겹칩니다.</p>
+                    </div>
+                </article>
+                <article class="stack__card stack__card--3">
+                    <div class="stack__inner stack__inner--3">
+                        <h3 class="stack__title">세 번째 카드</h3>
+                        <p class="stack__text">아래에 깔린 카드는 조금씩 작아집니다.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- 13. 스크롤 속도 반응 마퀴 -->
+        <section class="marquee-section">
+            <h2 class="section__title">13 · 스크롤 속도 반응 (getVelocity · direction)</h2>
+            <div class="marquee">
+                <div class="marquee__track">
+                    <p class="marquee__text">SCROLL · VELOCITY · DIRECTION ·&nbsp;</p>
+                    <p class="marquee__text" aria-hidden="true">SCROLL · VELOCITY · DIRECTION ·&nbsp;</p>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <p class="footer__text">이 파일을 복사해서 기능별 섹션을 골라 쓰거나, 새 예시를 만들어 보세요.</p>
+        </footer>
+    </body>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+    <script src="js/s6_gsap01_scroll.js"></script>
+</html>

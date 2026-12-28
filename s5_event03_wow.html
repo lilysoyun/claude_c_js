@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ko">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>고른식탁 | 푸드 편집샵</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Song+Myung&display=swap">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+        <link rel="stylesheet" href="css/s5_event03_wow.css">
+    </head>
+    <body>
+        <!-- 상단 메뉴 -->
+        <header class="header">
+            <a class="header__logo" href="#top">고른식탁</a>
+            <nav class="header__nav" aria-label="주요 메뉴">
+                <a class="header__link" href="#table">상차림</a>
+                <a class="header__link" href="#shelf">연말 특가</a>
+                <a class="header__link" href="#recipe">조리법</a>
+                <a class="header__link" href="#compare">한눈에 비교</a>
+            </nav>
+            <button type="button" class="header__cart">
+                장바구니 <span class="header__count">0</span>
+            </button>
+        </header>
+
+        <main>
+            <!-- 스크롤에 맞춰 재생되는 영상 -->
+            <section class="scroll-section" id="top">
+                <div class="sticky-stage">
+                    <video class="stage__video" src="assets/s5_event03/coffee.mp4" muted playsinline preload="auto"></video>
+                    <div class="stage__shade"></div>
+                    <div class="stage__dim"></div>
+
+                    <div class="caption caption--left is-active">
+                        <h1 class="caption__title">천천히 골라<br>한 상에 올립니다</h1>
+                        <p class="caption__text">피자, 감바스, 스테이크, 파스타. 연말 식탁에 올릴 네 가지만 골랐습니다.</p>
+                    </div>
+                    <div class="caption caption--right">
+                        <p class="caption__title">차가 우러나는<br>동안이면 충분해요</p>
+                        <p class="caption__text">긴 준비 없이 데우고, 굽고, 볶으면 끝나는 메뉴입니다.</p>
+                    </div>
+                    <div class="caption caption--center">
+                        <p class="caption__title">이제, 상을 차릴 시간</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 상차림 고르기 -->
+            <section class="table-section" id="table">
+                <div class="table-inner">
+                    <div class="table-panel">
+                        <h2 class="section-title">오늘은 몇 명이 먹나요?</h2>
+                        <p class="section-text">인원에 맞는 상차림을 고르거나, 사진을 눌러 메뉴를 넣고 빼 보세요.</p>
+
+                        <div class="preset">
+                            <button type="button" class="preset__button" data-set="pasta" aria-pressed="false">혼자서</button>
+                            <button type="button" class="preset__button" data-set="gambas,steak" aria-pressed="true">둘이서</button>
+                            <button type="button" class="preset__button" data-set="pizza,gambas,steak,pasta" aria-pressed="false">여럿이</button>
+                        </div>
+
+                        <div class="bill">
+                            <ul class="bill__list"></ul>
+                            <p class="bill__total">
+                                <span>합계</span>
+                                <strong class="bill__sum" aria-live="polite">0원</strong>
+                            </p>
+                            <button type="button" class="button bill__cart">이 상차림 담기</button>
+                        </div>
+                    </div>
+
+                    <div class="spread">
+                        <button type="button" class="spread__dish" data-id="pizza" aria-pressed="false">
+                            <img class="spread__image" src="assets/s5_event03/product01.jpg" alt="">
+                            <span class="spread__name">허니 고르곤졸라 피자</span>
+                        </button>
+                        <button type="button" class="spread__dish is-on" data-id="gambas" aria-pressed="true">
+                            <img class="spread__image" src="assets/s5_event03/product02.jpg" alt="">
+                            <span class="spread__name">감바스 알 아히요</span>
+                        </button>
+                        <button type="button" class="spread__dish is-on" data-id="steak" aria-pressed="true">
+                            <img class="spread__image" src="assets/s5_event03/product03.jpg" alt="">
+                            <span class="spread__name">목초육 안심 스테이크</span>
+                        </button>
+                        <button type="button" class="spread__dish" data-id="pasta" aria-pressed="false">
+                            <img class="spread__image" src="assets/s5_event03/product04.jpg" alt="">
+                            <span class="spread__name">바지락 술찜 파스타</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 상품 진열대: data 속성의 이름과 가격을 JS가 함께 사용합니다 -->
+            <section class="food-section" id="shelf">
+                <div class="food-head">
+                    <div>
+                        <h2 class="section-title">연말 파티 준비, 마지막 찬스!</h2>
+                        <p class="section-text">홈파티 메뉴부터 선물까지, 최대 55%OFF</p>
+                    </div>
+                    <div class="food-move">
+                        <button type="button" class="food-move__button food__prev" aria-label="이전 상품 보기">←</button>
+                        <button type="button" class="food-move__button food__next" aria-label="다음 상품 보기">→</button>
+                    </div>
+                </div>
+
+                <ul class="food__list">
+                    <li class="food-card" data-id="pizza" data-name="허니 고르곤졸라 피자" data-price="10110">
+                        <div class="food-card__thumb">
+                            <img class="food-card__image" src="assets/s5_event03/product01.jpg" alt="나무 도마 위에 올린 고르곤졸라 피자와 꿀">
+                            <span class="food-card__badge">최대 20%쿠폰</span>
+                        </div>
+                        <h3 class="food-card__name">허니 고르곤졸라 피자</h3>
+                        <p class="food-card__origin">11,900원</p>
+                        <p class="food-card__price">
+                            <span class="food-card__rate">15%</span>
+                            <span class="food-card__sale">10,110원</span>
+                        </p>
+                        <p class="food-card__review">리뷰 9,999+</p>
+                        <button type="button" class="button button--line" data-cart="pizza" aria-label="허니 고르곤졸라 피자 담기">담기</button>
+                    </li>
+                    <li class="food-card" data-id="gambas" data-name="감바스 알 아히요" data-price="7630">
+                        <div class="food-card__thumb">
+                            <img class="food-card__image" src="assets/s5_event03/product02.jpg" alt="흰 팬에 담긴 새우 감바스">
+                            <span class="food-card__badge">멤버십특가</span>
+                        </div>
+                        <h3 class="food-card__name">감바스 알 아히요</h3>
+                        <p class="food-card__origin">10,900원</p>
+                        <p class="food-card__price">
+                            <span class="food-card__rate">30%</span>
+                            <span class="food-card__sale">7,630원</span>
+                        </p>
+                        <p class="food-card__review">리뷰 9,999+</p>
+                        <button type="button" class="button button--line" data-cart="gambas" aria-label="감바스 알 아히요 담기">담기</button>
+                    </li>
+                    <li class="food-card" data-id="steak" data-name="목초육 안심 스테이크" data-price="17470">
+                        <div class="food-card__thumb">
+                            <img class="food-card__image" src="assets/s5_event03/product03.jpg" alt="흰 대리석 도마 위의 안심 스테이크 두 덩이">
+                        </div>
+                        <h3 class="food-card__name">목초육 안심 스테이크</h3>
+                        <p class="food-card__origin">26,900원</p>
+                        <p class="food-card__price">
+                            <span class="food-card__rate">35%</span>
+                            <span class="food-card__sale">17,470원</span>
+                        </p>
+                        <p class="food-card__review">리뷰 9,999+</p>
+                        <button type="button" class="button button--line" data-cart="steak" aria-label="목초육 안심 스테이크 담기">담기</button>
+                    </li>
+                    <li class="food-card" data-id="pasta" data-name="바지락 술찜 파스타" data-price="10115">
+                        <div class="food-card__thumb">
+                            <img class="food-card__image" src="assets/s5_event03/product04.jpg" alt="무쇠 팬에 담긴 바지락 파스타">
+                            <span class="food-card__badge">멤버십특가</span>
+                        </div>
+                        <h3 class="food-card__name">바지락 술찜 파스타</h3>
+                        <p class="food-card__origin">11,900원</p>
+                        <p class="food-card__price">
+                            <span class="food-card__rate">15%</span>
+                            <span class="food-card__sale">10,115원</span>
+                        </p>
+                        <p class="food-card__review">리뷰 999+</p>
+                        <button type="button" class="button button--line" data-cart="pasta" aria-label="바지락 술찜 파스타 담기">담기</button>
+                    </li>
+                </ul>
+            </section>
+
+            <!-- 조리법 -->
+            <section class="recipe-section" id="recipe">
+                <div class="recipe-inner">
+                    <img class="recipe__image" src="assets/s5_event03/product02.jpg" alt="완성된 감바스 알 아히요">
+                    <div class="recipe__body">
+                        <h2 class="section-title">감바스는 팬 하나로<br>8분이면 됩니다</h2>
+                        <ol class="recipe__list">
+                            <li class="recipe__step">
+                                <span class="recipe__time">3분</span>
+                                <p class="recipe__text">약한 불에 올리브오일과 마늘을 넣고 향이 올라올 때까지 기다립니다.</p>
+                            </li>
+                            <li class="recipe__step">
+                                <span class="recipe__time">4분</span>
+                                <p class="recipe__text">새우를 겹치지 않게 넣고 앞뒤로 익힙니다. 색이 완전히 붉어지면 됩니다.</p>
+                            </li>
+                            <li class="recipe__step">
+                                <span class="recipe__time">1분</span>
+                                <p class="recipe__text">불을 끄고 타임을 올려 남은 열로 마무리합니다. 빵을 곁들이세요.</p>
+                            </li>
+                        </ol>
+                        <button type="button" class="button button--lemon" data-cart="gambas">감바스 담기</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 비교표 -->
+            <section class="compare-section" id="compare">
+                <div class="compare-inner">
+                    <h2 class="section-title">한눈에 비교하기</h2>
+                    <table class="compare">
+                        <thead>
+                            <tr>
+                                <th scope="col">메뉴</th>
+                                <th scope="col">분량</th>
+                                <th scope="col">조리</th>
+                                <th scope="col">보관</th>
+                                <th scope="col">가격</th>
+                                <th scope="col"><span class="sr-only">담기</span></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row">감바스 알 아히요</th>
+                                <td>1~2인</td>
+                                <td>팬 8분</td>
+                                <td>냉동</td>
+                                <td class="compare__price">7,630원</td>
+                                <td><button type="button" class="compare__cart" data-cart="gambas" aria-label="감바스 알 아히요 담기">담기</button></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">허니 고르곤졸라 피자</th>
+                                <td>2인</td>
+                                <td>오븐 10분</td>
+                                <td>냉동</td>
+                                <td class="compare__price">10,110원</td>
+                                <td><button type="button" class="compare__cart" data-cart="pizza" aria-label="허니 고르곤졸라 피자 담기">담기</button></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">바지락 술찜 파스타</th>
+                                <td>1인</td>
+                                <td>팬 9분</td>
+                                <td>냉장</td>
+                                <td class="compare__price">10,115원</td>
+                                <td><button type="button" class="compare__cart" data-cart="pasta" aria-label="바지락 술찜 파스타 담기">담기</button></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">목초육 안심 스테이크</th>
+                                <td>250g</td>
+                                <td>팬 7분</td>
+                                <td>냉장</td>
+                                <td class="compare__price">17,470원</td>
+                                <td><button type="button" class="compare__cart" data-cart="steak" aria-label="목초육 안심 스테이크 담기">담기</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p class="footer__logo">고른식탁</p>
+            <div class="footer__row">
+                <p class="footer__text">많이 늘어놓지 않고, 식탁에 올릴 만한 것만 고릅니다.</p>
+                <a class="footer__link" href="#top">맨 위로</a>
+            </div>
+        </footer>
+
+        <!-- 장바구니 서랍 -->
+        <dialog class="cart" aria-label="장바구니">
+            <div class="cart__inner">
+                <div class="cart__head">
+                    <h2 class="cart__title">장바구니</h2>
+                    <button type="button" class="cart__close">닫기</button>
+                </div>
+                <p class="cart__empty">아직 담은 메뉴가 없어요. 마음에 드는 메뉴의 담기 버튼을 눌러 주세요.</p>
+                <ul class="cart__list"></ul>
+                <p class="cart__total">
+                    <span>합계</span>
+                    <strong class="cart__sum">0원</strong>
+                </p>
+            </div>
+        </dialog>
+
+        <p class="toast" role="status"></p>
+    </body>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+    <script src="js/s5_event03_wow.js"></script>
+</html>
