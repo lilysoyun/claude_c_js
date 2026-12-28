@@ -1,0 +1,15 @@
+- generic [ref=f3e2]:
+  - separator [ref=f3e3]
+  - iframe [ref=f3e8]:
+    - /baseURI: https://www.google.com/recaptcha/enterprise/anchor?ar=1&k=6LfwuyUTAAAAAOAmoS0fdqijC2PbbdH4kjq62Y1b&co=aHR0cHM6Ly93d3cuZ29vZ2xlLmNvbTo0NDM.&hl=ko&v=iIMlVqyIGPIhVKfa-y7tyNNN&size=normal&s=gcU103OX02RNI1zAXuPLkvELcQCMDPda3v0TK8nniJf4jizFmtgm_brdq9ZY9KxRjx-coHKYwNB-kE2lnFcUx0CGgzGm3hU4XinPnlsCpnOsgspWcDPd8pPWRxy1yRpNBTxvQ3N5DY1UfF9jkL5imGHfbtLFuD-nKCffx4ghCFCf9SgRjMppAEG6-HjE_OJn4yD4tjv6vOxf-oX2y9p7nzdQjykf73RuIgwejt3pdOiROeoA68LGb4hv5Y22EB6OkeB5cqknrwXqGY1HPIn0QkRiJHeh7bw&anchor-ms=20000&execute-ms=30000&ovv=CADq00gF&cb=1iculhi32t1d
+    - generic [ref=f4e2]:
+      - generic [ref=f4e3]:
+        - checkbox "로봇이 아닙니다." [ref=f4e7]
+        - generic [aria-hidden] [ref=f4e11]: 로봇이 아닙니다.
+      - generic [ref=f4e12]: reCAPTCHA
+  - separator [ref=f3e9]
+  - generic [ref=f3e10]:
+    - text: 페이지 정보 Google의 시스템이 컴퓨터 네트워크에서 비정상적인 트래픽을 감지했습니다. 이 페이지는 로봇이 아니라 실제 사용자가 요청을 보내고 있는지를 확인하는 페이지입니다.
+    - link "왜 이런 현상이 발생하는 거죠?" [ref=f3e11] [cursor=pointer]:
+      - /url: "#"
+    - generic [ref=f3e12]: "IP주소: 1.237.79.3시간: 2026-12-11T07:49:05ZURL: https://www.google.com/search?q=%EB%84%A4%EC%9D%B4%EB%B2%84+%EC%A7%80%EB%8F%84&sca_esv=2f4f5b09132ca355&sxsrf=AKL5yDizYXEyVUUI7yyZ_dbtH8vkYos8ow%3A1796975335917&source=hp&ei=56oba_HbNu_Z1e8Ppu3i-QE&iflsig=AHSINFcAAAAAaxu49wE5c0zG8M2ch2sE1FbtUZhoRVdG&uact=5&oq=%EB%84%A4%EC%9D%B4%EB%B2%84+%EC%A7%80%EB%8F%84&gs_lp=Egdnd3Mtd2l6IhDrhKTsnbTrsoQg7KeA64-ESBZQAFgAcAB4AJABAJgBAKABAKoBALABALgBA8gBAPgBAZgCAKACAJgDAOIDBBgAIF3iAwQYACBe4gMEGAAgX-IDBBgAIGDiAwQYACBh4gMEGAAgYpIHAKAHALIHALgHAMIHAMgHAIAIAQ&sclient=gws-wiz&sei=8Koba56jLKulvr0P5JasmAw"

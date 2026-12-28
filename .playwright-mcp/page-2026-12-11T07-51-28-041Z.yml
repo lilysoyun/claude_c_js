@@ -1,0 +1,3087 @@
+- generic [ref=f23e1]:
+  - generic [ref=f23e4]:
+    - link [ref=f23e5] [cursor=pointer]:
+      - /url: kakaofriends#kakaoContent
+      - text: 본문 바로가기
+    - link [ref=f23e6] [cursor=pointer]:
+      - /url: kakaofriends#pcGnb
+      - text: 메뉴 바로가기
+    - generic [aria-hidden] [ref=f23e8]:
+      - generic [ref=f23e10]:
+        - generic [ref=f23e12]:
+          - heading [level=1] [ref=f23e13]:
+            - link [ref=f23e14] [cursor=pointer]:
+              - /url: ""
+          - generic [ref=f23e16]:
+            - link [ref=f23e17] [cursor=pointer]:
+              - /url: "#none"
+              - generic [ref=f23e18]: 검색
+            - link [ref=f23e19] [cursor=pointer]:
+              - /url: "#none"
+              - generic [ref=f23e20]: 장바구니
+            - link [ref=f23e21] [cursor=pointer]:
+              - /url: "#none"
+              - generic [ref=f23e22]: 주문배송
+          - link [ref=f23e25] [cursor=pointer]:
+            - /url: "#none"
+            - text: 로그인
+        - generic [ref=f23e27]:
+          - link [ref=f23e28] [cursor=pointer]:
+            - /url: kakaofriends
+            - strong [ref=f23e29]
+          - link [ref=f23e32] [cursor=pointer]:
+            - /url: kakaofriends/profile
+            - generic [ref=f23e33]: 스토어정보
+          - strong [ref=f23e35]: 스토어찜,채널친구 현황
+        - generic [ref=f23e37]:
+          - tablist [ref=f23e40]:
+            - tab [selected] [ref=f23e41] [cursor=pointer]: 홈
+            - tab [ref=f23e42] [cursor=pointer]: 베스트
+            - tab [ref=f23e43] [cursor=pointer]: 릴레이 기프트
+            - tab [ref=f23e44] [cursor=pointer]:
+              - text: SALE
+              - generic [ref=f23e45]: new
+            - tab [ref=f23e47] [cursor=pointer]: 2027 다이어리
+            - tab [ref=f23e48] [cursor=pointer]: 기획전
+            - tab [ref=f23e49] [cursor=pointer]: 공지사항
+            - tab [ref=f23e50] [cursor=pointer]: 카테고리
+          - group [ref=f23e53]:
+            - generic [ref=f23e54]: 검색 폼
+            - generic [ref=f23e55]: 검색어 입력
+            - textbox [ref=f23e56]:
+              - /placeholder: 카카오프렌즈 상품검색
+            - button [ref=f23e57] [cursor=pointer]:
+              - generic [ref=f23e58]: 검색하기
+      - generic [ref=f23e60]:
+        - generic [ref=f23e61]:
+          - heading [level=3] [ref=f23e62]: 브랜드 스토어홈
+          - generic [ref=f23e63]:
+            - generic [ref=f23e65]:
+              - heading [level=4] [ref=f23e66]: 브랜드스토어 프로모션
+              - generic [ref=f23e67]:
+                - generic [ref=f23e70]:
+                  - group [ref=f23e71]:
+                    - link [ref=f23e72] [cursor=pointer]:
+                      - /url: kakaofriends/custom/pcms/documents/58796cf9ae1b49aba889c2055db6bfe0?showMenu=false
+                      - generic [ref=f23e74]: 스토어 프로모션 배너
+                  - group [ref=f23e75]:
+                    - link [ref=f23e76] [cursor=pointer]:
+                      - /url: kakaofriends/custom/pcms/documents/4b8887831f4e4c21ae8685374411dda4?showMenu=false
+                      - generic [ref=f23e78]: 스토어 프로모션 배너
+                  - group [ref=f23e79]:
+                    - link [ref=f23e80] [cursor=pointer]:
+                      - /url: kakaofriends/custom/pcms/documents/d7fa3ed75f40404598a5091b126ac06a?showMenu=false
+                      - generic [ref=f23e82]: 스토어 프로모션 배너
+                - button [ref=f23e84] [cursor=pointer]:
+                  - generic [ref=f23e85]: 정지
+                - generic [ref=f23e86]: 2 / 3
+                - button [ref=f23e87] [cursor=pointer]:
+                  - generic [ref=f23e88]: 이전
+                - button [ref=f23e89] [cursor=pointer]:
+                  - generic [ref=f23e90]: 다음
+            - generic [ref=f23e93]:
+              - generic [ref=f23e96]:
+                - heading [level=4] [ref=f23e98]: NEW 새로 나왔어요
+                - generic [ref=f23e100]:
+                  - generic [ref=f23e101]: 상품 목록
+                  - list [ref=f23e102]:
+                    - listitem [ref=f23e103]:
+                      - generic [ref=f23e105]:
+                        - link [ref=f23e106] [cursor=pointer]:
+                          - /url: kakaofriends/products/827601349
+                        - button [ref=f23e109] [cursor=pointer]:
+                          - generic [ref=f23e110]: 찜하기
+                        - generic [aria-hidden] [ref=f23e113]:
+                          - generic [ref=f23e114]:
+                            - generic [ref=f23e115]: 상품명,
+                            - generic [ref=f23e116]: 프렌즈in제주 제주가득 키링인형 녹차_춘식이
+                          - generic [ref=f23e117]:
+                            - generic [ref=f23e118]: 상품 가격,
+                            - generic [ref=f23e119]:
+                              - emphasis [ref=f23e120]: 18,000
+                              - text: 원
+                          - generic [ref=f23e121]:
+                            - generic [ref=f23e122]: 배송정보,
+                            - generic [ref=f23e124]: 12/14(월) 발송
+                          - generic [ref=f23e125]:
+                            - generic [ref=f23e126]: 기타 정보,
+                            - generic [ref=f23e127]:
+                              - generic [ref=f23e128]: "배송비 :"
+                              - text: 3,000
+                    - listitem [ref=f23e129]:
+                      - generic [ref=f23e131]:
+                        - link [ref=f23e132] [cursor=pointer]:
+                          - /url: kakaofriends/products/827600965
+                        - button [ref=f23e135] [cursor=pointer]:
+                          - generic [ref=f23e136]: 찜하기
+                        - generic [aria-hidden] [ref=f23e139]:
+                          - generic [ref=f23e140]:
+                            - generic [ref=f23e141]: 상품명,
+                            - generic [ref=f23e142]: 프렌즈in제주 제주가득 키링인형 해녀_춘식이
+                          - generic [ref=f23e143]:
+                            - generic [ref=f23e144]: 상품 가격,
+                            - generic [ref=f23e145]:
+                              - emphasis [ref=f23e146]: 18,000
+                              - text: 원
+                          - generic [ref=f23e147]:
+                            - generic [ref=f23e148]: 배송정보,
+                            - generic [ref=f23e150]: 12/14(월) 발송
+                          - generic [ref=f23e151]:
+                            - generic [ref=f23e152]: 기타 정보,
+                            - generic [ref=f23e153]:
+                              - generic [ref=f23e154]: "배송비 :"
+                              - text: 3,000
+                    - listitem [ref=f23e155]:
+                      - generic [ref=f23e157]:
+                        - link [ref=f23e158] [cursor=pointer]:
+                          - /url: kakaofriends/products/827541925
+                        - button [ref=f23e161] [cursor=pointer]:
+                          - generic [ref=f23e162]: 찜하기
+                        - generic [aria-hidden] [ref=f23e165]:
+                          - generic [ref=f23e166]:
+                            - generic [ref=f23e167]: 상품명,
+                            - generic [ref=f23e168]: 프렌즈in제주 제주가득 젤펜세트(블랙)_춘식이
+                          - generic [ref=f23e169]:
+                            - generic [ref=f23e170]: 상품 가격,
+                            - generic [ref=f23e171]:
+                              - emphasis [ref=f23e172]: 12,000
+                              - text: 원
+                          - generic [ref=f23e173]:
+                            - generic [ref=f23e174]: 배송정보,
+                            - generic [ref=f23e176]: 12/14(월) 발송
+                          - generic [ref=f23e177]:
+                            - generic [ref=f23e178]: 기타 정보,
+                            - generic [ref=f23e179]:
+                              - generic [ref=f23e180]: "배송비 :"
+                              - text: 3,000
+                    - listitem [ref=f23e181]:
+                      - generic [ref=f23e183]:
+                        - link [ref=f23e184] [cursor=pointer]:
+                          - /url: kakaofriends/products/827538293
+                        - button [ref=f23e187] [cursor=pointer]:
+                          - generic [ref=f23e188]: 찜하기
+                        - generic [aria-hidden] [ref=f23e191]:
+                          - generic [ref=f23e192]:
+                            - generic [ref=f23e193]: 상품명,
+                            - generic [ref=f23e194]: 프렌즈in제주 랜덤피규어_춘식이
+                          - generic [ref=f23e195]:
+                            - generic [ref=f23e196]: 상품 가격,
+                            - generic [ref=f23e197]:
+                              - emphasis [ref=f23e198]: 15,000
+                              - text: 원
+                          - generic [ref=f23e199]:
+                            - generic [ref=f23e200]: 배송정보,
+                            - generic [ref=f23e202]: 12/14(월) 발송
+                          - generic [ref=f23e203]:
+                            - generic [ref=f23e204]: 기타 정보,
+                            - generic [ref=f23e205]:
+                              - generic [ref=f23e206]: "배송비 :"
+                              - text: 3,000
+                    - listitem [ref=f23e207]:
+                      - generic [ref=f23e209]:
+                        - link [ref=f23e210] [cursor=pointer]:
+                          - /url: kakaofriends/products/827533660
+                        - button [ref=f23e213] [cursor=pointer]:
+                          - generic [ref=f23e214]: 찜하기
+                        - generic [aria-hidden] [ref=f23e217]:
+                          - generic [ref=f23e218]:
+                            - generic [ref=f23e219]: 상품명,
+                            - generic [ref=f23e220]: 프렌즈in제주 미니 파우치_춘식이
+                          - generic [ref=f23e221]:
+                            - generic [ref=f23e222]: 상품 가격,
+                            - generic [ref=f23e223]:
+                              - emphasis [ref=f23e224]: 12,000
+                              - text: 원
+                          - generic [ref=f23e225]:
+                            - generic [ref=f23e226]: 배송정보,
+                            - generic [ref=f23e228]: 12/14(월) 발송
+                          - generic [ref=f23e229]:
+                            - generic [ref=f23e230]: 기타 정보,
+                            - generic [ref=f23e231]:
+                              - generic [ref=f23e232]: "배송비 :"
+                              - text: 3,000
+                    - listitem [ref=f23e233]:
+                      - generic [ref=f23e235]:
+                        - link [ref=f23e236] [cursor=pointer]:
+                          - /url: kakaofriends/products/827529468
+                        - button [ref=f23e239] [cursor=pointer]:
+                          - generic [ref=f23e240]: 찜하기
+                        - generic [aria-hidden] [ref=f23e243]:
+                          - generic [ref=f23e244]:
+                            - generic [ref=f23e245]: 상품명,
+                            - generic [ref=f23e246]: 프렌즈in제주 에코백_춘식이
+                          - generic [ref=f23e247]:
+                            - generic [ref=f23e248]: 상품 가격,
+                            - generic [ref=f23e249]:
+                              - emphasis [ref=f23e250]: 24,000
+                              - text: 원
+                          - generic [ref=f23e251]:
+                            - generic [ref=f23e252]: 배송정보,
+                            - generic [ref=f23e254]: 12/14(월) 발송
+                          - generic [ref=f23e255]:
+                            - generic [ref=f23e256]: 기타 정보,
+                            - generic [ref=f23e257]:
+                              - generic [ref=f23e258]: "배송비 :"
+                              - text: 3,000
+                    - listitem [ref=f23e259]:
+                      - generic [ref=f23e261]:
+                        - link [ref=f23e262] [cursor=pointer]:
+                          - /url: kakaofriends/products/319129007
+                        - button [ref=f23e265] [cursor=pointer]:
+                          - generic [ref=f23e266]: 찜하기
+                        - generic [aria-hidden] [ref=f23e269]:
+                          - generic [ref=f23e270]:
+                            - generic [ref=f23e271]: 상품명,
+                            - generic [ref=f23e272]: 제주에디션 감귤바디필로우_라이언
+                          - generic [ref=f23e273]:
+                            - generic [ref=f23e274]: 상품 가격,
+                            - generic [ref=f23e275]:
+                              - emphasis [ref=f23e276]: 36,000
+                              - text: 원
+                          - generic [ref=f23e277]:
+                            - generic [ref=f23e278]: 배송정보,
+                            - generic [ref=f23e280]: 12/14(월) 발송
+                          - generic [ref=f23e281]:
+                            - generic [ref=f23e282]: 기타 정보,
+                            - generic [ref=f23e283]: 무료배송
+                    - listitem [ref=f23e284]:
+                      - generic [ref=f23e286]:
+                        - link [ref=f23e287] [cursor=pointer]:
+                          - /url: kakaofriends/products/319128991
+                        - button [ref=f23e290] [cursor=pointer]:
+                          - generic [ref=f23e291]: 찜하기
+                        - generic [aria-hidden] [ref=f23e294]:
+                          - generic [ref=f23e295]:
+                            - generic [ref=f23e296]: 상품명,
+                            - generic [ref=f23e297]: 제주에디션 하르방 춘식이 미니인형
+                          - generic [ref=f23e298]:
+                            - generic [ref=f23e299]: 상품 가격,
+                            - generic [ref=f23e300]:
+                              - emphasis [ref=f23e301]: 18,000
+                              - text: 원
+                          - generic [ref=f23e302]:
+                            - generic [ref=f23e303]: 배송정보,
+                            - generic [ref=f23e305]: 12/14(월) 발송
+                          - generic [ref=f23e306]:
+                            - generic [ref=f23e307]: 기타 정보,
+                            - generic [ref=f23e308]:
+                              - generic [ref=f23e309]: "배송비 :"
+                              - text: 3,000
+                    - listitem [ref=f23e310]:
+                      - generic [ref=f23e312]:
+                        - link [ref=f23e313] [cursor=pointer]:
+                          - /url: kakaofriends/products/822444760
+                        - button [ref=f23e316] [cursor=pointer]:
+                          - generic [ref=f23e317]: 찜하기
+                        - generic [aria-hidden] [ref=f23e320]:
+                          - generic [ref=f23e321]:
+                            - generic [ref=f23e322]: 상품명,
+                            - generic [ref=f23e323]: 반고체 보조배터리 1만 블랙춘 C타입 블랙_춘식이
+                          - generic [ref=f23e324]:
+                            - generic [ref=f23e325]: 상품 가격,
+                            - generic [ref=f23e326]:
+                              - emphasis [ref=f23e327]: 49,900
+                              - text: 원
+                          - generic [ref=f23e328]:
+                            - generic [ref=f23e329]: 배송정보,
+                            - generic [ref=f23e331]: 12/14(월) 발송
+                          - generic [ref=f23e332]:
+                            - generic [ref=f23e333]: 기타 정보,
+                            - generic [ref=f23e334]: 무료배송
+                    - listitem [ref=f23e335]:
+                      - generic [ref=f23e337]:
+                        - link [ref=f23e338] [cursor=pointer]:
+                          - /url: kakaofriends/products/822440507
+                        - button [ref=f23e341] [cursor=pointer]:
+                          - generic [ref=f23e342]: 찜하기
+                        - generic [aria-hidden] [ref=f23e345]:
+                          - generic [ref=f23e346]:
+                            - generic [ref=f23e347]: 상품명,
+                            - generic [ref=f23e348]: 반고체 보조배터리 1만 블랙춘 8핀 핑크_춘식이
+                          - generic [ref=f23e349]:
+                            - generic [ref=f23e350]: 상품 가격,
+                            - generic [ref=f23e351]:
+                              - emphasis [ref=f23e352]: 49,900
+                              - text: 원
+                          - generic [ref=f23e353]:
+                            - generic [ref=f23e354]: 배송정보,
+                            - generic [ref=f23e356]: 12/14(월) 발송
+                          - generic [ref=f23e357]:
+                            - generic [ref=f23e358]: 기타 정보,
+                            - generic [ref=f23e359]: 무료배송
+                          - generic [ref=f23e360]:
+                            - generic [ref=f23e361]: 리뷰,
+                            - generic [ref=f23e362]: 리뷰 1
+                            - generic [ref=f23e363]: 개
+                    - listitem [ref=f23e364]:
+                      - generic [ref=f23e366]:
+                        - link [ref=f23e367] [cursor=pointer]:
+                          - /url: kakaofriends/products/822414092
+                        - button [ref=f23e370] [cursor=pointer]:
+                          - generic [ref=f23e371]: 찜하기
+                        - generic [aria-hidden] [ref=f23e374]:
+                          - generic [ref=f23e375]:
+                            - generic [ref=f23e376]: 상품명,
+                            - generic [ref=f23e377]: 행운양 양털 베스트_춘식이
+                          - generic [ref=f23e378]:
+                            - generic [ref=f23e379]: 상품 가격,
+                            - generic [ref=f23e380]:
+                              - emphasis [ref=f23e381]: 38,000
+                              - text: 원
+                          - generic [ref=f23e382]:
+                            - generic [ref=f23e383]: 배송정보,
+                            - generic [ref=f23e385]: 12/14(월) 발송
+                          - generic [ref=f23e386]:
+                            - generic [ref=f23e387]: 기타 정보,
+                            - generic [ref=f23e388]: 무료배송
+                    - listitem [ref=f23e389]:
+                      - generic [ref=f23e391]:
+                        - link [ref=f23e392] [cursor=pointer]:
+                          - /url: kakaofriends/products/822398224
+                        - button [ref=f23e395] [cursor=pointer]:
+                          - generic [ref=f23e396]: 찜하기
+                        - generic [aria-hidden] [ref=f23e399]:
+                          - generic [ref=f23e400]:
+                            - generic [ref=f23e401]: 상품명,
+                            - generic [ref=f23e402]: 행운양 신년봉투 3종 세트_춘식이
+                          - generic [ref=f23e403]:
+                            - generic [ref=f23e404]: 상품 가격,
+                            - generic [ref=f23e405]:
+                              - emphasis [ref=f23e406]: 4,000
+                              - text: 원
+                          - generic [ref=f23e407]:
+                            - generic [ref=f23e408]: 배송정보,
+                            - generic [ref=f23e410]: 12/14(월) 발송
+                          - generic [ref=f23e411]:
+                            - generic [ref=f23e412]: 기타 정보,
+                            - generic [ref=f23e413]:
+                              - generic [ref=f23e414]: "배송비 :"
+                              - text: 3,000
+                    - listitem [ref=f23e415]:
+                      - generic [ref=f23e417]:
+                        - link [ref=f23e418] [cursor=pointer]:
+                          - /url: kakaofriends/products/820206772
+                        - button [ref=f23e421] [cursor=pointer]:
+                          - generic [ref=f23e422]: 찜하기
+                        - generic [aria-hidden] [ref=f23e425]:
+                          - generic [ref=f23e426]:
+                            - generic [ref=f23e427]: 상품명,
+                            - generic [ref=f23e428]: 춘식이 온열 방석 브라운
+                          - generic [ref=f23e429]:
+                            - generic [ref=f23e430]: 상품 가격,
+                            - generic [ref=f23e431]:
+                              - emphasis [ref=f23e432]: 34,900
+                              - text: 원
+                          - generic [ref=f23e433]:
+                            - generic [ref=f23e434]: 배송정보,
+                            - generic [ref=f23e436]: 12/14(월) 발송
+                          - generic [ref=f23e437]:
+                            - generic [ref=f23e438]: 기타 정보,
+                            - generic [ref=f23e439]: 무료배송
+                    - listitem [ref=f23e440]:
+                      - generic [ref=f23e442]:
+                        - link [ref=f23e443] [cursor=pointer]:
+                          - /url: kakaofriends/products/820205305
+                        - button [ref=f23e446] [cursor=pointer]:
+                          - generic [ref=f23e447]: 찜하기
+                        - generic [aria-hidden] [ref=f23e450]:
+                          - generic [ref=f23e451]:
+                            - generic [ref=f23e452]: 상품명,
+                            - generic [ref=f23e453]: 춘식이 온열 방석 그린
+                          - generic [ref=f23e454]:
+                            - generic [ref=f23e455]: 상품 가격,
+                            - generic [ref=f23e456]:
+                              - emphasis [ref=f23e457]: 34,900
+                              - text: 원
+                          - generic [ref=f23e458]:
+                            - generic [ref=f23e459]: 배송정보,
+                            - generic [ref=f23e461]: 12/14(월) 발송
+                          - generic [ref=f23e462]:
+                            - generic [ref=f23e463]: 기타 정보,
+                            - generic [ref=f23e464]: 무료배송
+                    - listitem [ref=f23e465]:
+                      - generic [ref=f23e467]:
+                        - link [ref=f23e468] [cursor=pointer]:
+                          - /url: kakaofriends/products/820199382
+                        - button [ref=f23e471] [cursor=pointer]:
+                          - generic [ref=f23e472]: 찜하기
+                        - generic [aria-hidden] [ref=f23e475]:
+                          - generic [ref=f23e476]:
+                            - generic [ref=f23e477]: 상품명,
+                            - generic [ref=f23e478]: 춘식이 온열 장패드 그린
+                          - generic [ref=f23e479]:
+                            - generic [ref=f23e480]: 상품 가격,
+                            - generic [ref=f23e481]:
+                              - emphasis [ref=f23e482]: 39,900
+                              - text: 원
+                          - generic [ref=f23e483]:
+                            - generic [ref=f23e484]: 배송정보,
+                            - generic [ref=f23e486]: 12/14(월) 발송
+                          - generic [ref=f23e487]:
+                            - generic [ref=f23e488]: 기타 정보,
+                            - generic [ref=f23e489]: 무료배송
+                    - listitem [ref=f23e490]:
+                      - generic [ref=f23e492]:
+                        - link [ref=f23e493] [cursor=pointer]:
+                          - /url: kakaofriends/products/820198592
+                        - button [ref=f23e496] [cursor=pointer]:
+                          - generic [ref=f23e497]: 찜하기
+                        - generic [aria-hidden] [ref=f23e500]:
+                          - generic [ref=f23e501]:
+                            - generic [ref=f23e502]: 상품명,
+                            - generic [ref=f23e503]: 딩굴댕굴 춘식이 온열 장패드
+                          - generic [ref=f23e504]:
+                            - generic [ref=f23e505]: 상품 가격,
+                            - generic [ref=f23e506]:
+                              - emphasis [ref=f23e507]: 39,900
+                              - text: 원
+                          - generic [ref=f23e508]:
+                            - generic [ref=f23e509]: 배송정보,
+                            - generic [ref=f23e511]: 12/14(월) 발송
+                          - generic [ref=f23e512]:
+                            - generic [ref=f23e513]: 기타 정보,
+                            - generic [ref=f23e514]: 무료배송
+                    - listitem [ref=f23e515]:
+                      - generic [ref=f23e517]:
+                        - link [ref=f23e518] [cursor=pointer]:
+                          - /url: kakaofriends/products/820195067
+                        - button [ref=f23e521] [cursor=pointer]:
+                          - generic [ref=f23e522]: 찜하기
+                        - generic [aria-hidden] [ref=f23e525]:
+                          - generic [ref=f23e526]:
+                            - generic [ref=f23e527]: 상품명,
+                            - generic [ref=f23e528]: 딩굴댕굴 춘식이 대형 양털 담요
+                          - generic [ref=f23e529]:
+                            - generic [ref=f23e530]: 상품 가격,
+                            - generic [ref=f23e531]:
+                              - emphasis [ref=f23e532]: 32,000
+                              - text: 원
+                          - generic [ref=f23e533]:
+                            - generic [ref=f23e534]: 배송정보,
+                            - generic [ref=f23e536]: 12/14(월) 발송
+                          - generic [ref=f23e537]:
+                            - generic [ref=f23e538]: 기타 정보,
+                            - generic [ref=f23e539]: 무료배송
+                    - listitem [ref=f23e540]:
+                      - generic [ref=f23e542]:
+                        - link [ref=f23e543] [cursor=pointer]:
+                          - /url: kakaofriends/products/820194388
+                        - button [ref=f23e546] [cursor=pointer]:
+                          - generic [ref=f23e547]: 찜하기
+                        - generic [aria-hidden] [ref=f23e550]:
+                          - generic [ref=f23e551]:
+                            - generic [ref=f23e552]: 상품명,
+                            - generic [ref=f23e553]: 춘식이 무릎담요 그린체크
+                          - generic [ref=f23e554]:
+                            - generic [ref=f23e555]: 상품 가격,
+                            - generic [ref=f23e556]:
+                              - emphasis [ref=f23e557]: 18,900
+                              - text: 원
+                          - generic [ref=f23e558]:
+                            - generic [ref=f23e559]: 배송정보,
+                            - generic [ref=f23e561]: 12/14(월) 발송
+                          - generic [ref=f23e562]:
+                            - generic [ref=f23e563]: 기타 정보,
+                            - generic [ref=f23e564]:
+                              - generic [ref=f23e565]: "배송비 :"
+                              - text: 3,000
+                    - listitem [ref=f23e566]:
+                      - generic [ref=f23e568]:
+                        - link [ref=f23e569] [cursor=pointer]:
+                          - /url: kakaofriends/products/818979574
+                        - button [ref=f23e572] [cursor=pointer]:
+                          - generic [ref=f23e573]: 찜하기
+                        - generic [aria-hidden] [ref=f23e576]:
+                          - generic [ref=f23e577]:
+                            - generic [ref=f23e578]: 상품명,
+                            - generic [ref=f23e579]: 춘식이 무소음 무선 마우스 네이비
+                          - generic [ref=f23e580]:
+                            - generic [ref=f23e581]: 상품 가격,
+                            - generic [ref=f23e582]:
+                              - emphasis [ref=f23e583]: 18,000
+                              - text: 원
+                          - generic [ref=f23e584]:
+                            - generic [ref=f23e585]: 배송정보,
+                            - generic [ref=f23e587]: 12/14(월) 발송
+                          - generic [ref=f23e588]:
+                            - generic [ref=f23e589]: 기타 정보,
+                            - generic [ref=f23e590]:
+                              - generic [ref=f23e591]: "배송비 :"
+                              - text: 3,000
+                    - listitem [ref=f23e592]:
+                      - generic [ref=f23e594]:
+                        - link [ref=f23e595] [cursor=pointer]:
+                          - /url: kakaofriends/products/818974128
+                        - button [ref=f23e598] [cursor=pointer]:
+                          - generic [ref=f23e599]: 찜하기
+                        - generic [aria-hidden] [ref=f23e602]:
+                          - generic [ref=f23e603]:
+                            - generic [ref=f23e604]: 상품명,
+                            - generic [ref=f23e605]: 춘식이 틴플레이트 골드
+                          - generic [ref=f23e606]:
+                            - generic [ref=f23e607]: 상품 가격,
+                            - generic [ref=f23e608]:
+                              - emphasis [ref=f23e609]: 9,000
+                              - text: 원
+                          - generic [ref=f23e610]:
+                            - generic [ref=f23e611]: 배송정보,
+                            - generic [ref=f23e613]: 12/14(월) 발송
+                          - generic [ref=f23e614]:
+                            - generic [ref=f23e615]: 기타 정보,
+                            - generic [ref=f23e616]:
+                              - generic [ref=f23e617]: "배송비 :"
+                              - text: 3,000
+                          - generic [ref=f23e618]:
+                            - generic [ref=f23e619]: 리뷰,
+                            - generic [ref=f23e620]: 리뷰 1
+                            - generic [ref=f23e621]: 개
+                    - listitem [ref=f23e622]:
+                      - generic [ref=f23e624]:
+                        - link [ref=f23e625] [cursor=pointer]:
+                          - /url: kakaofriends/products/818973636
+                        - button [ref=f23e628] [cursor=pointer]:
+                          - generic [ref=f23e629]: 찜하기
+                        - generic [aria-hidden] [ref=f23e632]:
+                          - generic [ref=f23e633]:
+                            - generic [ref=f23e634]: 상품명,
+                            - generic [ref=f23e635]: 춘식이 틴플레이트 그린
+                          - generic [ref=f23e636]:
+                            - generic [ref=f23e637]: 상품 가격,
+                            - generic [ref=f23e638]:
+                              - emphasis [ref=f23e639]: 9,000
+                              - text: 원
+                          - generic [ref=f23e640]:
+                            - generic [ref=f23e641]: 배송정보,
+                            - generic [ref=f23e643]: 12/14(월) 발송
+                          - generic [ref=f23e644]:
+                            - generic [ref=f23e645]: 기타 정보,
+                            - generic [ref=f23e646]:
+                              - generic [ref=f23e647]: "배송비 :"
+                              - text: 3,000
+                    - listitem [ref=f23e648]:
+                      - generic [ref=f23e650]:
+                        - link [ref=f23e651] [cursor=pointer]:
+                          - /url: kakaofriends/products/815968590
+                        - button [ref=f23e654] [cursor=pointer]:
+                          - generic [ref=f23e655]: 찜하기
+                        - generic [aria-hidden] [ref=f23e658]:
+                          - generic [ref=f23e659]:
+                            - generic [ref=f23e660]: 상품명,
+                            - generic [ref=f23e661]: 미키와친구들 I 프렌즈 도킹형 보조배터리5000mAh_춘식이
+                          - generic [ref=f23e662]:
+                            - generic [ref=f23e663]: 상품 가격,
+                            - generic [ref=f23e664]:
+                              - emphasis [ref=f23e665]: 32,000
+                              - text: 원
+                          - generic [ref=f23e666]:
+                            - generic [ref=f23e667]: 배송정보,
+                            - generic [ref=f23e669]: 12/14(월) 발송
+                          - generic [ref=f23e670]:
+                            - generic [ref=f23e671]: 기타 정보,
+                            - generic [ref=f23e672]: 무료배송
+                    - listitem [ref=f23e673]:
+                      - generic [ref=f23e675]:
+                        - link [ref=f23e676] [cursor=pointer]:
+                          - /url: kakaofriends/products/815968517
+                        - button [ref=f23e679] [cursor=pointer]:
+                          - generic [ref=f23e680]: 찜하기
+                        - generic [aria-hidden] [ref=f23e683]:
+                          - generic [ref=f23e684]:
+                            - generic [ref=f23e685]: 상품명,
+                            - generic [ref=f23e686]: 미키와친구들 I 프렌즈 투게더 인형_춘식이
+                          - generic [ref=f23e687]:
+                            - generic [ref=f23e688]: 상품 가격,
+                            - generic [ref=f23e689]:
+                              - emphasis [ref=f23e690]: 35,000
+                              - text: 원
+                          - generic [ref=f23e691]:
+                            - generic [ref=f23e692]: 배송정보,
+                            - generic [ref=f23e694]: 12/14(월) 발송
+                          - generic [ref=f23e695]:
+                            - generic [ref=f23e696]: 기타 정보,
+                            - generic [ref=f23e697]: 무료배송
+                          - generic [ref=f23e698]:
+                            - generic [ref=f23e699]: 리뷰,
+                            - generic [ref=f23e700]: 리뷰 7
+                            - generic [ref=f23e701]: 개
+                    - listitem [ref=f23e702]:
+                      - generic [ref=f23e704]:
+                        - link [ref=f23e705] [cursor=pointer]:
+                          - /url: kakaofriends/products/815968289
+                        - button [ref=f23e708] [cursor=pointer]:
+                          - generic [ref=f23e709]: 찜하기
+                        - generic [aria-hidden] [ref=f23e712]:
+                          - generic [ref=f23e713]:
+                            - generic [ref=f23e714]: 상품명,
+                            - generic [ref=f23e715]: 미키와친구들 I 프렌즈 릴키링인형 미키_춘식이
+                          - generic [ref=f23e716]:
+                            - generic [ref=f23e717]: 상품 가격,
+                            - generic [ref=f23e718]:
+                              - emphasis [ref=f23e719]: 19,000
+                              - text: 원
+                          - generic [ref=f23e720]:
+                            - generic [ref=f23e721]: 배송정보,
+                            - generic [ref=f23e723]: 12/14(월) 발송
+                          - generic [ref=f23e724]:
+                            - generic [ref=f23e725]: 기타 정보,
+                            - generic [ref=f23e726]:
+                              - generic [ref=f23e727]: "배송비 :"
+                              - text: 3,000
+                          - generic [ref=f23e728]:
+                            - generic [ref=f23e729]: 리뷰,
+                            - generic [ref=f23e730]: 리뷰 3
+                            - generic [ref=f23e731]: 개
+                    - listitem [ref=f23e732]:
+                      - generic [ref=f23e734]:
+                        - link [ref=f23e735] [cursor=pointer]:
+                          - /url: kakaofriends/products/815968141
+                        - button [ref=f23e738] [cursor=pointer]:
+                          - generic [ref=f23e739]: 찜하기
+                        - generic [aria-hidden] [ref=f23e742]:
+                          - generic [ref=f23e743]:
+                            - generic [ref=f23e744]: 상품명,
+                            - generic [ref=f23e745]: 미키와친구들 I 프렌즈 릴키링인형 미니_춘식이
+                          - generic [ref=f23e746]:
+                            - generic [ref=f23e747]: 상품 가격,
+                            - generic [ref=f23e748]:
+                              - emphasis [ref=f23e749]: 19,000
+                              - text: 원
+                          - generic [ref=f23e750]:
+                            - generic [ref=f23e751]: 배송정보,
+                            - generic [ref=f23e753]: 12/14(월) 발송
+                          - generic [ref=f23e754]:
+                            - generic [ref=f23e755]: 기타 정보,
+                            - generic [ref=f23e756]:
+                              - generic [ref=f23e757]: "배송비 :"
+                              - text: 3,000
+                    - listitem [ref=f23e758]:
+                      - generic [ref=f23e760]:
+                        - link [ref=f23e761] [cursor=pointer]:
+                          - /url: kakaofriends/products/815967842
+                        - button [ref=f23e764] [cursor=pointer]:
+                          - generic [ref=f23e765]: 찜하기
+                        - generic [aria-hidden] [ref=f23e768]:
+                          - generic [ref=f23e769]:
+                            - generic [ref=f23e770]: 상품명,
+                            - generic [ref=f23e771]: 미키와친구들 I 프렌즈 키캡키링 미키_춘식이
+                          - generic [ref=f23e772]:
+                            - generic [ref=f23e773]: 상품 가격,
+                            - generic [ref=f23e774]:
+                              - emphasis [ref=f23e775]: 17,000
+                              - text: 원
+                          - generic [ref=f23e776]:
+                            - generic [ref=f23e777]: 배송정보,
+                            - generic [ref=f23e779]: 12/14(월) 발송
+                          - generic [ref=f23e780]:
+                            - generic [ref=f23e781]: 기타 정보,
+                            - generic [ref=f23e782]:
+                              - generic [ref=f23e783]: "배송비 :"
+                              - text: 3,000
+                          - generic [ref=f23e784]:
+                            - generic [ref=f23e785]: 리뷰,
+                            - generic [ref=f23e786]: 리뷰 1
+                            - generic [ref=f23e787]: 개
+                    - listitem [ref=f23e788]:
+                      - generic [ref=f23e790]:
+                        - link [ref=f23e791] [cursor=pointer]:
+                          - /url: kakaofriends/products/814968622
+                        - button [ref=f23e794] [cursor=pointer]:
+                          - generic [ref=f23e795]: 찜하기
+                        - generic [aria-hidden] [ref=f23e798]:
+                          - generic [ref=f23e799]:
+                            - generic [ref=f23e800]: 상품명,
+                            - generic [ref=f23e801]: 미키와친구들 I 프렌즈 키캡키링 미니_춘식이
+                          - generic [ref=f23e802]:
+                            - generic [ref=f23e803]: 상품 가격,
+                            - generic [ref=f23e804]:
+                              - emphasis [ref=f23e805]: 17,000
+                              - text: 원
+                          - generic [ref=f23e806]:
+                            - generic [ref=f23e807]: 배송정보,
+                            - generic [ref=f23e809]: 12/14(월) 발송
+                          - generic [ref=f23e810]:
+                            - generic [ref=f23e811]: 기타 정보,
+                            - generic [ref=f23e812]:
+                              - generic [ref=f23e813]: "배송비 :"
+                              - text: 3,000
+                    - listitem [ref=f23e814]:
+                      - generic [ref=f23e816]:
+                        - link [ref=f23e817] [cursor=pointer]:
+                          - /url: kakaofriends/products/814963167
+                        - button [ref=f23e820] [cursor=pointer]:
+                          - generic [ref=f23e821]: 찜하기
+                        - generic [aria-hidden] [ref=f23e824]:
+                          - generic [ref=f23e825]:
+                            - generic [ref=f23e826]: 상품명,
+                            - generic [ref=f23e827]: 미키와친구들 I 프렌즈 데코피규어세트_춘식이
+                          - generic [ref=f23e828]:
+                            - generic [ref=f23e829]: 상품 가격,
+                            - generic [ref=f23e830]:
+                              - emphasis [ref=f23e831]: 22,000
+                              - text: 원
+                          - generic [ref=f23e832]:
+                            - generic [ref=f23e833]: 배송정보,
+                            - generic [ref=f23e835]: 12/14(월) 발송
+                          - generic [ref=f23e836]:
+                            - generic [ref=f23e837]: 기타 정보,
+                            - generic [ref=f23e838]:
+                              - generic [ref=f23e839]: "배송비 :"
+                              - text: 3,000
+                          - generic [ref=f23e840]:
+                            - generic [ref=f23e841]: 리뷰,
+                            - generic [ref=f23e842]: 리뷰 5
+                            - generic [ref=f23e843]: 개
+                    - listitem [ref=f23e844]:
+                      - generic [ref=f23e846]:
+                        - link [ref=f23e847] [cursor=pointer]:
+                          - /url: kakaofriends/products/814956460
+                        - button [ref=f23e850] [cursor=pointer]:
+                          - generic [ref=f23e851]: 찜하기
+                        - generic [aria-hidden] [ref=f23e854]:
+                          - generic [ref=f23e855]:
+                            - generic [ref=f23e856]: 상품명,
+                            - generic [ref=f23e857]: 미키와친구들 I 프렌즈 조끼수면파자마 여성용_춘식이
+                          - generic [ref=f23e858]:
+                            - generic [ref=f23e859]: 상품 가격,
+                            - generic [ref=f23e860]:
+                              - emphasis [ref=f23e861]: 59,900
+                              - text: 원
+                          - generic [ref=f23e862]:
+                            - generic [ref=f23e863]: 배송정보,
+                            - generic [ref=f23e865]: 12/14(월) 발송
+                          - generic [ref=f23e866]:
+                            - generic [ref=f23e867]: 기타 정보,
+                            - generic [ref=f23e868]: 무료배송
+                          - generic [ref=f23e869]:
+                            - generic [ref=f23e870]: 리뷰,
+                            - generic [ref=f23e871]: 리뷰 6
+                            - generic [ref=f23e872]: 개
+                    - listitem [ref=f23e873]:
+                      - generic [ref=f23e875]:
+                        - link [ref=f23e876] [cursor=pointer]:
+                          - /url: kakaofriends/products/814947521
+                        - button [ref=f23e879] [cursor=pointer]:
+                          - generic [ref=f23e880]: 찜하기
+                        - generic [aria-hidden] [ref=f23e883]:
+                          - generic [ref=f23e884]:
+                            - generic [ref=f23e885]: 상품명,
+                            - generic [ref=f23e886]: 미키와친구들 I 프렌즈 룸슬리퍼_춘식이
+                          - generic [ref=f23e887]:
+                            - generic [ref=f23e888]: 상품 가격,
+                            - generic [ref=f23e889]:
+                              - emphasis [ref=f23e890]: 29,000
+                              - text: 원
+                          - generic [ref=f23e891]:
+                            - generic [ref=f23e892]: 배송정보,
+                            - generic [ref=f23e894]: 12/14(월) 발송
+                          - generic [ref=f23e895]:
+                            - generic [ref=f23e896]: 기타 정보,
+                            - generic [ref=f23e897]:
+                              - generic [ref=f23e898]: "배송비 :"
+                              - text: 3,000
+                          - generic [ref=f23e899]:
+                            - generic [ref=f23e900]: 리뷰,
+                            - generic [ref=f23e901]: 리뷰 2
+                            - generic [ref=f23e902]: 개
+                    - listitem [ref=f23e903]:
+                      - generic [ref=f23e905]:
+                        - link [ref=f23e906] [cursor=pointer]:
+                          - /url: kakaofriends/products/814943116
+                        - button [ref=f23e909] [cursor=pointer]:
+                          - generic [ref=f23e910]: 찜하기
+                        - generic [aria-hidden] [ref=f23e913]:
+                          - generic [ref=f23e914]:
+                            - generic [ref=f23e915]: 상품명,
+                            - generic [ref=f23e916]: 미키와친구들 I 프렌즈 사각파우치_춘식이
+                          - generic [ref=f23e917]:
+                            - generic [ref=f23e918]: 상품 가격,
+                            - generic [ref=f23e919]:
+                              - emphasis [ref=f23e920]: 12,000
+                              - text: 원
+                          - generic [ref=f23e921]:
+                            - generic [ref=f23e922]: 배송정보,
+                            - generic [ref=f23e924]: 12/14(월) 발송
+                          - generic [ref=f23e925]:
+                            - generic [ref=f23e926]: 기타 정보,
+                            - generic [ref=f23e927]:
+                              - generic [ref=f23e928]: "배송비 :"
+                              - text: 3,000
+                          - generic [ref=f23e929]:
+                            - generic [ref=f23e930]: 리뷰,
+                            - generic [ref=f23e931]: 리뷰 1
+                            - generic [ref=f23e932]: 개
+                    - listitem [ref=f23e933]:
+                      - generic [ref=f23e935]:
+                        - link [ref=f23e936] [cursor=pointer]:
+                          - /url: kakaofriends/products/814941417
+                        - button [ref=f23e939] [cursor=pointer]:
+                          - generic [ref=f23e940]: 찜하기
+                        - generic [aria-hidden] [ref=f23e943]:
+                          - generic [ref=f23e944]:
+                            - generic [ref=f23e945]: 상품명,
+                            - generic [ref=f23e946]: 미키와친구들 I 프렌즈 스프링노트_춘식이
+                          - generic [ref=f23e947]:
+                            - generic [ref=f23e948]: 상품 가격,
+                            - generic [ref=f23e949]:
+                              - emphasis [ref=f23e950]: 5,500
+                              - text: 원
+                          - generic [ref=f23e951]:
+                            - generic [ref=f23e952]: 배송정보,
+                            - generic [ref=f23e954]: 12/14(월) 발송
+                          - generic [ref=f23e955]:
+                            - generic [ref=f23e956]: 기타 정보,
+                            - generic [ref=f23e957]:
+                              - generic [ref=f23e958]: "배송비 :"
+                              - text: 3,000
+                    - listitem [ref=f23e959]:
+                      - generic [ref=f23e961]:
+                        - link [ref=f23e962] [cursor=pointer]:
+                          - /url: kakaofriends/products/814940084
+                        - button [ref=f23e965] [cursor=pointer]:
+                          - generic [ref=f23e966]: 찜하기
+                        - generic [aria-hidden] [ref=f23e969]:
+                          - generic [ref=f23e970]:
+                            - generic [ref=f23e971]: 상품명,
+                            - generic [ref=f23e972]: 미키와친구들 I 프렌즈 피규어펜 미키_춘식이
+                          - generic [ref=f23e973]:
+                            - generic [ref=f23e974]: 상품 가격,
+                            - generic [ref=f23e975]:
+                              - emphasis [ref=f23e976]: 9,000
+                              - text: 원
+                          - generic [ref=f23e977]:
+                            - generic [ref=f23e978]: 배송정보,
+                            - generic [ref=f23e980]: 12/14(월) 발송
+                          - generic [ref=f23e981]:
+                            - generic [ref=f23e982]: 기타 정보,
+                            - generic [ref=f23e983]:
+                              - generic [ref=f23e984]: "배송비 :"
+                              - text: 3,000
+                    - listitem [ref=f23e985]:
+                      - generic [ref=f23e987]:
+                        - link [ref=f23e988] [cursor=pointer]:
+                          - /url: kakaofriends/products/814938386
+                        - button [ref=f23e991] [cursor=pointer]:
+                          - generic [ref=f23e992]: 찜하기
+                        - generic [aria-hidden] [ref=f23e995]:
+                          - generic [ref=f23e996]:
+                            - generic [ref=f23e997]: 상품명,
+                            - generic [ref=f23e998]: 미키와친구들 I 프렌즈 피규어펜 미니_춘식이
+                          - generic [ref=f23e999]:
+                            - generic [ref=f23e1000]: 상품 가격,
+                            - generic [ref=f23e1001]:
+                              - emphasis [ref=f23e1002]: 9,000
+                              - text: 원
+                          - generic [ref=f23e1003]:
+                            - generic [ref=f23e1004]: 배송정보,
+                            - generic [ref=f23e1006]: 12/14(월) 발송
+                          - generic [ref=f23e1007]:
+                            - generic [ref=f23e1008]: 기타 정보,
+                            - generic [ref=f23e1009]:
+                              - generic [ref=f23e1010]: "배송비 :"
+                              - text: 3,000
+                    - listitem [ref=f23e1011]:
+                      - generic [ref=f23e1013]:
+                        - link [ref=f23e1014] [cursor=pointer]:
+                          - /url: kakaofriends/products/814927091
+                        - button [ref=f23e1017] [cursor=pointer]:
+                          - generic [ref=f23e1018]: 찜하기
+                        - generic [aria-hidden] [ref=f23e1021]:
+                          - generic [ref=f23e1022]:
+                            - generic [ref=f23e1023]: 상품명,
+                            - generic [ref=f23e1024]: 미키와친구들 I 프렌즈 투명데코스티커_춘식이
+                          - generic [ref=f23e1025]:
+                            - generic [ref=f23e1026]: 상품 가격,
+                            - generic [ref=f23e1027]:
+                              - emphasis [ref=f23e1028]: 3,000
+                              - text: 원
+                          - generic [ref=f23e1029]:
+                            - generic [ref=f23e1030]: 배송정보,
+                            - generic [ref=f23e1032]: 12/14(월) 발송
+                          - generic [ref=f23e1033]:
+                            - generic [ref=f23e1034]: 기타 정보,
+                            - generic [ref=f23e1035]:
+                              - generic [ref=f23e1036]: "배송비 :"
+                              - text: 3,000
+                          - generic [ref=f23e1037]:
+                            - generic [ref=f23e1038]: 리뷰,
+                            - generic [ref=f23e1039]: 리뷰 1
+                            - generic [ref=f23e1040]: 개
+                    - listitem [ref=f23e1041]:
+                      - generic [ref=f23e1043]:
+                        - link [ref=f23e1044] [cursor=pointer]:
+                          - /url: kakaofriends/products/805396873
+                        - button [ref=f23e1047] [cursor=pointer]:
+                          - generic [ref=f23e1048]: 찜하기
+                        - generic [aria-hidden] [ref=f23e1051]:
+                          - generic [ref=f23e1052]:
+                            - generic [ref=f23e1053]: 상품명,
+                            - generic [ref=f23e1054]: 춘식떡집 구운 가래떡 말랑이_춘식이
+                          - generic [ref=f23e1055]:
+                            - generic [ref=f23e1056]: 상품 가격,
+                            - generic [ref=f23e1057]:
+                              - emphasis [ref=f23e1058]: 12,000
+                              - text: 원
+                          - generic [ref=f23e1059]:
+                            - generic [ref=f23e1060]: 배송정보,
+                            - generic [ref=f23e1062]: 12/14(월) 발송
+                          - generic [ref=f23e1063]:
+                            - generic [ref=f23e1064]: 기타 정보,
+                            - generic [ref=f23e1065]:
+                              - generic [ref=f23e1066]: "배송비 :"
+                              - text: 3,000
+                    - listitem [ref=f23e1067]:
+                      - generic [ref=f23e1069]:
+                        - link [ref=f23e1070] [cursor=pointer]:
+                          - /url: kakaofriends/products/816057356
+                        - button [ref=f23e1073] [cursor=pointer]:
+                          - generic [ref=f23e1074]: 찜하기
+                        - generic [aria-hidden] [ref=f23e1077]:
+                          - generic [ref=f23e1078]:
+                            - generic [ref=f23e1079]: 상품명,
+                            - generic [ref=f23e1080]: 오덴세X프렌즈 옛날옛춘 투웨이 루프 텀블러_춘식이
+                          - generic [ref=f23e1081]:
+                            - generic [ref=f23e1082]: 상품 가격,
+                            - generic [ref=f23e1083]:
+                              - emphasis [ref=f23e1084]: 39,900
+                              - text: 원
+                          - generic [ref=f23e1085]:
+                            - generic [ref=f23e1086]: 배송정보,
+                            - generic [ref=f23e1088]: 12/14(월) 발송
+                          - generic [ref=f23e1089]:
+                            - generic [ref=f23e1090]: 기타 정보,
+                            - generic [ref=f23e1091]: 무료배송
+                          - generic [ref=f23e1092]:
+                            - generic [ref=f23e1093]: 리뷰,
+                            - generic [ref=f23e1094]: 리뷰 4
+                            - generic [ref=f23e1095]: 개
+                    - listitem [ref=f23e1096]:
+                      - generic [ref=f23e1098]:
+                        - link [ref=f23e1099] [cursor=pointer]:
+                          - /url: kakaofriends/products/812926139
+                        - button [ref=f23e1102] [cursor=pointer]:
+                          - generic [ref=f23e1103]: 찜하기
+                        - generic [aria-hidden] [ref=f23e1106]:
+                          - generic [ref=f23e1107]:
+                            - generic [ref=f23e1108]: 상품명,
+                            - generic [ref=f23e1109]: 윈터 무드 핫팩 복심이 온천
+                          - generic [ref=f23e1110]:
+                            - generic [ref=f23e1111]: 상품 가격,
+                            - generic [ref=f23e1112]:
+                              - emphasis [ref=f23e1113]: 1,500
+                              - text: 원
+                          - generic [ref=f23e1114]:
+                            - generic [ref=f23e1115]: 배송정보,
+                            - generic [ref=f23e1117]: 12/14(월) 발송
+                          - generic [ref=f23e1118]:
+                            - generic [ref=f23e1119]: 기타 정보,
+                            - generic [ref=f23e1120]:
+                              - generic [ref=f23e1121]: "배송비 :"
+                              - text: 3,000
+                    - listitem [ref=f23e1122]:
+                      - generic [ref=f23e1124]:
+                        - link [ref=f23e1125] [cursor=pointer]:
+                          - /url: kakaofriends/products/812923514
+                        - button [ref=f23e1128] [cursor=pointer]:
+                          - generic [ref=f23e1129]: 찜하기
+                        - generic [aria-hidden] [ref=f23e1132]:
+                          - generic [ref=f23e1133]:
+                            - generic [ref=f23e1134]: 상품명,
+                            - generic [ref=f23e1135]: 춘식이 타월 포켓 방수 앞치마 블루
+                          - generic [ref=f23e1136]:
+                            - generic [ref=f23e1137]: 상품 가격,
+                            - generic [ref=f23e1138]:
+                              - emphasis [ref=f23e1139]: 17,900
+                              - text: 원
+                          - generic [ref=f23e1140]:
+                            - generic [ref=f23e1141]: 배송정보,
+                            - generic [ref=f23e1143]: 12/14(월) 발송
+                          - generic [ref=f23e1144]:
+                            - generic [ref=f23e1145]: 기타 정보,
+                            - generic [ref=f23e1146]:
+                              - generic [ref=f23e1147]: "배송비 :"
+                              - text: 3,000
+                          - generic [ref=f23e1148]:
+                            - generic [ref=f23e1149]: 리뷰,
+                            - generic [ref=f23e1150]: 리뷰 1
+                            - generic [ref=f23e1151]: 개
+                    - listitem [ref=f23e1152]:
+                      - generic [ref=f23e1154]:
+                        - link [ref=f23e1155] [cursor=pointer]:
+                          - /url: kakaofriends/products/812175836
+                        - button [ref=f23e1158] [cursor=pointer]:
+                          - generic [ref=f23e1159]: 찜하기
+                        - generic [aria-hidden] [ref=f23e1162]:
+                          - generic [ref=f23e1163]:
+                            - generic [ref=f23e1164]: 상품명,
+                            - generic [ref=f23e1165]: 냠냠춘 몰캉 K-간식 랜덤 키링인형 4종 풀세트_춘식이
+                          - generic [ref=f23e1167]:
+                            - generic [ref=f23e1168]: 원가,
+                            - emphasis [ref=f23e1169]: 60,000
+                            - text: 원
+                          - generic [ref=f23e1170]:
+                            - generic [ref=f23e1171]: 상품 가격,
+                            - generic [ref=f23e1172]: 18%
+                            - generic [ref=f23e1173]:
+                              - emphasis [ref=f23e1174]: 49,000
+                              - text: 원
+                          - generic [ref=f23e1175]:
+                            - generic [ref=f23e1176]: 배송정보,
+                            - generic [ref=f23e1178]: 12/14(월) 발송
+                          - generic [ref=f23e1179]:
+                            - generic [ref=f23e1180]: 기타 정보,
+                            - generic [ref=f23e1181]: 무료배송
+                          - generic [ref=f23e1182]:
+                            - generic [ref=f23e1183]: 리뷰,
+                            - generic [ref=f23e1184]: 리뷰 2
+                            - generic [ref=f23e1185]: 개
+                    - listitem [ref=f23e1186]:
+                      - generic [ref=f23e1188]:
+                        - link [ref=f23e1189] [cursor=pointer]:
+                          - /url: kakaofriends/products/812130790
+                        - button [ref=f23e1192] [cursor=pointer]:
+                          - generic [ref=f23e1193]: 찜하기
+                        - generic [aria-hidden] [ref=f23e1196]:
+                          - generic [ref=f23e1197]:
+                            - generic [ref=f23e1198]: 상품명,
+                            - generic [ref=f23e1199]: 냠냠춘 몰캉 K-간식 랜덤 키링인형_춘식이
+                          - generic [ref=f23e1200]:
+                            - generic [ref=f23e1201]: 상품 가격,
+                            - generic [ref=f23e1202]:
+                              - emphasis [ref=f23e1203]: 15,000
+                              - text: 원
+                          - generic [ref=f23e1204]:
+                            - generic [ref=f23e1205]: 배송정보,
+                            - generic [ref=f23e1207]: 12/14(월) 발송
+                          - generic [ref=f23e1208]:
+                            - generic [ref=f23e1209]: 기타 정보,
+                            - generic [ref=f23e1210]:
+                              - generic [ref=f23e1211]: "배송비 :"
+                              - text: 3,000
+                          - generic [ref=f23e1212]:
+                            - generic [ref=f23e1213]: 리뷰,
+                            - generic [ref=f23e1214]: 리뷰 1
+                            - generic [ref=f23e1215]: 개
+                    - listitem [ref=f23e1216]:
+                      - generic [ref=f23e1218]:
+                        - link [ref=f23e1219] [cursor=pointer]:
+                          - /url: kakaofriends/products/811628471
+                        - button [ref=f23e1222] [cursor=pointer]:
+                          - generic [ref=f23e1223]: 찜하기
+                        - generic [aria-hidden] [ref=f23e1226]:
+                          - generic [ref=f23e1227]:
+                            - generic [ref=f23e1228]: 상품명,
+                            - generic [ref=f23e1229]: 행운기원 달항아리&액막이명태 피규어마그넷_춘식이
+                          - generic [ref=f23e1230]:
+                            - generic [ref=f23e1231]: 상품 가격,
+                            - generic [ref=f23e1232]:
+                              - emphasis [ref=f23e1233]: 19,000
+                              - text: 원
+                          - generic [ref=f23e1234]:
+                            - generic [ref=f23e1235]: 배송정보,
+                            - generic [ref=f23e1237]: 12/14(월) 발송
+                          - generic [ref=f23e1238]:
+                            - generic [ref=f23e1239]: 기타 정보,
+                            - generic [ref=f23e1240]:
+                              - generic [ref=f23e1241]: "배송비 :"
+                              - text: 3,000
+                          - generic [ref=f23e1242]:
+                            - generic [ref=f23e1243]: 리뷰,
+                            - generic [ref=f23e1244]: 리뷰 3
+                            - generic [ref=f23e1245]: 개
+                    - listitem [ref=f23e1246]:
+                      - generic [ref=f23e1248]:
+                        - link [ref=f23e1249] [cursor=pointer]:
+                          - /url: kakaofriends/products/811626439
+                        - button [ref=f23e1252] [cursor=pointer]:
+                          - generic [ref=f23e1253]: 찜하기
+                        - generic [aria-hidden] [ref=f23e1256]:
+                          - generic [ref=f23e1257]:
+                            - generic [ref=f23e1258]: 상품명,
+                            - generic [ref=f23e1259]: 엔젤&데빌 엔젤 키링인형_리틀어피치
+                          - generic [ref=f23e1260]:
+                            - generic [ref=f23e1261]: 상품 가격,
+                            - generic [ref=f23e1262]:
+                              - emphasis [ref=f23e1263]: 17,000
+                              - text: 원
+                          - generic [ref=f23e1264]:
+                            - generic [ref=f23e1265]: 배송정보,
+                            - generic [ref=f23e1267]: 12/14(월) 발송
+                          - generic [ref=f23e1268]:
+                            - generic [ref=f23e1269]: 기타 정보,
+                            - generic [ref=f23e1270]:
+                              - generic [ref=f23e1271]: "배송비 :"
+                              - text: 3,000
+                          - generic [ref=f23e1272]:
+                            - generic [ref=f23e1273]: 리뷰,
+                            - generic [ref=f23e1274]: 리뷰 1
+                            - generic [ref=f23e1275]: 개
+                    - listitem [ref=f23e1276]:
+                      - generic [ref=f23e1278]:
+                        - link [ref=f23e1279] [cursor=pointer]:
+                          - /url: kakaofriends/products/811625035
+                        - button [ref=f23e1282] [cursor=pointer]:
+                          - generic [ref=f23e1283]: 찜하기
+                        - generic [aria-hidden] [ref=f23e1286]:
+                          - generic [ref=f23e1287]:
+                            - generic [ref=f23e1288]: 상품명,
+                            - generic [ref=f23e1289]: 엔젤&데빌 데빌 키링인형_리틀어피치
+                          - generic [ref=f23e1290]:
+                            - generic [ref=f23e1291]: 상품 가격,
+                            - generic [ref=f23e1292]:
+                              - emphasis [ref=f23e1293]: 17,000
+                              - text: 원
+                          - generic [ref=f23e1294]:
+                            - generic [ref=f23e1295]: 배송정보,
+                            - generic [ref=f23e1297]: 12/14(월) 발송
+                          - generic [ref=f23e1298]:
+                            - generic [ref=f23e1299]: 기타 정보,
+                            - generic [ref=f23e1300]:
+                              - generic [ref=f23e1301]: "배송비 :"
+                              - text: 3,000
+                          - generic [ref=f23e1302]:
+                            - generic [ref=f23e1303]: 리뷰,
+                            - generic [ref=f23e1304]: 리뷰 1
+                            - generic [ref=f23e1305]: 개
+                    - listitem [ref=f23e1306]:
+                      - generic [ref=f23e1308]:
+                        - link [ref=f23e1309] [cursor=pointer]:
+                          - /url: kakaofriends/products/811621719
+                        - button [ref=f23e1312] [cursor=pointer]:
+                          - generic [ref=f23e1313]: 찜하기
+                        - generic [aria-hidden] [ref=f23e1316]:
+                          - generic [ref=f23e1317]:
+                            - generic [ref=f23e1318]: 상품명,
+                            - generic [ref=f23e1319]: 엔젤&데빌 엔젤 필로우_리틀어피치
+                          - generic [ref=f23e1320]:
+                            - generic [ref=f23e1321]: 상품 가격,
+                            - generic [ref=f23e1322]:
+                              - emphasis [ref=f23e1323]: 24,000
+                              - text: 원
+                          - generic [ref=f23e1324]:
+                            - generic [ref=f23e1325]: 배송정보,
+                            - generic [ref=f23e1327]: 12/14(월) 발송
+                          - generic [ref=f23e1328]:
+                            - generic [ref=f23e1329]: 기타 정보,
+                            - generic [ref=f23e1330]:
+                              - generic [ref=f23e1331]: "배송비 :"
+                              - text: 3,000
+                          - generic [ref=f23e1332]:
+                            - generic [ref=f23e1333]: 리뷰,
+                            - generic [ref=f23e1334]: 리뷰 1
+                            - generic [ref=f23e1335]: 개
+                    - listitem [ref=f23e1336]:
+                      - generic [ref=f23e1338]:
+                        - link [ref=f23e1339] [cursor=pointer]:
+                          - /url: kakaofriends/products/811619393
+                        - button [ref=f23e1342] [cursor=pointer]:
+                          - generic [ref=f23e1343]: 찜하기
+                        - generic [aria-hidden] [ref=f23e1346]:
+                          - generic [ref=f23e1347]:
+                            - generic [ref=f23e1348]: 상품명,
+                            - generic [ref=f23e1349]: 엔젤&데빌 LED 키캡키링_리틀어피치
+                          - generic [ref=f23e1350]:
+                            - generic [ref=f23e1351]: 상품 가격,
+                            - generic [ref=f23e1352]:
+                              - emphasis [ref=f23e1353]: 15,000
+                              - text: 원
+                          - generic [ref=f23e1354]:
+                            - generic [ref=f23e1355]: 배송정보,
+                            - generic [ref=f23e1357]: 12/14(월) 발송
+                          - generic [ref=f23e1358]:
+                            - generic [ref=f23e1359]: 기타 정보,
+                            - generic [ref=f23e1360]:
+                              - generic [ref=f23e1361]: "배송비 :"
+                              - text: 3,000
+                          - generic [ref=f23e1362]:
+                            - generic [ref=f23e1363]: 리뷰,
+                            - generic [ref=f23e1364]: 리뷰 2
+                            - generic [ref=f23e1365]: 개
+              - list [ref=f23e1369]:
+                - listitem [ref=f23e1370]:
+                  - link [ref=f23e1371] [cursor=pointer]:
+                    - /url: kakaofriends/custom/exhibitions/51814?showMenu=false
+                    - generic [ref=f23e1373]: NEW
+                - listitem [ref=f23e1374]:
+                  - link [ref=f23e1375] [cursor=pointer]:
+                    - /url: kakaofriends/custom/category/7478375a1c7c4944befd972314b9e87c?showMenu=false
+                    - generic [ref=f23e1377]: 춘식이
+                - listitem [ref=f23e1378]:
+                  - link [ref=f23e1379] [cursor=pointer]:
+                    - /url: kakaofriends/custom/category/69d5b59721fb456b8f1b1060144ae949?showMenu=false
+                    - generic [ref=f23e1381]: 라이언
+                - listitem [ref=f23e1382]:
+                  - link [ref=f23e1383] [cursor=pointer]:
+                    - /url: kakaofriends/custom/category/b1138eaf7f314519a8277bf6b1f6af80?showMenu=false
+                    - generic [ref=f23e1385]: 복심이
+                - listitem [ref=f23e1386]:
+                  - link [ref=f23e1387] [cursor=pointer]:
+                    - /url: kakaofriends/custom/pcms/documents/05545334311a42a89a0ca0c35091682a?showMenu=false
+                    - generic [ref=f23e1389]: SALE
+                - listitem [ref=f23e1390]:
+                  - link [ref=f23e1391] [cursor=pointer]:
+                    - /url: kakaofriends/custom/exhibitions/55205?showMenu=false
+                    - generic [ref=f23e1393]: 키링인형
+                - listitem [ref=f23e1394]:
+                  - link [ref=f23e1395] [cursor=pointer]:
+                    - /url: kakaofriends/custom/pcms/documents/9ff872ab214e4aa29d79e8bf7b956508?showMenu=false
+                    - generic [ref=f23e1397]: 차량템
+                - listitem [ref=f23e1398]:
+                  - link [ref=f23e1399] [cursor=pointer]:
+                    - /url: kakaofriends/custom/pcms/documents/f67e71fd5d2e4fb7a0a667d61597abf1?showMenu=false
+                    - generic [ref=f23e1401]: 리빙템
+                - listitem [ref=f23e1402]:
+                  - link [ref=f23e1403] [cursor=pointer]:
+                    - /url: kakaofriends/custom/pcms/documents/ab0d7f9cb2814023afd803b3d26d3a50?showMenu=false
+                    - generic [ref=f23e1405]: 테크
+                - listitem [ref=f23e1406]:
+                  - link [ref=f23e1407] [cursor=pointer]:
+                    - /url: kakaofriends/custom/pcms/documents/55d5640c99ad469f9ef08bea1d60d5ba?showMenu=false
+                    - generic [ref=f23e1409]: 다이어리
+              - generic [ref=f23e1412]:
+                - heading [level=4] [ref=f23e1414]: BEST 제일 잘 나가요
+                - generic [ref=f23e1416]:
+                  - generic [ref=f23e1417]: 상품 목록
+                  - list [ref=f23e1418]:
+                    - listitem [ref=f23e1419]:
+                      - generic [ref=f23e1421]:
+                        - link [ref=f23e1422] [cursor=pointer]:
+                          - /url: kakaofriends/products/827600965
+                        - generic [ref=f23e1423]:
+                          - generic [ref=f23e1426]:
+                            - text: "1"
+                            - generic [ref=f23e1427]: 위
+                          - button [ref=f23e1428] [cursor=pointer]:
+                            - generic [ref=f23e1429]: 찜하기
+                        - generic [aria-hidden] [ref=f23e1432]:
+                          - generic [ref=f23e1433]:
+                            - generic [ref=f23e1434]: 상품명,
+                            - generic [ref=f23e1435]: 프렌즈in제주 제주가득 키링인형 해녀_춘식이
+                          - generic [ref=f23e1436]:
+                            - generic [ref=f23e1437]: 상품 가격,
+                            - generic [ref=f23e1438]:
+                              - emphasis [ref=f23e1439]: 18,000
+                              - text: 원
+                          - generic [ref=f23e1440]:
+                            - generic [ref=f23e1441]: 배송정보,
+                            - generic [ref=f23e1443]: 12/14(월) 발송
+                          - generic [ref=f23e1444]:
+                            - generic [ref=f23e1445]: 기타 정보,
+                            - generic [ref=f23e1446]:
+                              - generic [ref=f23e1447]: "배송비 :"
+                              - text: 3,000
+                    - listitem [ref=f23e1448]:
+                      - generic [ref=f23e1450]:
+                        - link [ref=f23e1451] [cursor=pointer]:
+                          - /url: kakaofriends/products/827601349
+                        - generic [ref=f23e1452]:
+                          - generic [ref=f23e1455]:
+                            - text: "2"
+                            - generic [ref=f23e1456]: 위
+                          - button [ref=f23e1457] [cursor=pointer]:
+                            - generic [ref=f23e1458]: 찜하기
+                        - generic [aria-hidden] [ref=f23e1461]:
+                          - generic [ref=f23e1462]:
+                            - generic [ref=f23e1463]: 상품명,
+                            - generic [ref=f23e1464]: 프렌즈in제주 제주가득 키링인형 녹차_춘식이
+                          - generic [ref=f23e1465]:
+                            - generic [ref=f23e1466]: 상품 가격,
+                            - generic [ref=f23e1467]:
+                              - emphasis [ref=f23e1468]: 18,000
+                              - text: 원
+                          - generic [ref=f23e1469]:
+                            - generic [ref=f23e1470]: 배송정보,
+                            - generic [ref=f23e1472]: 12/14(월) 발송
+                          - generic [ref=f23e1473]:
+                            - generic [ref=f23e1474]: 기타 정보,
+                            - generic [ref=f23e1475]:
+                              - generic [ref=f23e1476]: "배송비 :"
+                              - text: 3,000
+                    - listitem [ref=f23e1477]:
+                      - generic [ref=f23e1479]:
+                        - link [ref=f23e1480] [cursor=pointer]:
+                          - /url: kakaofriends/products/827538293
+                        - generic [ref=f23e1481]:
+                          - generic [ref=f23e1484]:
+                            - text: "3"
+                            - generic [ref=f23e1485]: 위
+                          - button [ref=f23e1486] [cursor=pointer]:
+                            - generic [ref=f23e1487]: 찜하기
+                        - generic [aria-hidden] [ref=f23e1490]:
+                          - generic [ref=f23e1491]:
+                            - generic [ref=f23e1492]: 상품명,
+                            - generic [ref=f23e1493]: 프렌즈in제주 랜덤피규어_춘식이
+                          - generic [ref=f23e1494]:
+                            - generic [ref=f23e1495]: 상품 가격,
+                            - generic [ref=f23e1496]:
+                              - emphasis [ref=f23e1497]: 15,000
+                              - text: 원
+                          - generic [ref=f23e1498]:
+                            - generic [ref=f23e1499]: 배송정보,
+                            - generic [ref=f23e1501]: 12/14(월) 발송
+                          - generic [ref=f23e1502]:
+                            - generic [ref=f23e1503]: 기타 정보,
+                            - generic [ref=f23e1504]:
+                              - generic [ref=f23e1505]: "배송비 :"
+                              - text: 3,000
+                    - listitem [ref=f23e1506]:
+                      - generic [ref=f23e1508]:
+                        - link [ref=f23e1509] [cursor=pointer]:
+                          - /url: kakaofriends/products/628002625
+                        - generic [ref=f23e1510]:
+                          - generic [ref=f23e1513]:
+                            - text: "4"
+                            - generic [ref=f23e1514]: 위
+                          - button [ref=f23e1515] [cursor=pointer]:
+                            - generic [ref=f23e1516]: 찜하기
+                        - generic [aria-hidden] [ref=f23e1519]:
+                          - generic [ref=f23e1520]:
+                            - generic [ref=f23e1521]: 상품명,
+                            - generic [ref=f23e1522]: 한교동 X 프렌즈 때타올(2P)_춘식이
+                          - generic [ref=f23e1523]:
+                            - generic [ref=f23e1524]: 상품 가격,
+                            - generic [ref=f23e1525]:
+                              - emphasis [ref=f23e1526]: 8,000
+                              - text: 원
+                          - generic [ref=f23e1527]:
+                            - generic [ref=f23e1528]: 배송정보,
+                            - generic [ref=f23e1530]: 12/14(월) 발송
+                          - generic [ref=f23e1531]:
+                            - generic [ref=f23e1532]: 기타 정보,
+                            - generic [ref=f23e1533]:
+                              - generic [ref=f23e1534]: "배송비 :"
+                              - text: 3,000
+                          - generic [ref=f23e1535]:
+                            - generic [ref=f23e1536]: 리뷰,
+                            - generic [ref=f23e1537]: 만족률
+                            - generic [ref=f23e1538]: 92% 만족
+                            - generic [ref=f23e1540]: 리뷰 12
+                            - generic [ref=f23e1541]: 개
+                    - listitem [ref=f23e1542]:
+                      - generic [ref=f23e1544]:
+                        - link [ref=f23e1545] [cursor=pointer]:
+                          - /url: kakaofriends/products/802837114
+                        - generic [ref=f23e1546]:
+                          - generic [ref=f23e1549]:
+                            - text: "5"
+                            - generic [ref=f23e1550]: 위
+                          - button [ref=f23e1551] [cursor=pointer]:
+                            - generic [ref=f23e1552]: 찜하기
+                        - generic [aria-hidden] [ref=f23e1555]:
+                          - generic [ref=f23e1556]:
+                            - generic [ref=f23e1557]: 상품명,
+                            - generic [ref=f23e1558]: 2027 행운의 다이어리 세트 라이트 그린_춘식이
+                          - generic [ref=f23e1559]:
+                            - generic [ref=f23e1560]: 상품 가격,
+                            - generic [ref=f23e1561]:
+                              - emphasis [ref=f23e1562]: 29,000
+                              - text: 원
+                          - generic [ref=f23e1563]:
+                            - generic [ref=f23e1564]: 배송정보,
+                            - generic [ref=f23e1566]: 12/14(월) 발송
+                          - generic [ref=f23e1567]:
+                            - generic [ref=f23e1568]: 기타 정보,
+                            - generic [ref=f23e1569]:
+                              - generic [ref=f23e1570]: "배송비 :"
+                              - text: 3,000
+                          - generic [ref=f23e1571]:
+                            - generic [ref=f23e1572]: 리뷰,
+                            - generic [ref=f23e1573]: 만족률
+                            - generic [ref=f23e1574]: 92% 만족
+                            - generic [ref=f23e1576]: 리뷰 25
+                            - generic [ref=f23e1577]: 개
+                - link [ref=f23e1578] [cursor=pointer]:
+                  - /url: kakaofriends/best?sort=DAILY_BEST&showMenu=false
+                  - text: 베스트 랭킹상품 더보기
+              - generic [ref=f23e1582]:
+                - heading [level=4] [ref=f23e1583]: 슬라이드 배너
+                - group [ref=f23e1589]:
+                  - link [ref=f23e1590] [cursor=pointer]:
+                    - /url: kakaofriends/custom/pcms/documents/61c6e54bb1b749b6b98c3b30b2403056
+              - generic [ref=f23e1593]:
+                - heading [level=4] [ref=f23e1594]: 프렌즈X콜라보 바로가기
+                - list [ref=f23e1596]:
+                  - listitem [ref=f23e1597]:
+                    - link [ref=f23e1598] [cursor=pointer]:
+                      - /url: kakaofriends/custom/pcms/documents/ccb70efbcf59442eb4955412bd15d4f0?showMenu=false
+                      - generic [ref=f23e1600]: 해리 포터
+                  - listitem [ref=f23e1601]:
+                    - link [ref=f23e1602] [cursor=pointer]:
+                      - /url: kakaofriends/custom/pcms/documents/29452d41d06547c3aa514d0f6da4d62f?showMenu=false
+                      - generic [ref=f23e1604]: 칩앤데일
+                  - listitem [ref=f23e1605]:
+                    - link [ref=f23e1606] [cursor=pointer]:
+                      - /url: kakaofriends/custom/pcms/documents/8e95221d1a824fa19d5d14de9f71f17d?showMenu=false
+                      - generic [ref=f23e1608]: 짱구
+                  - listitem [ref=f23e1609]:
+                    - link [ref=f23e1610] [cursor=pointer]:
+                      - /url: kakaofriends/custom/pcms/documents/b5d998eb1aca468dae4d588994d71744?showMenu=false
+                      - generic [ref=f23e1612]: 폼폼푸린
+              - generic [ref=f23e1614]:
+                - heading [level=4] [ref=f23e1615]: 인기테마 바로가기
+                - list [ref=f23e1617]:
+                  - listitem [ref=f23e1618]:
+                    - link [ref=f23e1619] [cursor=pointer]:
+                      - /url: kakaofriends/custom/pcms/documents/acc8f238034b459b877d25ccd0ee1d16?showMenu=false
+                      - generic [ref=f23e1621]: 옛날옛춘
+                  - listitem [ref=f23e1622]:
+                    - link [ref=f23e1623] [cursor=pointer]:
+                      - /url: kakaofriends/custom/pcms/documents/9ed78e6c4d4948f6b5f4ff68fc9db7e7?showMenu=false
+                      - generic [ref=f23e1625]: 우가춘가
+                  - listitem [ref=f23e1626]:
+                    - link [ref=f23e1627] [cursor=pointer]:
+                      - /url: kakaofriends/custom/pcms/documents/6bf4139f6abb4c37ac61fc49ef3edbfa?showMenu=false
+                      - generic [ref=f23e1629]: 춘수산
+                  - listitem [ref=f23e1630]:
+                    - link [ref=f23e1631] [cursor=pointer]:
+                      - /url: kakaofriends/custom/pcms/documents/b8e9bde0b6474f53a1b0f2e7f816e551?showMenu=false
+                      - generic [ref=f23e1633]: 춘꿈틀이
+              - generic [ref=f23e1635]:
+                - link [ref=f23e1637] [cursor=pointer]:
+                  - /url: kakaofriends/exhibitions/63885
+                - strong [ref=f23e1640]:
+                  - generic [ref=f23e1641]: "기획전명 :"
+                  - text: 매일 들리고 싶은 춘식이네 마켓
+                - generic [ref=f23e1645]:
+                  - group [ref=f23e1646]:
+                    - generic [ref=f23e1648]:
+                      - generic [ref=f23e1649]: 상품 목록
+                      - list [ref=f23e1650]:
+                        - listitem [ref=f23e1651]:
+                          - generic [ref=f23e1653]:
+                            - link [ref=f23e1654] [cursor=pointer]:
+                              - /url: kakaofriends/exhibitions/63885
+                            - button [ref=f23e1657] [cursor=pointer]:
+                              - generic [ref=f23e1658]: 찜하기
+                            - generic [aria-hidden] [ref=f23e1661]:
+                              - generic [ref=f23e1662]:
+                                - generic [ref=f23e1663]: 상품명,
+                                - generic [ref=f23e1664]: 그로서리마켓 로프바스켓 2종 풀세트_춘식이
+                              - generic [ref=f23e1665]:
+                                - generic [ref=f23e1666]: 상품 가격,
+                                - generic [ref=f23e1667]: 15%
+                                - generic [ref=f23e1668]:
+                                  - emphasis [ref=f23e1669]: 52,500
+                                  - text: 원
+                              - generic [ref=f23e1670]:
+                                - generic [ref=f23e1671]: 배송정보,
+                                - generic [ref=f23e1673]: 12/14(월) 발송
+                              - generic [ref=f23e1674]:
+                                - generic [ref=f23e1675]: 기타 정보,
+                                - generic [ref=f23e1676]: 무료배송
+                        - listitem [ref=f23e1677]:
+                          - generic [ref=f23e1679]:
+                            - link [ref=f23e1680] [cursor=pointer]:
+                              - /url: kakaofriends/exhibitions/63885
+                            - button [ref=f23e1683] [cursor=pointer]:
+                              - generic [ref=f23e1684]: 찜하기
+                            - generic [aria-hidden] [ref=f23e1687]:
+                              - generic [ref=f23e1688]:
+                                - generic [ref=f23e1689]: 상품명,
+                                - generic [ref=f23e1690]: 그로서리마켓 제빵사 키링인형_춘식이
+                              - generic [ref=f23e1691]:
+                                - generic [ref=f23e1692]: 상품 가격,
+                                - generic [ref=f23e1693]:
+                                  - emphasis [ref=f23e1694]: 16,000
+                                  - text: 원
+                              - generic [ref=f23e1695]:
+                                - generic [ref=f23e1696]: 배송정보,
+                                - generic [ref=f23e1698]: 12/14(월) 발송
+                              - generic [ref=f23e1699]:
+                                - generic [ref=f23e1700]: 기타 정보,
+                                - generic [ref=f23e1701]:
+                                  - generic [ref=f23e1702]: "배송비 :"
+                                  - text: 3,000
+                        - listitem [ref=f23e1703]:
+                          - generic [ref=f23e1705]:
+                            - link [ref=f23e1706] [cursor=pointer]:
+                              - /url: kakaofriends/exhibitions/63885
+                            - button [ref=f23e1709] [cursor=pointer]:
+                              - generic [ref=f23e1710]: 찜하기
+                            - generic [aria-hidden] [ref=f23e1713]:
+                              - generic [ref=f23e1714]:
+                                - generic [ref=f23e1715]: 상품명,
+                                - generic [ref=f23e1716]: 그로서리마켓 버터 미니 러그_춘식이
+                              - generic [ref=f23e1717]:
+                                - generic [ref=f23e1718]: 상품 가격,
+                                - generic [ref=f23e1719]:
+                                  - emphasis [ref=f23e1720]: 14,000
+                                  - text: 원
+                              - generic [ref=f23e1721]:
+                                - generic [ref=f23e1722]: 배송정보,
+                                - generic [ref=f23e1724]: 12/14(월) 발송
+                              - generic [ref=f23e1725]:
+                                - generic [ref=f23e1726]: 기타 정보,
+                                - generic [ref=f23e1727]:
+                                  - generic [ref=f23e1728]: "배송비 :"
+                                  - text: 3,000
+                  - group [ref=f23e1729]:
+                    - generic [ref=f23e1731]:
+                      - generic [ref=f23e1732]: 상품 목록
+                      - list [ref=f23e1733]:
+                        - listitem [ref=f23e1734]:
+                          - generic [ref=f23e1736]:
+                            - link [ref=f23e1737] [cursor=pointer]:
+                              - /url: kakaofriends/exhibitions/63885
+                            - button [ref=f23e1740] [cursor=pointer]:
+                              - generic [ref=f23e1741]: 찜하기
+                            - generic [aria-hidden] [ref=f23e1744]:
+                              - generic [ref=f23e1745]:
+                                - generic [ref=f23e1746]: 상품명,
+                                - generic [ref=f23e1747]: 그로서리마켓 피넛버터 로프바스켓 S_춘식이
+                              - generic [ref=f23e1748]:
+                                - generic [ref=f23e1749]: 상품 가격,
+                                - generic [ref=f23e1750]:
+                                  - emphasis [ref=f23e1751]: 24,000
+                                  - text: 원
+                              - generic [ref=f23e1752]:
+                                - generic [ref=f23e1753]: 배송정보,
+                                - generic [ref=f23e1755]: 12/14(월) 발송
+                              - generic [ref=f23e1756]:
+                                - generic [ref=f23e1757]: 기타 정보,
+                                - generic [ref=f23e1758]:
+                                  - generic [ref=f23e1759]: "배송비 :"
+                                  - text: 3,000
+                        - listitem [ref=f23e1760]:
+                          - generic [ref=f23e1762]:
+                            - link [ref=f23e1763] [cursor=pointer]:
+                              - /url: kakaofriends/exhibitions/63885
+                            - button [ref=f23e1766] [cursor=pointer]:
+                              - generic [ref=f23e1767]: 찜하기
+                            - generic [aria-hidden] [ref=f23e1770]:
+                              - generic [ref=f23e1771]:
+                                - generic [ref=f23e1772]: 상품명,
+                                - generic [ref=f23e1773]: 그로서리마켓 꿀단지 로프바스켓 L_춘식이
+                              - generic [ref=f23e1774]:
+                                - generic [ref=f23e1775]: 상품 가격,
+                                - generic [ref=f23e1776]:
+                                  - emphasis [ref=f23e1777]: 38,000
+                                  - text: 원
+                              - generic [ref=f23e1778]:
+                                - generic [ref=f23e1779]: 배송정보,
+                                - generic [ref=f23e1781]: 12/14(월) 발송
+                              - generic [ref=f23e1782]:
+                                - generic [ref=f23e1783]: 기타 정보,
+                                - generic [ref=f23e1784]: 무료배송
+                        - listitem [ref=f23e1785]:
+                          - generic [ref=f23e1787]:
+                            - link [ref=f23e1788] [cursor=pointer]:
+                              - /url: kakaofriends/exhibitions/63885
+                            - button [ref=f23e1791] [cursor=pointer]:
+                              - generic [ref=f23e1792]: 찜하기
+                            - generic [aria-hidden] [ref=f23e1795]:
+                              - generic [ref=f23e1796]:
+                                - generic [ref=f23e1797]: 상품명,
+                                - generic [ref=f23e1798]: 그로서리마켓 드립백 티백 틴케이스_춘식이
+                              - generic [ref=f23e1799]:
+                                - generic [ref=f23e1800]: 상품 가격,
+                                - generic [ref=f23e1801]:
+                                  - emphasis [ref=f23e1802]: 13,000
+                                  - text: 원
+                              - generic [ref=f23e1803]:
+                                - generic [ref=f23e1804]: 배송정보,
+                                - generic [ref=f23e1806]: 12/14(월) 발송
+                              - generic [ref=f23e1807]:
+                                - generic [ref=f23e1808]: 기타 정보,
+                                - generic [ref=f23e1809]:
+                                  - generic [ref=f23e1810]: "배송비 :"
+                                  - text: 3,000
+                  - group [ref=f23e1811]:
+                    - generic [ref=f23e1813]:
+                      - generic [ref=f23e1814]: 상품 목록
+                      - list [ref=f23e1815]:
+                        - listitem [ref=f23e1816]:
+                          - generic [ref=f23e1818]:
+                            - link [ref=f23e1819] [cursor=pointer]:
+                              - /url: kakaofriends/exhibitions/63885
+                            - button [ref=f23e1822] [cursor=pointer]:
+                              - generic [ref=f23e1823]: 찜하기
+                            - generic [aria-hidden] [ref=f23e1826]:
+                              - generic [ref=f23e1827]:
+                                - generic [ref=f23e1828]: 상품명,
+                                - generic [ref=f23e1829]: 그로서리마켓 핸드 타월_춘식이
+                              - generic [ref=f23e1830]:
+                                - generic [ref=f23e1831]: 상품 가격,
+                                - generic [ref=f23e1832]:
+                                  - emphasis [ref=f23e1833]: 15,000
+                                  - text: 원
+                              - generic [ref=f23e1834]:
+                                - generic [ref=f23e1835]: 배송정보,
+                                - generic [ref=f23e1837]: 12/14(월) 발송
+                              - generic [ref=f23e1838]:
+                                - generic [ref=f23e1839]: 기타 정보,
+                                - generic [ref=f23e1840]:
+                                  - generic [ref=f23e1841]: "배송비 :"
+                                  - text: 3,000
+                - link [ref=f23e1846] [cursor=pointer]:
+                  - /url: kakaofriends/exhibitions/63885
+                  - text: 기획전 바로가기
+              - generic [ref=f23e1850]:
+                - heading [level=4] [ref=f23e1852]: 리뷰가 보장해요
+                - generic [ref=f23e1854]:
+                  - generic [ref=f23e1855]: 상품 목록
+                  - list [ref=f23e1856]:
+                    - listitem [ref=f23e1857]:
+                      - generic [ref=f23e1858]:
+                        - generic [ref=f23e1859]:
+                          - link [ref=f23e1860] [cursor=pointer]:
+                            - /url: kakaofriends/products/816057356
+                          - button [ref=f23e1863] [cursor=pointer]:
+                            - generic [ref=f23e1864]: 찜하기
+                          - generic [aria-hidden] [ref=f23e1867]:
+                            - generic [ref=f23e1868]:
+                              - generic [ref=f23e1869]: 상품명,
+                              - generic [ref=f23e1870]: 오덴세X프렌즈 옛날옛춘 투웨이 루프 텀블러_춘식이
+                            - generic [ref=f23e1871]:
+                              - generic [ref=f23e1872]: 상품 가격,
+                              - generic [ref=f23e1873]:
+                                - emphasis [ref=f23e1874]: 39,900
+                                - text: 원
+                            - generic [ref=f23e1875]:
+                              - generic [ref=f23e1876]: 배송정보,
+                              - generic [ref=f23e1878]: 12/14(월) 발송
+                            - generic [ref=f23e1879]:
+                              - generic [ref=f23e1880]: 기타 정보,
+                              - generic [ref=f23e1881]: 무료배송
+                        - generic [ref=f23e1882]:
+                          - generic [ref=f23e1883]:
+                            - generic [ref=f23e1884]: 리뷰
+                            - generic [ref=f23e1885]: 4개의 평가
+                          - generic [ref=f23e1886]: 실물그대로 입니다. 크고 깜찍하네요.
+                    - listitem [ref=f23e1887]:
+                      - generic [ref=f23e1888]:
+                        - generic [ref=f23e1889]:
+                          - link [ref=f23e1890] [cursor=pointer]:
+                            - /url: kakaofriends/products/802837114
+                          - button [ref=f23e1893] [cursor=pointer]:
+                            - generic [ref=f23e1894]: 찜하기
+                          - generic [aria-hidden] [ref=f23e1897]:
+                            - generic [ref=f23e1898]:
+                              - generic [ref=f23e1899]: 상품명,
+                              - generic [ref=f23e1900]: 2027 행운의 다이어리 세트 라이트 그린_춘식이
+                            - generic [ref=f23e1901]:
+                              - generic [ref=f23e1902]: 상품 가격,
+                              - generic [ref=f23e1903]:
+                                - emphasis [ref=f23e1904]: 29,000
+                                - text: 원
+                            - generic [ref=f23e1905]:
+                              - generic [ref=f23e1906]: 배송정보,
+                              - generic [ref=f23e1908]: 12/14(월) 발송
+                            - generic [ref=f23e1909]:
+                              - generic [ref=f23e1910]: 기타 정보,
+                              - generic [ref=f23e1911]:
+                                - generic [ref=f23e1912]: "배송비 :"
+                                - text: 3,000
+                        - generic [ref=f23e1913]:
+                          - generic [ref=f23e1914]:
+                            - generic [ref=f23e1915]: 리뷰
+                            - generic [ref=f23e1916]: 25개의 평가 (만족도 92%)
+                          - generic [ref=f23e1917]: 귀여운 춘식이 올해도 잘 쓸게요 너무 맘에 들어요!!
+              - generic [ref=f23e1919]:
+                - heading [level=4] [ref=f23e1920]: 재입고 알림 신청해요
+                - list [ref=f23e1922]:
+                  - listitem [ref=f23e1923]:
+                    - link [ref=f23e1924] [cursor=pointer]:
+                      - /url: kakaofriends/products/827601606
+                      - generic [ref=f23e1928]:
+                        - generic [ref=f23e1929]: "상품명 :"
+                        - text: 프렌즈in제주 제주가득 키링인형 감귤_춘식이
+                    - generic [ref=f23e1930]:
+                      - emphasis [ref=f23e1931]: "289"
+                      - text: 명 알림 신청중
+                    - button [ref=f23e1932] [cursor=pointer]: 재입고 알림
+                  - listitem [ref=f23e1934]:
+                    - link [ref=f23e1935] [cursor=pointer]:
+                      - /url: kakaofriends/products/621265070
+                      - generic [ref=f23e1939]:
+                        - generic [ref=f23e1940]: "상품명 :"
+                        - text: "[1월 재입고 예정] 어항 가습기_춘식이"
+                    - generic [ref=f23e1941]:
+                      - emphasis [ref=f23e1942]: "101"
+                      - text: 명 알림 신청중
+                    - button [ref=f23e1943] [cursor=pointer]: 재입고 알림
+              - generic [ref=f23e1947]:
+                - generic [ref=f23e1948]:
+                  - heading [level=4] [ref=f23e1949]: 전체상품
+                  - generic [ref=f23e1950]:
+                    - button [ref=f23e1952] [cursor=pointer]:
+                      - generic [ref=f23e1953]: 상품 정렬기준
+                      - text: 신상품순
+                    - generic [ref=f23e1954]: "|"
+                    - button [ref=f23e1955] [cursor=pointer]:
+                      - generic [ref=f23e1956]: 현재 2단, 리스트형으로 보기
+                - generic [ref=f23e1958]:
+                  - generic [ref=f23e1959]: 상품 목록
+                  - list [ref=f23e1960]:
+                    - listitem [ref=f23e1961]:
+                      - generic [ref=f23e1963]:
+                        - link [ref=f23e1964] [cursor=pointer]:
+                          - /url: kakaofriends/products/827601606
+                        - generic [ref=f23e1965]:
+                          - generic [aria-hidden] [ref=f23e1966]:
+                            - generic: 품절
+                          - button [ref=f23e1967] [cursor=pointer]:
+                            - generic [ref=f23e1968]: 찜하기
+                        - generic [aria-hidden] [ref=f23e1971]:
+                          - generic [ref=f23e1972]:
+                            - generic [ref=f23e1973]: 상품명,
+                            - generic [ref=f23e1974]: 프렌즈in제주 제주가득 키링인형 감귤_춘식이
+                          - generic [ref=f23e1975]:
+                            - generic [ref=f23e1976]: 상품 현황,
+                            - generic [ref=f23e1977]: 품절
+                          - generic [ref=f23e1978]:
+                            - generic [ref=f23e1979]: 기타 정보,
+                            - generic [ref=f23e1980]:
+                              - generic [ref=f23e1981]: "배송비 :"
+                              - text: 3,000
+                    - listitem [ref=f23e1982]:
+                      - generic [ref=f23e1984]:
+                        - link [ref=f23e1985] [cursor=pointer]:
+                          - /url: kakaofriends/products/827601349
+                        - button [ref=f23e1988] [cursor=pointer]:
+                          - generic [ref=f23e1989]: 찜하기
+                        - generic [aria-hidden] [ref=f23e1992]:
+                          - generic [ref=f23e1993]:
+                            - generic [ref=f23e1994]: 상품명,
+                            - generic [ref=f23e1995]: 프렌즈in제주 제주가득 키링인형 녹차_춘식이
+                          - generic [ref=f23e1996]:
+                            - generic [ref=f23e1997]: 상품 가격,
+                            - generic [ref=f23e1998]:
+                              - emphasis [ref=f23e1999]: 18,000
+                              - text: 원
+                          - generic [ref=f23e2000]:
+                            - generic [ref=f23e2001]: 배송정보,
+                            - generic [ref=f23e2003]: 12/14(월) 발송
+                          - generic [ref=f23e2004]:
+                            - generic [ref=f23e2005]: 기타 정보,
+                            - generic [ref=f23e2006]:
+                              - generic [ref=f23e2007]: "배송비 :"
+                              - text: 3,000
+                    - listitem [ref=f23e2008]:
+                      - generic [ref=f23e2010]:
+                        - link [ref=f23e2011] [cursor=pointer]:
+                          - /url: kakaofriends/products/827600965
+                        - button [ref=f23e2014] [cursor=pointer]:
+                          - generic [ref=f23e2015]: 찜하기
+                        - generic [aria-hidden] [ref=f23e2018]:
+                          - generic [ref=f23e2019]:
+                            - generic [ref=f23e2020]: 상품명,
+                            - generic [ref=f23e2021]: 프렌즈in제주 제주가득 키링인형 해녀_춘식이
+                          - generic [ref=f23e2022]:
+                            - generic [ref=f23e2023]: 상품 가격,
+                            - generic [ref=f23e2024]:
+                              - emphasis [ref=f23e2025]: 18,000
+                              - text: 원
+                          - generic [ref=f23e2026]:
+                            - generic [ref=f23e2027]: 배송정보,
+                            - generic [ref=f23e2029]: 12/14(월) 발송
+                          - generic [ref=f23e2030]:
+                            - generic [ref=f23e2031]: 기타 정보,
+                            - generic [ref=f23e2032]:
+                              - generic [ref=f23e2033]: "배송비 :"
+                              - text: 3,000
+                    - listitem [ref=f23e2034]:
+                      - generic [ref=f23e2036]:
+                        - link [ref=f23e2037] [cursor=pointer]:
+                          - /url: kakaofriends/products/827541925
+                        - button [ref=f23e2040] [cursor=pointer]:
+                          - generic [ref=f23e2041]: 찜하기
+                        - generic [aria-hidden] [ref=f23e2044]:
+                          - generic [ref=f23e2045]:
+                            - generic [ref=f23e2046]: 상품명,
+                            - generic [ref=f23e2047]: 프렌즈in제주 제주가득 젤펜세트(블랙)_춘식이
+                          - generic [ref=f23e2048]:
+                            - generic [ref=f23e2049]: 상품 가격,
+                            - generic [ref=f23e2050]:
+                              - emphasis [ref=f23e2051]: 12,000
+                              - text: 원
+                          - generic [ref=f23e2052]:
+                            - generic [ref=f23e2053]: 배송정보,
+                            - generic [ref=f23e2055]: 12/14(월) 발송
+                          - generic [ref=f23e2056]:
+                            - generic [ref=f23e2057]: 기타 정보,
+                            - generic [ref=f23e2058]:
+                              - generic [ref=f23e2059]: "배송비 :"
+                              - text: 3,000
+                    - listitem [ref=f23e2060]:
+                      - generic [ref=f23e2062]:
+                        - link [ref=f23e2063] [cursor=pointer]:
+                          - /url: kakaofriends/products/827538293
+                        - button [ref=f23e2066] [cursor=pointer]:
+                          - generic [ref=f23e2067]: 찜하기
+                        - generic [aria-hidden] [ref=f23e2070]:
+                          - generic [ref=f23e2071]:
+                            - generic [ref=f23e2072]: 상품명,
+                            - generic [ref=f23e2073]: 프렌즈in제주 랜덤피규어_춘식이
+                          - generic [ref=f23e2074]:
+                            - generic [ref=f23e2075]: 상품 가격,
+                            - generic [ref=f23e2076]:
+                              - emphasis [ref=f23e2077]: 15,000
+                              - text: 원
+                          - generic [ref=f23e2078]:
+                            - generic [ref=f23e2079]: 배송정보,
+                            - generic [ref=f23e2081]: 12/14(월) 발송
+                          - generic [ref=f23e2082]:
+                            - generic [ref=f23e2083]: 기타 정보,
+                            - generic [ref=f23e2084]:
+                              - generic [ref=f23e2085]: "배송비 :"
+                              - text: 3,000
+                    - listitem [ref=f23e2086]:
+                      - generic [ref=f23e2088]:
+                        - link [ref=f23e2089] [cursor=pointer]:
+                          - /url: kakaofriends/products/827533660
+                        - button [ref=f23e2092] [cursor=pointer]:
+                          - generic [ref=f23e2093]: 찜하기
+                        - generic [aria-hidden] [ref=f23e2096]:
+                          - generic [ref=f23e2097]:
+                            - generic [ref=f23e2098]: 상품명,
+                            - generic [ref=f23e2099]: 프렌즈in제주 미니 파우치_춘식이
+                          - generic [ref=f23e2100]:
+                            - generic [ref=f23e2101]: 상품 가격,
+                            - generic [ref=f23e2102]:
+                              - emphasis [ref=f23e2103]: 12,000
+                              - text: 원
+                          - generic [ref=f23e2104]:
+                            - generic [ref=f23e2105]: 배송정보,
+                            - generic [ref=f23e2107]: 12/14(월) 발송
+                          - generic [ref=f23e2108]:
+                            - generic [ref=f23e2109]: 기타 정보,
+                            - generic [ref=f23e2110]:
+                              - generic [ref=f23e2111]: "배송비 :"
+                              - text: 3,000
+                    - listitem [ref=f23e2112]:
+                      - generic [ref=f23e2114]:
+                        - link [ref=f23e2115] [cursor=pointer]:
+                          - /url: kakaofriends/products/827529468
+                        - button [ref=f23e2118] [cursor=pointer]:
+                          - generic [ref=f23e2119]: 찜하기
+                        - generic [aria-hidden] [ref=f23e2122]:
+                          - generic [ref=f23e2123]:
+                            - generic [ref=f23e2124]: 상품명,
+                            - generic [ref=f23e2125]: 프렌즈in제주 에코백_춘식이
+                          - generic [ref=f23e2126]:
+                            - generic [ref=f23e2127]: 상품 가격,
+                            - generic [ref=f23e2128]:
+                              - emphasis [ref=f23e2129]: 24,000
+                              - text: 원
+                          - generic [ref=f23e2130]:
+                            - generic [ref=f23e2131]: 배송정보,
+                            - generic [ref=f23e2133]: 12/14(월) 발송
+                          - generic [ref=f23e2134]:
+                            - generic [ref=f23e2135]: 기타 정보,
+                            - generic [ref=f23e2136]:
+                              - generic [ref=f23e2137]: "배송비 :"
+                              - text: 3,000
+                    - listitem [ref=f23e2138]:
+                      - generic [ref=f23e2140]:
+                        - link [ref=f23e2141] [cursor=pointer]:
+                          - /url: kakaofriends/products/822444760
+                        - button [ref=f23e2144] [cursor=pointer]:
+                          - generic [ref=f23e2145]: 찜하기
+                        - generic [aria-hidden] [ref=f23e2148]:
+                          - generic [ref=f23e2149]:
+                            - generic [ref=f23e2150]: 상품명,
+                            - generic [ref=f23e2151]: 반고체 보조배터리 1만 블랙춘 C타입 블랙_춘식이
+                          - generic [ref=f23e2152]:
+                            - generic [ref=f23e2153]: 상품 가격,
+                            - generic [ref=f23e2154]:
+                              - emphasis [ref=f23e2155]: 49,900
+                              - text: 원
+                          - generic [ref=f23e2156]:
+                            - generic [ref=f23e2157]: 배송정보,
+                            - generic [ref=f23e2159]: 12/14(월) 발송
+                          - generic [ref=f23e2160]:
+                            - generic [ref=f23e2161]: 기타 정보,
+                            - generic [ref=f23e2162]: 무료배송
+                    - listitem [ref=f23e2163]:
+                      - generic [ref=f23e2165]:
+                        - link [ref=f23e2166] [cursor=pointer]:
+                          - /url: kakaofriends/products/822440507
+                        - button [ref=f23e2169] [cursor=pointer]:
+                          - generic [ref=f23e2170]: 찜하기
+                        - generic [aria-hidden] [ref=f23e2173]:
+                          - generic [ref=f23e2174]:
+                            - generic [ref=f23e2175]: 상품명,
+                            - generic [ref=f23e2176]: 반고체 보조배터리 1만 블랙춘 8핀 핑크_춘식이
+                          - generic [ref=f23e2177]:
+                            - generic [ref=f23e2178]: 상품 가격,
+                            - generic [ref=f23e2179]:
+                              - emphasis [ref=f23e2180]: 49,900
+                              - text: 원
+                          - generic [ref=f23e2181]:
+                            - generic [ref=f23e2182]: 배송정보,
+                            - generic [ref=f23e2184]: 12/14(월) 발송
+                          - generic [ref=f23e2185]:
+                            - generic [ref=f23e2186]: 기타 정보,
+                            - generic [ref=f23e2187]: 무료배송
+                          - generic [ref=f23e2188]:
+                            - generic [ref=f23e2189]: 리뷰,
+                            - generic [ref=f23e2190]: 리뷰 1
+                            - generic [ref=f23e2191]: 개
+                    - listitem [ref=f23e2192]:
+                      - generic [ref=f23e2194]:
+                        - link [ref=f23e2195] [cursor=pointer]:
+                          - /url: kakaofriends/products/822414092
+                        - button [ref=f23e2198] [cursor=pointer]:
+                          - generic [ref=f23e2199]: 찜하기
+                        - generic [aria-hidden] [ref=f23e2202]:
+                          - generic [ref=f23e2203]:
+                            - generic [ref=f23e2204]: 상품명,
+                            - generic [ref=f23e2205]: 행운양 양털 베스트_춘식이
+                          - generic [ref=f23e2206]:
+                            - generic [ref=f23e2207]: 상품 가격,
+                            - generic [ref=f23e2208]:
+                              - emphasis [ref=f23e2209]: 38,000
+                              - text: 원
+                          - generic [ref=f23e2210]:
+                            - generic [ref=f23e2211]: 배송정보,
+                            - generic [ref=f23e2213]: 12/14(월) 발송
+                          - generic [ref=f23e2214]:
+                            - generic [ref=f23e2215]: 기타 정보,
+                            - generic [ref=f23e2216]: 무료배송
+                    - listitem [ref=f23e2217]:
+                      - generic [ref=f23e2219]:
+                        - link [ref=f23e2220] [cursor=pointer]:
+                          - /url: kakaofriends/products/822398224
+                        - button [ref=f23e2223] [cursor=pointer]:
+                          - generic [ref=f23e2224]: 찜하기
+                        - generic [aria-hidden] [ref=f23e2227]:
+                          - generic [ref=f23e2228]:
+                            - generic [ref=f23e2229]: 상품명,
+                            - generic [ref=f23e2230]: 행운양 신년봉투 3종 세트_춘식이
+                          - generic [ref=f23e2231]:
+                            - generic [ref=f23e2232]: 상품 가격,
+                            - generic [ref=f23e2233]:
+                              - emphasis [ref=f23e2234]: 4,000
+                              - text: 원
+                          - generic [ref=f23e2235]:
+                            - generic [ref=f23e2236]: 배송정보,
+                            - generic [ref=f23e2238]: 12/14(월) 발송
+                          - generic [ref=f23e2239]:
+                            - generic [ref=f23e2240]: 기타 정보,
+                            - generic [ref=f23e2241]:
+                              - generic [ref=f23e2242]: "배송비 :"
+                              - text: 3,000
+                    - listitem [ref=f23e2243]:
+                      - generic [ref=f23e2245]:
+                        - link [ref=f23e2246] [cursor=pointer]:
+                          - /url: kakaofriends/products/820206772
+                        - button [ref=f23e2249] [cursor=pointer]:
+                          - generic [ref=f23e2250]: 찜하기
+                        - generic [aria-hidden] [ref=f23e2253]:
+                          - generic [ref=f23e2254]:
+                            - generic [ref=f23e2255]: 상품명,
+                            - generic [ref=f23e2256]: 춘식이 온열 방석 브라운
+                          - generic [ref=f23e2257]:
+                            - generic [ref=f23e2258]: 상품 가격,
+                            - generic [ref=f23e2259]:
+                              - emphasis [ref=f23e2260]: 34,900
+                              - text: 원
+                          - generic [ref=f23e2261]:
+                            - generic [ref=f23e2262]: 배송정보,
+                            - generic [ref=f23e2264]: 12/14(월) 발송
+                          - generic [ref=f23e2265]:
+                            - generic [ref=f23e2266]: 기타 정보,
+                            - generic [ref=f23e2267]: 무료배송
+                    - listitem [ref=f23e2268]:
+                      - generic [ref=f23e2270]:
+                        - link [ref=f23e2271] [cursor=pointer]:
+                          - /url: kakaofriends/products/820205305
+                        - button [ref=f23e2274] [cursor=pointer]:
+                          - generic [ref=f23e2275]: 찜하기
+                        - generic [aria-hidden] [ref=f23e2278]:
+                          - generic [ref=f23e2279]:
+                            - generic [ref=f23e2280]: 상품명,
+                            - generic [ref=f23e2281]: 춘식이 온열 방석 그린
+                          - generic [ref=f23e2282]:
+                            - generic [ref=f23e2283]: 상품 가격,
+                            - generic [ref=f23e2284]:
+                              - emphasis [ref=f23e2285]: 34,900
+                              - text: 원
+                          - generic [ref=f23e2286]:
+                            - generic [ref=f23e2287]: 배송정보,
+                            - generic [ref=f23e2289]: 12/14(월) 발송
+                          - generic [ref=f23e2290]:
+                            - generic [ref=f23e2291]: 기타 정보,
+                            - generic [ref=f23e2292]: 무료배송
+                    - listitem [ref=f23e2293]:
+                      - generic [ref=f23e2295]:
+                        - link [ref=f23e2296] [cursor=pointer]:
+                          - /url: kakaofriends/products/820199382
+                        - button [ref=f23e2299] [cursor=pointer]:
+                          - generic [ref=f23e2300]: 찜하기
+                        - generic [aria-hidden] [ref=f23e2303]:
+                          - generic [ref=f23e2304]:
+                            - generic [ref=f23e2305]: 상품명,
+                            - generic [ref=f23e2306]: 춘식이 온열 장패드 그린
+                          - generic [ref=f23e2307]:
+                            - generic [ref=f23e2308]: 상품 가격,
+                            - generic [ref=f23e2309]:
+                              - emphasis [ref=f23e2310]: 39,900
+                              - text: 원
+                          - generic [ref=f23e2311]:
+                            - generic [ref=f23e2312]: 배송정보,
+                            - generic [ref=f23e2314]: 12/14(월) 발송
+                          - generic [ref=f23e2315]:
+                            - generic [ref=f23e2316]: 기타 정보,
+                            - generic [ref=f23e2317]: 무료배송
+                    - listitem [ref=f23e2318]:
+                      - generic [ref=f23e2320]:
+                        - link [ref=f23e2321] [cursor=pointer]:
+                          - /url: kakaofriends/products/820198592
+                        - button [ref=f23e2324] [cursor=pointer]:
+                          - generic [ref=f23e2325]: 찜하기
+                        - generic [aria-hidden] [ref=f23e2328]:
+                          - generic [ref=f23e2329]:
+                            - generic [ref=f23e2330]: 상품명,
+                            - generic [ref=f23e2331]: 딩굴댕굴 춘식이 온열 장패드
+                          - generic [ref=f23e2332]:
+                            - generic [ref=f23e2333]: 상품 가격,
+                            - generic [ref=f23e2334]:
+                              - emphasis [ref=f23e2335]: 39,900
+                              - text: 원
+                          - generic [ref=f23e2336]:
+                            - generic [ref=f23e2337]: 배송정보,
+                            - generic [ref=f23e2339]: 12/14(월) 발송
+                          - generic [ref=f23e2340]:
+                            - generic [ref=f23e2341]: 기타 정보,
+                            - generic [ref=f23e2342]: 무료배송
+                    - listitem [ref=f23e2343]:
+                      - generic [ref=f23e2345]:
+                        - link [ref=f23e2346] [cursor=pointer]:
+                          - /url: kakaofriends/products/820195067
+                        - button [ref=f23e2349] [cursor=pointer]:
+                          - generic [ref=f23e2350]: 찜하기
+                        - generic [aria-hidden] [ref=f23e2353]:
+                          - generic [ref=f23e2354]:
+                            - generic [ref=f23e2355]: 상품명,
+                            - generic [ref=f23e2356]: 딩굴댕굴 춘식이 대형 양털 담요
+                          - generic [ref=f23e2357]:
+                            - generic [ref=f23e2358]: 상품 가격,
+                            - generic [ref=f23e2359]:
+                              - emphasis [ref=f23e2360]: 32,000
+                              - text: 원
+                          - generic [ref=f23e2361]:
+                            - generic [ref=f23e2362]: 배송정보,
+                            - generic [ref=f23e2364]: 12/14(월) 발송
+                          - generic [ref=f23e2365]:
+                            - generic [ref=f23e2366]: 기타 정보,
+                            - generic [ref=f23e2367]: 무료배송
+                    - listitem [ref=f23e2368]:
+                      - generic [ref=f23e2370]:
+                        - link [ref=f23e2371] [cursor=pointer]:
+                          - /url: kakaofriends/products/820194388
+                        - button [ref=f23e2374] [cursor=pointer]:
+                          - generic [ref=f23e2375]: 찜하기
+                        - generic [aria-hidden] [ref=f23e2378]:
+                          - generic [ref=f23e2379]:
+                            - generic [ref=f23e2380]: 상품명,
+                            - generic [ref=f23e2381]: 춘식이 무릎담요 그린체크
+                          - generic [ref=f23e2382]:
+                            - generic [ref=f23e2383]: 상품 가격,
+                            - generic [ref=f23e2384]:
+                              - emphasis [ref=f23e2385]: 18,900
+                              - text: 원
+                          - generic [ref=f23e2386]:
+                            - generic [ref=f23e2387]: 배송정보,
+                            - generic [ref=f23e2389]: 12/14(월) 발송
+                          - generic [ref=f23e2390]:
+                            - generic [ref=f23e2391]: 기타 정보,
+                            - generic [ref=f23e2392]:
+                              - generic [ref=f23e2393]: "배송비 :"
+                              - text: 3,000
+                    - listitem [ref=f23e2394]:
+                      - generic [ref=f23e2396]:
+                        - link [ref=f23e2397] [cursor=pointer]:
+                          - /url: kakaofriends/products/818979574
+                        - button [ref=f23e2400] [cursor=pointer]:
+                          - generic [ref=f23e2401]: 찜하기
+                        - generic [aria-hidden] [ref=f23e2404]:
+                          - generic [ref=f23e2405]:
+                            - generic [ref=f23e2406]: 상품명,
+                            - generic [ref=f23e2407]: 춘식이 무소음 무선 마우스 네이비
+                          - generic [ref=f23e2408]:
+                            - generic [ref=f23e2409]: 상품 가격,
+                            - generic [ref=f23e2410]:
+                              - emphasis [ref=f23e2411]: 18,000
+                              - text: 원
+                          - generic [ref=f23e2412]:
+                            - generic [ref=f23e2413]: 배송정보,
+                            - generic [ref=f23e2415]: 12/14(월) 발송
+                          - generic [ref=f23e2416]:
+                            - generic [ref=f23e2417]: 기타 정보,
+                            - generic [ref=f23e2418]:
+                              - generic [ref=f23e2419]: "배송비 :"
+                              - text: 3,000
+                    - listitem [ref=f23e2420]:
+                      - generic [ref=f23e2422]:
+                        - link [ref=f23e2423] [cursor=pointer]:
+                          - /url: kakaofriends/products/818974128
+                        - button [ref=f23e2426] [cursor=pointer]:
+                          - generic [ref=f23e2427]: 찜하기
+                        - generic [aria-hidden] [ref=f23e2430]:
+                          - generic [ref=f23e2431]:
+                            - generic [ref=f23e2432]: 상품명,
+                            - generic [ref=f23e2433]: 춘식이 틴플레이트 골드
+                          - generic [ref=f23e2434]:
+                            - generic [ref=f23e2435]: 상품 가격,
+                            - generic [ref=f23e2436]:
+                              - emphasis [ref=f23e2437]: 9,000
+                              - text: 원
+                          - generic [ref=f23e2438]:
+                            - generic [ref=f23e2439]: 배송정보,
+                            - generic [ref=f23e2441]: 12/14(월) 발송
+                          - generic [ref=f23e2442]:
+                            - generic [ref=f23e2443]: 기타 정보,
+                            - generic [ref=f23e2444]:
+                              - generic [ref=f23e2445]: "배송비 :"
+                              - text: 3,000
+                          - generic [ref=f23e2446]:
+                            - generic [ref=f23e2447]: 리뷰,
+                            - generic [ref=f23e2448]: 리뷰 1
+                            - generic [ref=f23e2449]: 개
+                    - listitem [ref=f23e2450]:
+                      - generic [ref=f23e2452]:
+                        - link [ref=f23e2453] [cursor=pointer]:
+                          - /url: kakaofriends/products/818973636
+                        - button [ref=f23e2456] [cursor=pointer]:
+                          - generic [ref=f23e2457]: 찜하기
+                        - generic [aria-hidden] [ref=f23e2460]:
+                          - generic [ref=f23e2461]:
+                            - generic [ref=f23e2462]: 상품명,
+                            - generic [ref=f23e2463]: 춘식이 틴플레이트 그린
+                          - generic [ref=f23e2464]:
+                            - generic [ref=f23e2465]: 상품 가격,
+                            - generic [ref=f23e2466]:
+                              - emphasis [ref=f23e2467]: 9,000
+                              - text: 원
+                          - generic [ref=f23e2468]:
+                            - generic [ref=f23e2469]: 배송정보,
+                            - generic [ref=f23e2471]: 12/14(월) 발송
+                          - generic [ref=f23e2472]:
+                            - generic [ref=f23e2473]: 기타 정보,
+                            - generic [ref=f23e2474]:
+                              - generic [ref=f23e2475]: "배송비 :"
+                              - text: 3,000
+                    - listitem [ref=f23e2476]:
+                      - generic [ref=f23e2478]:
+                        - link [ref=f23e2479] [cursor=pointer]:
+                          - /url: kakaofriends/products/816057356
+                        - button [ref=f23e2482] [cursor=pointer]:
+                          - generic [ref=f23e2483]: 찜하기
+                        - generic [aria-hidden] [ref=f23e2486]:
+                          - generic [ref=f23e2487]:
+                            - generic [ref=f23e2488]: 상품명,
+                            - generic [ref=f23e2489]: 오덴세X프렌즈 옛날옛춘 투웨이 루프 텀블러_춘식이
+                          - generic [ref=f23e2490]:
+                            - generic [ref=f23e2491]: 상품 가격,
+                            - generic [ref=f23e2492]:
+                              - emphasis [ref=f23e2493]: 39,900
+                              - text: 원
+                          - generic [ref=f23e2494]:
+                            - generic [ref=f23e2495]: 배송정보,
+                            - generic [ref=f23e2497]: 12/14(월) 발송
+                          - generic [ref=f23e2498]:
+                            - generic [ref=f23e2499]: 기타 정보,
+                            - generic [ref=f23e2500]: 무료배송
+                          - generic [ref=f23e2501]:
+                            - generic [ref=f23e2502]: 리뷰,
+                            - generic [ref=f23e2503]: 리뷰 4
+                            - generic [ref=f23e2504]: 개
+                    - listitem [ref=f23e2505]:
+                      - generic [ref=f23e2507]:
+                        - link [ref=f23e2508] [cursor=pointer]:
+                          - /url: kakaofriends/products/815968590
+                        - button [ref=f23e2511] [cursor=pointer]:
+                          - generic [ref=f23e2512]: 찜하기
+                        - generic [aria-hidden] [ref=f23e2515]:
+                          - generic [ref=f23e2516]:
+                            - generic [ref=f23e2517]: 상품명,
+                            - generic [ref=f23e2518]: 미키와친구들 I 프렌즈 도킹형 보조배터리5000mAh_춘식이
+                          - generic [ref=f23e2519]:
+                            - generic [ref=f23e2520]: 상품 가격,
+                            - generic [ref=f23e2521]:
+                              - emphasis [ref=f23e2522]: 32,000
+                              - text: 원
+                          - generic [ref=f23e2523]:
+                            - generic [ref=f23e2524]: 배송정보,
+                            - generic [ref=f23e2526]: 12/14(월) 발송
+                          - generic [ref=f23e2527]:
+                            - generic [ref=f23e2528]: 기타 정보,
+                            - generic [ref=f23e2529]: 무료배송
+                    - listitem [ref=f23e2530]:
+                      - generic [ref=f23e2532]:
+                        - link [ref=f23e2533] [cursor=pointer]:
+                          - /url: kakaofriends/products/815968517
+                        - button [ref=f23e2536] [cursor=pointer]:
+                          - generic [ref=f23e2537]: 찜하기
+                        - generic [aria-hidden] [ref=f23e2540]:
+                          - generic [ref=f23e2541]:
+                            - generic [ref=f23e2542]: 상품명,
+                            - generic [ref=f23e2543]: 미키와친구들 I 프렌즈 투게더 인형_춘식이
+                          - generic [ref=f23e2544]:
+                            - generic [ref=f23e2545]: 상품 가격,
+                            - generic [ref=f23e2546]:
+                              - emphasis [ref=f23e2547]: 35,000
+                              - text: 원
+                          - generic [ref=f23e2548]:
+                            - generic [ref=f23e2549]: 배송정보,
+                            - generic [ref=f23e2551]: 12/14(월) 발송
+                          - generic [ref=f23e2552]:
+                            - generic [ref=f23e2553]: 기타 정보,
+                            - generic [ref=f23e2554]: 무료배송
+                          - generic [ref=f23e2555]:
+                            - generic [ref=f23e2556]: 리뷰,
+                            - generic [ref=f23e2557]: 리뷰 7
+                            - generic [ref=f23e2558]: 개
+                    - listitem [ref=f23e2559]:
+                      - generic [ref=f23e2561]:
+                        - link [ref=f23e2562] [cursor=pointer]:
+                          - /url: kakaofriends/products/815968289
+                        - button [ref=f23e2565] [cursor=pointer]:
+                          - generic [ref=f23e2566]: 찜하기
+                        - generic [aria-hidden] [ref=f23e2569]:
+                          - generic [ref=f23e2570]:
+                            - generic [ref=f23e2571]: 상품명,
+                            - generic [ref=f23e2572]: 미키와친구들 I 프렌즈 릴키링인형 미키_춘식이
+                          - generic [ref=f23e2573]:
+                            - generic [ref=f23e2574]: 상품 가격,
+                            - generic [ref=f23e2575]:
+                              - emphasis [ref=f23e2576]: 19,000
+                              - text: 원
+                          - generic [ref=f23e2577]:
+                            - generic [ref=f23e2578]: 배송정보,
+                            - generic [ref=f23e2580]: 12/14(월) 발송
+                          - generic [ref=f23e2581]:
+                            - generic [ref=f23e2582]: 기타 정보,
+                            - generic [ref=f23e2583]:
+                              - generic [ref=f23e2584]: "배송비 :"
+                              - text: 3,000
+                          - generic [ref=f23e2585]:
+                            - generic [ref=f23e2586]: 리뷰,
+                            - generic [ref=f23e2587]: 리뷰 3
+                            - generic [ref=f23e2588]: 개
+                    - listitem [ref=f23e2589]:
+                      - generic [ref=f23e2591]:
+                        - link [ref=f23e2592] [cursor=pointer]:
+                          - /url: kakaofriends/products/815968141
+                        - button [ref=f23e2595] [cursor=pointer]:
+                          - generic [ref=f23e2596]: 찜하기
+                        - generic [aria-hidden] [ref=f23e2599]:
+                          - generic [ref=f23e2600]:
+                            - generic [ref=f23e2601]: 상품명,
+                            - generic [ref=f23e2602]: 미키와친구들 I 프렌즈 릴키링인형 미니_춘식이
+                          - generic [ref=f23e2603]:
+                            - generic [ref=f23e2604]: 상품 가격,
+                            - generic [ref=f23e2605]:
+                              - emphasis [ref=f23e2606]: 19,000
+                              - text: 원
+                          - generic [ref=f23e2607]:
+                            - generic [ref=f23e2608]: 배송정보,
+                            - generic [ref=f23e2610]: 12/14(월) 발송
+                          - generic [ref=f23e2611]:
+                            - generic [ref=f23e2612]: 기타 정보,
+                            - generic [ref=f23e2613]:
+                              - generic [ref=f23e2614]: "배송비 :"
+                              - text: 3,000
+                    - listitem [ref=f23e2615]:
+                      - generic [ref=f23e2617]:
+                        - link [ref=f23e2618] [cursor=pointer]:
+                          - /url: kakaofriends/products/815967842
+                        - button [ref=f23e2621] [cursor=pointer]:
+                          - generic [ref=f23e2622]: 찜하기
+                        - generic [aria-hidden] [ref=f23e2625]:
+                          - generic [ref=f23e2626]:
+                            - generic [ref=f23e2627]: 상품명,
+                            - generic [ref=f23e2628]: 미키와친구들 I 프렌즈 키캡키링 미키_춘식이
+                          - generic [ref=f23e2629]:
+                            - generic [ref=f23e2630]: 상품 가격,
+                            - generic [ref=f23e2631]:
+                              - emphasis [ref=f23e2632]: 17,000
+                              - text: 원
+                          - generic [ref=f23e2633]:
+                            - generic [ref=f23e2634]: 배송정보,
+                            - generic [ref=f23e2636]: 12/14(월) 발송
+                          - generic [ref=f23e2637]:
+                            - generic [ref=f23e2638]: 기타 정보,
+                            - generic [ref=f23e2639]:
+                              - generic [ref=f23e2640]: "배송비 :"
+                              - text: 3,000
+                          - generic [ref=f23e2641]:
+                            - generic [ref=f23e2642]: 리뷰,
+                            - generic [ref=f23e2643]: 리뷰 1
+                            - generic [ref=f23e2644]: 개
+                    - listitem [ref=f23e2645]:
+                      - generic [ref=f23e2647]:
+                        - link [ref=f23e2648] [cursor=pointer]:
+                          - /url: kakaofriends/products/814968622
+                        - button [ref=f23e2651] [cursor=pointer]:
+                          - generic [ref=f23e2652]: 찜하기
+                        - generic [aria-hidden] [ref=f23e2655]:
+                          - generic [ref=f23e2656]:
+                            - generic [ref=f23e2657]: 상품명,
+                            - generic [ref=f23e2658]: 미키와친구들 I 프렌즈 키캡키링 미니_춘식이
+                          - generic [ref=f23e2659]:
+                            - generic [ref=f23e2660]: 상품 가격,
+                            - generic [ref=f23e2661]:
+                              - emphasis [ref=f23e2662]: 17,000
+                              - text: 원
+                          - generic [ref=f23e2663]:
+                            - generic [ref=f23e2664]: 배송정보,
+                            - generic [ref=f23e2666]: 12/14(월) 발송
+                          - generic [ref=f23e2667]:
+                            - generic [ref=f23e2668]: 기타 정보,
+                            - generic [ref=f23e2669]:
+                              - generic [ref=f23e2670]: "배송비 :"
+                              - text: 3,000
+                    - listitem [ref=f23e2671]:
+                      - generic [ref=f23e2673]:
+                        - link [ref=f23e2674] [cursor=pointer]:
+                          - /url: kakaofriends/products/814963167
+                        - button [ref=f23e2677] [cursor=pointer]:
+                          - generic [ref=f23e2678]: 찜하기
+                        - generic [aria-hidden] [ref=f23e2681]:
+                          - generic [ref=f23e2682]:
+                            - generic [ref=f23e2683]: 상품명,
+                            - generic [ref=f23e2684]: 미키와친구들 I 프렌즈 데코피규어세트_춘식이
+                          - generic [ref=f23e2685]:
+                            - generic [ref=f23e2686]: 상품 가격,
+                            - generic [ref=f23e2687]:
+                              - emphasis [ref=f23e2688]: 22,000
+                              - text: 원
+                          - generic [ref=f23e2689]:
+                            - generic [ref=f23e2690]: 배송정보,
+                            - generic [ref=f23e2692]: 12/14(월) 발송
+                          - generic [ref=f23e2693]:
+                            - generic [ref=f23e2694]: 기타 정보,
+                            - generic [ref=f23e2695]:
+                              - generic [ref=f23e2696]: "배송비 :"
+                              - text: 3,000
+                          - generic [ref=f23e2697]:
+                            - generic [ref=f23e2698]: 리뷰,
+                            - generic [ref=f23e2699]: 리뷰 5
+                            - generic [ref=f23e2700]: 개
+                    - listitem [ref=f23e2701]:
+                      - generic [ref=f23e2703]:
+                        - link [ref=f23e2704] [cursor=pointer]:
+                          - /url: kakaofriends/products/814956460
+                        - button [ref=f23e2707] [cursor=pointer]:
+                          - generic [ref=f23e2708]: 찜하기
+                        - generic [aria-hidden] [ref=f23e2711]:
+                          - generic [ref=f23e2712]:
+                            - generic [ref=f23e2713]: 상품명,
+                            - generic [ref=f23e2714]: 미키와친구들 I 프렌즈 조끼수면파자마 여성용_춘식이
+                          - generic [ref=f23e2715]:
+                            - generic [ref=f23e2716]: 상품 가격,
+                            - generic [ref=f23e2717]:
+                              - emphasis [ref=f23e2718]: 59,900
+                              - text: 원
+                          - generic [ref=f23e2719]:
+                            - generic [ref=f23e2720]: 배송정보,
+                            - generic [ref=f23e2722]: 12/14(월) 발송
+                          - generic [ref=f23e2723]:
+                            - generic [ref=f23e2724]: 기타 정보,
+                            - generic [ref=f23e2725]: 무료배송
+                          - generic [ref=f23e2726]:
+                            - generic [ref=f23e2727]: 리뷰,
+                            - generic [ref=f23e2728]: 리뷰 6
+                            - generic [ref=f23e2729]: 개
+                    - listitem [ref=f23e2730]:
+                      - generic [ref=f23e2732]:
+                        - link [ref=f23e2733] [cursor=pointer]:
+                          - /url: kakaofriends/products/814947521
+                        - button [ref=f23e2736] [cursor=pointer]:
+                          - generic [ref=f23e2737]: 찜하기
+                        - generic [aria-hidden] [ref=f23e2740]:
+                          - generic [ref=f23e2741]:
+                            - generic [ref=f23e2742]: 상품명,
+                            - generic [ref=f23e2743]: 미키와친구들 I 프렌즈 룸슬리퍼_춘식이
+                          - generic [ref=f23e2744]:
+                            - generic [ref=f23e2745]: 상품 가격,
+                            - generic [ref=f23e2746]:
+                              - emphasis [ref=f23e2747]: 29,000
+                              - text: 원
+                          - generic [ref=f23e2748]:
+                            - generic [ref=f23e2749]: 배송정보,
+                            - generic [ref=f23e2751]: 12/14(월) 발송
+                          - generic [ref=f23e2752]:
+                            - generic [ref=f23e2753]: 기타 정보,
+                            - generic [ref=f23e2754]:
+                              - generic [ref=f23e2755]: "배송비 :"
+                              - text: 3,000
+                          - generic [ref=f23e2756]:
+                            - generic [ref=f23e2757]: 리뷰,
+                            - generic [ref=f23e2758]: 리뷰 2
+                            - generic [ref=f23e2759]: 개
+                    - listitem [ref=f23e2760]:
+                      - generic [ref=f23e2762]:
+                        - link [ref=f23e2763] [cursor=pointer]:
+                          - /url: kakaofriends/products/814943116
+                        - button [ref=f23e2766] [cursor=pointer]:
+                          - generic [ref=f23e2767]: 찜하기
+                        - generic [aria-hidden] [ref=f23e2770]:
+                          - generic [ref=f23e2771]:
+                            - generic [ref=f23e2772]: 상품명,
+                            - generic [ref=f23e2773]: 미키와친구들 I 프렌즈 사각파우치_춘식이
+                          - generic [ref=f23e2774]:
+                            - generic [ref=f23e2775]: 상품 가격,
+                            - generic [ref=f23e2776]:
+                              - emphasis [ref=f23e2777]: 12,000
+                              - text: 원
+                          - generic [ref=f23e2778]:
+                            - generic [ref=f23e2779]: 배송정보,
+                            - generic [ref=f23e2781]: 12/14(월) 발송
+                          - generic [ref=f23e2782]:
+                            - generic [ref=f23e2783]: 기타 정보,
+                            - generic [ref=f23e2784]:
+                              - generic [ref=f23e2785]: "배송비 :"
+                              - text: 3,000
+                          - generic [ref=f23e2786]:
+                            - generic [ref=f23e2787]: 리뷰,
+                            - generic [ref=f23e2788]: 리뷰 1
+                            - generic [ref=f23e2789]: 개
+                    - listitem [ref=f23e2790]:
+                      - generic [ref=f23e2792]:
+                        - link [ref=f23e2793] [cursor=pointer]:
+                          - /url: kakaofriends/products/814941417
+                        - button [ref=f23e2796] [cursor=pointer]:
+                          - generic [ref=f23e2797]: 찜하기
+                        - generic [aria-hidden] [ref=f23e2800]:
+                          - generic [ref=f23e2801]:
+                            - generic [ref=f23e2802]: 상품명,
+                            - generic [ref=f23e2803]: 미키와친구들 I 프렌즈 스프링노트_춘식이
+                          - generic [ref=f23e2804]:
+                            - generic [ref=f23e2805]: 상품 가격,
+                            - generic [ref=f23e2806]:
+                              - emphasis [ref=f23e2807]: 5,500
+                              - text: 원
+                          - generic [ref=f23e2808]:
+                            - generic [ref=f23e2809]: 배송정보,
+                            - generic [ref=f23e2811]: 12/14(월) 발송
+                          - generic [ref=f23e2812]:
+                            - generic [ref=f23e2813]: 기타 정보,
+                            - generic [ref=f23e2814]:
+                              - generic [ref=f23e2815]: "배송비 :"
+                              - text: 3,000
+                    - listitem [ref=f23e2816]:
+                      - generic [ref=f23e2818]:
+                        - link [ref=f23e2819] [cursor=pointer]:
+                          - /url: kakaofriends/products/814940084
+                        - button [ref=f23e2822] [cursor=pointer]:
+                          - generic [ref=f23e2823]: 찜하기
+                        - generic [aria-hidden] [ref=f23e2826]:
+                          - generic [ref=f23e2827]:
+                            - generic [ref=f23e2828]: 상품명,
+                            - generic [ref=f23e2829]: 미키와친구들 I 프렌즈 피규어펜 미키_춘식이
+                          - generic [ref=f23e2830]:
+                            - generic [ref=f23e2831]: 상품 가격,
+                            - generic [ref=f23e2832]:
+                              - emphasis [ref=f23e2833]: 9,000
+                              - text: 원
+                          - generic [ref=f23e2834]:
+                            - generic [ref=f23e2835]: 배송정보,
+                            - generic [ref=f23e2837]: 12/14(월) 발송
+                          - generic [ref=f23e2838]:
+                            - generic [ref=f23e2839]: 기타 정보,
+                            - generic [ref=f23e2840]:
+                              - generic [ref=f23e2841]: "배송비 :"
+                              - text: 3,000
+                    - listitem [ref=f23e2842]:
+                      - generic [ref=f23e2844]:
+                        - link [ref=f23e2845] [cursor=pointer]:
+                          - /url: kakaofriends/products/814938386
+                        - button [ref=f23e2848] [cursor=pointer]:
+                          - generic [ref=f23e2849]: 찜하기
+                        - generic [aria-hidden] [ref=f23e2852]:
+                          - generic [ref=f23e2853]:
+                            - generic [ref=f23e2854]: 상품명,
+                            - generic [ref=f23e2855]: 미키와친구들 I 프렌즈 피규어펜 미니_춘식이
+                          - generic [ref=f23e2856]:
+                            - generic [ref=f23e2857]: 상품 가격,
+                            - generic [ref=f23e2858]:
+                              - emphasis [ref=f23e2859]: 9,000
+                              - text: 원
+                          - generic [ref=f23e2860]:
+                            - generic [ref=f23e2861]: 배송정보,
+                            - generic [ref=f23e2863]: 12/14(월) 발송
+                          - generic [ref=f23e2864]:
+                            - generic [ref=f23e2865]: 기타 정보,
+                            - generic [ref=f23e2866]:
+                              - generic [ref=f23e2867]: "배송비 :"
+                              - text: 3,000
+                    - listitem [ref=f23e2868]:
+                      - generic [ref=f23e2870]:
+                        - link [ref=f23e2871] [cursor=pointer]:
+                          - /url: kakaofriends/products/814927091
+                        - button [ref=f23e2874] [cursor=pointer]:
+                          - generic [ref=f23e2875]: 찜하기
+                        - generic [aria-hidden] [ref=f23e2878]:
+                          - generic [ref=f23e2879]:
+                            - generic [ref=f23e2880]: 상품명,
+                            - generic [ref=f23e2881]: 미키와친구들 I 프렌즈 투명데코스티커_춘식이
+                          - generic [ref=f23e2882]:
+                            - generic [ref=f23e2883]: 상품 가격,
+                            - generic [ref=f23e2884]:
+                              - emphasis [ref=f23e2885]: 3,000
+                              - text: 원
+                          - generic [ref=f23e2886]:
+                            - generic [ref=f23e2887]: 배송정보,
+                            - generic [ref=f23e2889]: 12/14(월) 발송
+                          - generic [ref=f23e2890]:
+                            - generic [ref=f23e2891]: 기타 정보,
+                            - generic [ref=f23e2892]:
+                              - generic [ref=f23e2893]: "배송비 :"
+                              - text: 3,000
+                          - generic [ref=f23e2894]:
+                            - generic [ref=f23e2895]: 리뷰,
+                            - generic [ref=f23e2896]: 리뷰 1
+                            - generic [ref=f23e2897]: 개
+                    - listitem [ref=f23e2898]:
+                      - generic [ref=f23e2900]:
+                        - link [ref=f23e2901] [cursor=pointer]:
+                          - /url: kakaofriends/products/812926139
+                        - button [ref=f23e2904] [cursor=pointer]:
+                          - generic [ref=f23e2905]: 찜하기
+                        - generic [aria-hidden] [ref=f23e2908]:
+                          - generic [ref=f23e2909]:
+                            - generic [ref=f23e2910]: 상품명,
+                            - generic [ref=f23e2911]: 윈터 무드 핫팩 복심이 온천
+                          - generic [ref=f23e2912]:
+                            - generic [ref=f23e2913]: 상품 가격,
+                            - generic [ref=f23e2914]:
+                              - emphasis [ref=f23e2915]: 1,500
+                              - text: 원
+                          - generic [ref=f23e2916]:
+                            - generic [ref=f23e2917]: 배송정보,
+                            - generic [ref=f23e2919]: 12/14(월) 발송
+                          - generic [ref=f23e2920]:
+                            - generic [ref=f23e2921]: 기타 정보,
+                            - generic [ref=f23e2922]:
+                              - generic [ref=f23e2923]: "배송비 :"
+                              - text: 3,000
+                    - listitem [ref=f23e2924]:
+                      - generic [ref=f23e2926]:
+                        - link [ref=f23e2927] [cursor=pointer]:
+                          - /url: kakaofriends/products/812923514
+                        - button [ref=f23e2930] [cursor=pointer]:
+                          - generic [ref=f23e2931]: 찜하기
+                        - generic [aria-hidden] [ref=f23e2934]:
+                          - generic [ref=f23e2935]:
+                            - generic [ref=f23e2936]: 상품명,
+                            - generic [ref=f23e2937]: 춘식이 타월 포켓 방수 앞치마 블루
+                          - generic [ref=f23e2938]:
+                            - generic [ref=f23e2939]: 상품 가격,
+                            - generic [ref=f23e2940]:
+                              - emphasis [ref=f23e2941]: 17,900
+                              - text: 원
+                          - generic [ref=f23e2942]:
+                            - generic [ref=f23e2943]: 배송정보,
+                            - generic [ref=f23e2945]: 12/14(월) 발송
+                          - generic [ref=f23e2946]:
+                            - generic [ref=f23e2947]: 기타 정보,
+                            - generic [ref=f23e2948]:
+                              - generic [ref=f23e2949]: "배송비 :"
+                              - text: 3,000
+                          - generic [ref=f23e2950]:
+                            - generic [ref=f23e2951]: 리뷰,
+                            - generic [ref=f23e2952]: 리뷰 1
+                            - generic [ref=f23e2953]: 개
+                    - listitem [ref=f23e2954]:
+                      - generic [ref=f23e2956]:
+                        - link [ref=f23e2957] [cursor=pointer]:
+                          - /url: kakaofriends/products/812175836
+                        - button [ref=f23e2960] [cursor=pointer]:
+                          - generic [ref=f23e2961]: 찜하기
+                        - generic [aria-hidden] [ref=f23e2964]:
+                          - generic [ref=f23e2965]:
+                            - generic [ref=f23e2966]: 상품명,
+                            - generic [ref=f23e2967]: 냠냠춘 몰캉 K-간식 랜덤 키링인형 4종 풀세트_춘식이
+                          - generic [ref=f23e2969]:
+                            - generic [ref=f23e2970]: 원가,
+                            - emphasis [ref=f23e2971]: 60,000
+                            - text: 원
+                          - generic [ref=f23e2972]:
+                            - generic [ref=f23e2973]: 상품 가격,
+                            - generic [ref=f23e2974]: 18%
+                            - generic [ref=f23e2975]:
+                              - emphasis [ref=f23e2976]: 49,000
+                              - text: 원
+                          - generic [ref=f23e2977]:
+                            - generic [ref=f23e2978]: 배송정보,
+                            - generic [ref=f23e2980]: 12/14(월) 발송
+                          - generic [ref=f23e2981]:
+                            - generic [ref=f23e2982]: 기타 정보,
+                            - generic [ref=f23e2983]: 무료배송
+                          - generic [ref=f23e2984]:
+                            - generic [ref=f23e2985]: 리뷰,
+                            - generic [ref=f23e2986]: 리뷰 2
+                            - generic [ref=f23e2987]: 개
+                    - listitem [ref=f23e2988]:
+                      - generic [ref=f23e2990]:
+                        - link [ref=f23e2991] [cursor=pointer]:
+                          - /url: kakaofriends/products/812130790
+                        - button [ref=f23e2994] [cursor=pointer]:
+                          - generic [ref=f23e2995]: 찜하기
+                        - generic [aria-hidden] [ref=f23e2998]:
+                          - generic [ref=f23e2999]:
+                            - generic [ref=f23e3000]: 상품명,
+                            - generic [ref=f23e3001]: 냠냠춘 몰캉 K-간식 랜덤 키링인형_춘식이
+                          - generic [ref=f23e3002]:
+                            - generic [ref=f23e3003]: 상품 가격,
+                            - generic [ref=f23e3004]:
+                              - emphasis [ref=f23e3005]: 15,000
+                              - text: 원
+                          - generic [ref=f23e3006]:
+                            - generic [ref=f23e3007]: 배송정보,
+                            - generic [ref=f23e3009]: 12/14(월) 발송
+                          - generic [ref=f23e3010]:
+                            - generic [ref=f23e3011]: 기타 정보,
+                            - generic [ref=f23e3012]:
+                              - generic [ref=f23e3013]: "배송비 :"
+                              - text: 3,000
+                          - generic [ref=f23e3014]:
+                            - generic [ref=f23e3015]: 리뷰,
+                            - generic [ref=f23e3016]: 리뷰 1
+                            - generic [ref=f23e3017]: 개
+                    - listitem [ref=f23e3018]:
+                      - generic [ref=f23e3020]:
+                        - link [ref=f23e3021] [cursor=pointer]:
+                          - /url: kakaofriends/products/811628471
+                        - button [ref=f23e3024] [cursor=pointer]:
+                          - generic [ref=f23e3025]: 찜하기
+                        - generic [aria-hidden] [ref=f23e3028]:
+                          - generic [ref=f23e3029]:
+                            - generic [ref=f23e3030]: 상품명,
+                            - generic [ref=f23e3031]: 행운기원 달항아리&액막이명태 피규어마그넷_춘식이
+                          - generic [ref=f23e3032]:
+                            - generic [ref=f23e3033]: 상품 가격,
+                            - generic [ref=f23e3034]:
+                              - emphasis [ref=f23e3035]: 19,000
+                              - text: 원
+                          - generic [ref=f23e3036]:
+                            - generic [ref=f23e3037]: 배송정보,
+                            - generic [ref=f23e3039]: 12/14(월) 발송
+                          - generic [ref=f23e3040]:
+                            - generic [ref=f23e3041]: 기타 정보,
+                            - generic [ref=f23e3042]:
+                              - generic [ref=f23e3043]: "배송비 :"
+                              - text: 3,000
+                          - generic [ref=f23e3044]:
+                            - generic [ref=f23e3045]: 리뷰,
+                            - generic [ref=f23e3046]: 리뷰 3
+                            - generic [ref=f23e3047]: 개
+                    - listitem [ref=f23e3048]:
+                      - generic [ref=f23e3050]:
+                        - link [ref=f23e3051] [cursor=pointer]:
+                          - /url: kakaofriends/products/811626439
+                        - button [ref=f23e3054] [cursor=pointer]:
+                          - generic [ref=f23e3055]: 찜하기
+                        - generic [aria-hidden] [ref=f23e3058]:
+                          - generic [ref=f23e3059]:
+                            - generic [ref=f23e3060]: 상품명,
+                            - generic [ref=f23e3061]: 엔젤&데빌 엔젤 키링인형_리틀어피치
+                          - generic [ref=f23e3062]:
+                            - generic [ref=f23e3063]: 상품 가격,
+                            - generic [ref=f23e3064]:
+                              - emphasis [ref=f23e3065]: 17,000
+                              - text: 원
+                          - generic [ref=f23e3066]:
+                            - generic [ref=f23e3067]: 배송정보,
+                            - generic [ref=f23e3069]: 12/14(월) 발송
+                          - generic [ref=f23e3070]:
+                            - generic [ref=f23e3071]: 기타 정보,
+                            - generic [ref=f23e3072]:
+                              - generic [ref=f23e3073]: "배송비 :"
+                              - text: 3,000
+                          - generic [ref=f23e3074]:
+                            - generic [ref=f23e3075]: 리뷰,
+                            - generic [ref=f23e3076]: 리뷰 1
+                            - generic [ref=f23e3077]: 개
+                    - listitem [ref=f23e3078]:
+                      - generic [ref=f23e3080]:
+                        - link [ref=f23e3081] [cursor=pointer]:
+                          - /url: kakaofriends/products/811625035
+                        - button [ref=f23e3084] [cursor=pointer]:
+                          - generic [ref=f23e3085]: 찜하기
+                        - generic [aria-hidden] [ref=f23e3088]:
+                          - generic [ref=f23e3089]:
+                            - generic [ref=f23e3090]: 상품명,
+                            - generic [ref=f23e3091]: 엔젤&데빌 데빌 키링인형_리틀어피치
+                          - generic [ref=f23e3092]:
+                            - generic [ref=f23e3093]: 상품 가격,
+                            - generic [ref=f23e3094]:
+                              - emphasis [ref=f23e3095]: 17,000
+                              - text: 원
+                          - generic [ref=f23e3096]:
+                            - generic [ref=f23e3097]: 배송정보,
+                            - generic [ref=f23e3099]: 12/14(월) 발송
+                          - generic [ref=f23e3100]:
+                            - generic [ref=f23e3101]: 기타 정보,
+                            - generic [ref=f23e3102]:
+                              - generic [ref=f23e3103]: "배송비 :"
+                              - text: 3,000
+                          - generic [ref=f23e3104]:
+                            - generic [ref=f23e3105]: 리뷰,
+                            - generic [ref=f23e3106]: 리뷰 1
+                            - generic [ref=f23e3107]: 개
+                    - listitem [ref=f23e3108]:
+                      - generic [ref=f23e3110]:
+                        - link [ref=f23e3111] [cursor=pointer]:
+                          - /url: kakaofriends/products/811621719
+                        - button [ref=f23e3114] [cursor=pointer]:
+                          - generic [ref=f23e3115]: 찜하기
+                        - generic [aria-hidden] [ref=f23e3118]:
+                          - generic [ref=f23e3119]:
+                            - generic [ref=f23e3120]: 상품명,
+                            - generic [ref=f23e3121]: 엔젤&데빌 엔젤 필로우_리틀어피치
+                          - generic [ref=f23e3122]:
+                            - generic [ref=f23e3123]: 상품 가격,
+                            - generic [ref=f23e3124]:
+                              - emphasis [ref=f23e3125]: 24,000
+                              - text: 원
+                          - generic [ref=f23e3126]:
+                            - generic [ref=f23e3127]: 배송정보,
+                            - generic [ref=f23e3129]: 12/14(월) 발송
+                          - generic [ref=f23e3130]:
+                            - generic [ref=f23e3131]: 기타 정보,
+                            - generic [ref=f23e3132]:
+                              - generic [ref=f23e3133]: "배송비 :"
+                              - text: 3,000
+                          - generic [ref=f23e3134]:
+                            - generic [ref=f23e3135]: 리뷰,
+                            - generic [ref=f23e3136]: 리뷰 1
+                            - generic [ref=f23e3137]: 개
+                    - listitem [ref=f23e3138]:
+                      - generic [ref=f23e3140]:
+                        - link [ref=f23e3141] [cursor=pointer]:
+                          - /url: kakaofriends/products/811619393
+                        - button [ref=f23e3144] [cursor=pointer]:
+                          - generic [ref=f23e3145]: 찜하기
+                        - generic [aria-hidden] [ref=f23e3148]:
+                          - generic [ref=f23e3149]:
+                            - generic [ref=f23e3150]: 상품명,
+                            - generic [ref=f23e3151]: 엔젤&데빌 LED 키캡키링_리틀어피치
+                          - generic [ref=f23e3152]:
+                            - generic [ref=f23e3153]: 상품 가격,
+                            - generic [ref=f23e3154]:
+                              - emphasis [ref=f23e3155]: 15,000
+                              - text: 원
+                          - generic [ref=f23e3156]:
+                            - generic [ref=f23e3157]: 배송정보,
+                            - generic [ref=f23e3159]: 12/14(월) 발송
+                          - generic [ref=f23e3160]:
+                            - generic [ref=f23e3161]: 기타 정보,
+                            - generic [ref=f23e3162]:
+                              - generic [ref=f23e3163]: "배송비 :"
+                              - text: 3,000
+                          - generic [ref=f23e3164]:
+                            - generic [ref=f23e3165]: 리뷰,
+                            - generic [ref=f23e3166]: 리뷰 2
+                            - generic [ref=f23e3167]: 개
+                    - listitem [ref=f23e3168]:
+                      - generic [ref=f23e3170]:
+                        - link [ref=f23e3171] [cursor=pointer]:
+                          - /url: kakaofriends/products/811617955
+                        - button [ref=f23e3174] [cursor=pointer]:
+                          - generic [ref=f23e3175]: 찜하기
+                        - generic [aria-hidden] [ref=f23e3178]:
+                          - generic [ref=f23e3179]:
+                            - generic [ref=f23e3180]: 상품명,
+                            - generic [ref=f23e3181]: 엔젤&데빌 미니백_리틀어피치
+                          - generic [ref=f23e3182]:
+                            - generic [ref=f23e3183]: 상품 가격,
+                            - generic [ref=f23e3184]:
+                              - emphasis [ref=f23e3185]: 22,000
+                              - text: 원
+                          - generic [ref=f23e3186]:
+                            - generic [ref=f23e3187]: 배송정보,
+                            - generic [ref=f23e3189]: 12/14(월) 발송
+                          - generic [ref=f23e3190]:
+                            - generic [ref=f23e3191]: 기타 정보,
+                            - generic [ref=f23e3192]:
+                              - generic [ref=f23e3193]: "배송비 :"
+                              - text: 3,000
+                          - generic [ref=f23e3194]:
+                            - generic [ref=f23e3195]: 리뷰,
+                            - generic [ref=f23e3196]: 리뷰 1
+                            - generic [ref=f23e3197]: 개
+                    - listitem [ref=f23e3198]:
+                      - generic [ref=f23e3200]:
+                        - link [ref=f23e3201] [cursor=pointer]:
+                          - /url: kakaofriends/products/811615928
+                        - button [ref=f23e3204] [cursor=pointer]:
+                          - generic [ref=f23e3205]: 찜하기
+                        - generic [aria-hidden] [ref=f23e3208]:
+                          - generic [ref=f23e3209]:
+                            - generic [ref=f23e3210]: 상품명,
+                            - generic [ref=f23e3211]: 엔젤&데빌 데빌 데코 피규어_리틀어피치
+                          - generic [ref=f23e3212]:
+                            - generic [ref=f23e3213]: 상품 가격,
+                            - generic [ref=f23e3214]:
+                              - emphasis [ref=f23e3215]: 13,000
+                              - text: 원
+                          - generic [ref=f23e3216]:
+                            - generic [ref=f23e3217]: 배송정보,
+                            - generic [ref=f23e3219]: 12/14(월) 발송
+                          - generic [ref=f23e3220]:
+                            - generic [ref=f23e3221]: 기타 정보,
+                            - generic [ref=f23e3222]:
+                              - generic [ref=f23e3223]: "배송비 :"
+                              - text: 3,000
+                          - generic [ref=f23e3224]:
+                            - generic [ref=f23e3225]: 리뷰,
+                            - generic [ref=f23e3226]: 리뷰 2
+                            - generic [ref=f23e3227]: 개
+                    - listitem [ref=f23e3228]:
+                      - generic [ref=f23e3230]:
+                        - link [ref=f23e3231] [cursor=pointer]:
+                          - /url: kakaofriends/products/811612985
+                        - button [ref=f23e3234] [cursor=pointer]:
+                          - generic [ref=f23e3235]: 찜하기
+                        - generic [aria-hidden] [ref=f23e3238]:
+                          - generic [ref=f23e3239]:
+                            - generic [ref=f23e3240]: 상품명,
+                            - generic [ref=f23e3241]: 엔젤&데빌 젤펜 세트(2P)_리틀어피치
+                          - generic [ref=f23e3242]:
+                            - generic [ref=f23e3243]: 상품 가격,
+                            - generic [ref=f23e3244]:
+                              - emphasis [ref=f23e3245]: 8,000
+                              - text: 원
+                          - generic [ref=f23e3246]:
+                            - generic [ref=f23e3247]: 배송정보,
+                            - generic [ref=f23e3249]: 12/14(월) 발송
+                          - generic [ref=f23e3250]:
+                            - generic [ref=f23e3251]: 기타 정보,
+                            - generic [ref=f23e3252]:
+                              - generic [ref=f23e3253]: "배송비 :"
+                              - text: 3,000
+                          - generic [ref=f23e3254]:
+                            - generic [ref=f23e3255]: 리뷰,
+                            - generic [ref=f23e3256]: 리뷰 1
+                            - generic [ref=f23e3257]: 개
+                    - listitem [ref=f23e3258]:
+                      - generic [ref=f23e3260]:
+                        - link [ref=f23e3261] [cursor=pointer]:
+                          - /url: kakaofriends/products/811564169
+                        - button [ref=f23e3264] [cursor=pointer]:
+                          - generic [ref=f23e3265]: 찜하기
+                        - generic [aria-hidden] [ref=f23e3268]:
+                          - generic [ref=f23e3269]:
+                            - generic [ref=f23e3270]: 상품명,
+                            - generic [ref=f23e3271]: 엔젤&데빌 쉐이커 스티커_리틀어피치
+                          - generic [ref=f23e3272]:
+                            - generic [ref=f23e3273]: 상품 가격,
+                            - generic [ref=f23e3274]:
+                              - emphasis [ref=f23e3275]: 6,000
+                              - text: 원
+                          - generic [ref=f23e3276]:
+                            - generic [ref=f23e3277]: 배송정보,
+                            - generic [ref=f23e3279]: 12/14(월) 발송
+                          - generic [ref=f23e3280]:
+                            - generic [ref=f23e3281]: 기타 정보,
+                            - generic [ref=f23e3282]:
+                              - generic [ref=f23e3283]: "배송비 :"
+                              - text: 3,000
+                    - listitem [ref=f23e3284]:
+                      - generic [ref=f23e3286]:
+                        - link [ref=f23e3287] [cursor=pointer]:
+                          - /url: kakaofriends/products/810854101
+                        - button [ref=f23e3290] [cursor=pointer]:
+                          - generic [ref=f23e3291]: 찜하기
+                        - generic [aria-hidden] [ref=f23e3294]:
+                          - generic [ref=f23e3295]:
+                            - generic [ref=f23e3296]: 상품명,
+                            - generic [ref=f23e3297]: 2027 날짜형 양장 다이어리 라이언
+                          - generic [ref=f23e3298]:
+                            - generic [ref=f23e3299]: 상품 가격,
+                            - generic [ref=f23e3300]:
+                              - emphasis [ref=f23e3301]: 12,000
+                              - text: 원
+                          - generic [ref=f23e3302]:
+                            - generic [ref=f23e3303]: 배송정보,
+                            - generic [ref=f23e3305]: 12/14(월) 발송
+                          - generic [ref=f23e3306]:
+                            - generic [ref=f23e3307]: 기타 정보,
+                            - generic [ref=f23e3308]:
+                              - generic [ref=f23e3309]: "배송비 :"
+                              - text: 3,000
+                          - generic [ref=f23e3310]:
+                            - generic [ref=f23e3311]: 리뷰,
+                            - generic [ref=f23e3312]: 리뷰 1
+                            - generic [ref=f23e3313]: 개
+                    - listitem [ref=f23e3314]:
+                      - generic [ref=f23e3316]:
+                        - link [ref=f23e3317] [cursor=pointer]:
+                          - /url: kakaofriends/products/808398206
+                        - button [ref=f23e3320] [cursor=pointer]:
+                          - generic [ref=f23e3321]: 찜하기
+                        - generic [aria-hidden] [ref=f23e3324]:
+                          - generic [ref=f23e3325]:
+                            - generic [ref=f23e3326]: 상품명,
+                            - generic [ref=f23e3327]: 2027 인덱스 탁상 캘린더 단체
+                          - generic [ref=f23e3328]:
+                            - generic [ref=f23e3329]: 상품 가격,
+                            - generic [ref=f23e3330]:
+                              - emphasis [ref=f23e3331]: 7,000
+                              - text: 원
+                          - generic [ref=f23e3332]:
+                            - generic [ref=f23e3333]: 배송정보,
+                            - generic [ref=f23e3335]: 12/14(월) 발송
+                          - generic [ref=f23e3336]:
+                            - generic [ref=f23e3337]: 기타 정보,
+                            - generic [ref=f23e3338]:
+                              - generic [ref=f23e3339]: "배송비 :"
+                              - text: 3,000
+                          - generic [ref=f23e3340]:
+                            - generic [ref=f23e3341]: 리뷰,
+                            - generic [ref=f23e3342]: 리뷰 7
+                            - generic [ref=f23e3343]: 개
+                - link [ref=f23e3344] [cursor=pointer]:
+                  - /url: kakaofriends/category?sort=CREATED_AT&showMenu=false
+                  - text: 전체상품 더보기
+              - generic [ref=f23e3348]:
+                - heading [level=4] [ref=f23e3349]: 슬라이드 배너
+                - generic [ref=f23e3350]:
+                  - generic [ref=f23e3354]:
+                    - group [ref=f23e3355]:
+                      - link [ref=f23e3356] [cursor=pointer]:
+                        - /url: https://store.kakaofriends.com/wallpaper
+                    - group [ref=f23e3358]:
+                      - link [ref=f23e3359] [cursor=pointer]:
+                        - /url: https://store.kakaofriends.com/wallpaper/281
+                  - generic [ref=f23e3361]:
+                    - link [ref=f23e3362] [cursor=pointer]:
+                      - /url: "#none"
+                      - generic [ref=f23e3363]: "0"
+                    - link [ref=f23e3364] [cursor=pointer]:
+                      - /url: "#none"
+                      - generic [ref=f23e3365]: "1"
+              - generic [ref=f23e3368]:
+                - strong [ref=f23e3369]:
+                  - generic [ref=f23e3370]:
+                    - generic [ref=f23e3371]: 카카오프렌즈
+                    - text: 의
+                  - text: 상품을 빠르게 검색하세요
+                - group [ref=f23e3374]:
+                  - generic [ref=f23e3375]: 상품 검색
+                  - generic [ref=f23e3376]:
+                    - generic [ref=f23e3377]: 검색어 입력
+                    - textbox [ref=f23e3378]:
+                      - /placeholder: 스토어 내 검색
+                    - button [ref=f23e3379] [cursor=pointer]:
+                      - generic [ref=f23e3380]: 검색하기
+              - generic [ref=f23e3383]:
+                - heading [level=4] [ref=f23e3384]: 스토어 소개
+                - generic [ref=f23e3385]:
+                  - generic [ref=f23e3386]:
+                    - generic [ref=f23e3387]: 브랜드공식
+                    - generic [ref=f23e3389]: 플래티넘
+                  - strong [ref=f23e3390]
+                  - generic [ref=f23e3393]: 일상 속 즐거움을 전하는 라이프스타일 브랜드
+                  - strong [ref=f23e3394]: 스토어찜,채널친구 현황
+                  - list [ref=f23e3395]:
+                    - listitem [ref=f23e3396]:
+                      - text: 찜 69,879
+                      - generic [ref=f23e3397]: 명
+                    - listitem [ref=f23e3398]:
+                      - text: 친구 265.9만
+                      - generic [ref=f23e3399]: 명
+                  - generic [ref=f23e3400]:
+                    - button [ref=f23e3402] [cursor=pointer]: 스토어찜
+                    - link [ref=f23e3405] [cursor=pointer]:
+                      - /url: "#none"
+                      - text: 소식받기
+                  - generic [ref=f23e3407]:
+                    - button [ref=f23e3408] [cursor=pointer]:
+                      - generic [ref=f23e3409]: 공유하기
+                    - link [ref=f23e3410] [cursor=pointer]:
+                      - /url: kakaofriends/profile
+                      - generic [ref=f23e3411]: 스토어 정보 바로가기
+              - generic [ref=f23e3414]:
+                - heading [level=4] [ref=f23e3415]: 커스텀 배너
+                - link [ref=f23e3416] [cursor=pointer]:
+                  - /url: https://bizmessage.kakao.com/chat/open/@help_kakaoix?bot=true&event=hello_friends
+              - generic [ref=f23e3419]:
+                - heading [level=4] [ref=f23e3420]: 공지사항
+                - link [ref=f23e3422] [cursor=pointer]:
+                  - /url: "#none"
+                  - generic [ref=f23e3423]: 2026.12.07
+                  - strong [ref=f23e3424]: 연말 기프트 크리스마스 엽서 증정 (12/4~12/13)
+                  - generic [ref=f23e3425]: 공지사항 내용 펼치기
+              - generic [ref=f23e3428]:
+                - heading [level=4] [ref=f23e3429]: SNS 채널
+                - list [ref=f23e3430]:
+                  - listitem [ref=f23e3431]:
+                    - generic [ref=f23e3432]: 인스타그램
+                    - link [ref=f23e3434] [cursor=pointer]:
+                      - /url: https://instagram.com/kakaofriends_official
+                      - text: https://instagram.com/kakaofriends_official
+        - generic [ref=f23e3438]:
+          - link [ref=f23e3440] [cursor=pointer]:
+            - /url: kakaofriends
+            - strong [ref=f23e3441]: 카카오프렌즈
+          - generic [ref=f23e3442]: "|"
+          - paragraph [ref=f23e3443]: 스토어찜하고 카카오톡으로 다양한 소식을 받아보세요.
+          - button [ref=f23e3445] [cursor=pointer]: 스토어찜 69,879
+      - generic [ref=f23e3449]:
+        - heading [level=2] [ref=f23e3450]: kakao 서비스 이용정보
+        - heading [level=3] [ref=f23e3451]:
+          - link [ref=f23e3452] [cursor=pointer]:
+            - /url: ""
+        - generic [ref=f23e3454]:
+          - generic [ref=f23e3455]:
+            - link [ref=f23e3456] [cursor=pointer]:
+              - /url: https://ccs.kakao.com/help?service=149
+              - text: 고객센터 |
+            - link [ref=f23e3457] [cursor=pointer]:
+              - /url: https://buy.kakao.com/shopping-front/user/bridge?channel=STORE
+              - text: 이용약관 |
+            - link [ref=f23e3458] [cursor=pointer]:
+              - /url: https://www.kakao.com/policy/privacy?lang=ko
+              - strong [ref=f23e3459]: 개인정보처리방침
+              - text: "|"
+            - link [ref=f23e3460] [cursor=pointer]:
+              - /url: https://cipr.kakao.com/
+              - text: 지식재산권보호센터 |
+            - link [ref=f23e3461] [cursor=pointer]:
+              - /url: https://csafety.kakao.com/
+              - text: 안전거래센터 |
+            - link [ref=f23e3462] [cursor=pointer]:
+              - /url: https://kakaotalkstore.tistory.com/574
+              - text: 톡딜 입점 안내
+          - generic [ref=f23e3463]: (주)카카오에서 판매하는 상품 중에는 개별 판매자가 판매하는 상품이 포함되어 있습니다. 개별 판매자가 판매하는 상품에 대해 (주)카카오는 통신중개 판매업자로서 통신판매의 당사자가 아니며 상품의 주문, 배송 및 환불 등과 관련한 의무와 책임은 각 판매자에게 있습니다.
+          - generic [ref=f23e3465]:
+            - generic [ref=f23e3466]: Copyright
+            - text: Kakao Corp.
+          - paragraph [ref=f23e3468]:
+            - generic [ref=f23e3469]: "대표이사 : 정신아"
+            - generic [ref=f23e3470]: "주소 : 제주특별자치도 제주시 첨단로 242"
+          - paragraph [ref=f23e3471]:
+            - generic [ref=f23e3472]:
+              - text: "사업자등록번호 : 120-81-47521"
+              - link [ref=f23e3473] [cursor=pointer]:
+                - /url: http://ftc.go.kr/bizCommPop.do?wrkr_no=1208147521&apv_perm_no=2012651005630200009
+                - text: 등록정보확인
+            - generic [ref=f23e3474]: "통신판매업신고 : 제2015 - 제주아라 - 0032호"
+            - generic [ref=f23e3475]: "호스팅 사업자 : (주)카카오"
+          - paragraph [ref=f23e3476]:
+            - generic [ref=f23e3477]:
+              - text: "구매안전서비스 :"
+              - link [ref=f23e3478] [cursor=pointer]:
+                - /url: https://st.kakaocdn.net/commerce_ui/static/guarantee/261001/guarantee.html
+                - text: 가입사실확인
+            - generic [ref=f23e3479]: "이메일 : cs.shopping@kakaocorp.com"
+            - generic [ref=f23e3480]:
+              - text: "고객센터 : 1544-5664 (통화료 발생) /"
+              - link [ref=f23e3481] [cursor=pointer]:
+                - /url: https://bizmessage.kakao.com/chat/open/@%EC%B9%B4%EC%B9%B4%EC%98%A4%ED%86%A1%EB%94%9C%EA%B3%A0%EA%B0%9D%EC%84%BC%ED%84%B0?extra=hello&bot=true&event=hello_store
+                - text: 톡상담하기
+              - text: "/ 상담시간 : 평일 09:00~18:00 (※ 점심시간 12:00 ~ 13:00)"
+  - generic [ref=f23e3487]:
+    - strong [ref=f23e3488]: 스토어 팝업
+    - link [ref=f23e3490] [cursor=pointer]:
+      - /url: kakaofriends/custom/pcms/documents/4b8887831f4e4c21ae8685374411dda4
+      - img "연말 기프트 크리스마스 엽서 증정" [ref=f23e3492]
+    - generic [ref=f23e3494]:
+      - checkbox "오늘 그만 보기"
+      - generic [ref=f23e3495]: 오늘 그만 보기
+    - button "닫기" [ref=f23e3497] [cursor=pointer]

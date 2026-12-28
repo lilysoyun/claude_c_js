@@ -1,0 +1,7 @@
+- generic [active] [ref=f23e1]:
+  - generic:
+    - generic:
+      - link "본문 바로가기" [ref=f23e2] [cursor=pointer]:
+        - /url: kakaofriends#kakaoContent
+      - link "메뉴 바로가기" [ref=f23e3] [cursor=pointer]:
+        - /url: kakaofriends#pcGnb

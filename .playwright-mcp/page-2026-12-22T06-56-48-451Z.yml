@@ -1,0 +1,112 @@
+- generic [ref=f4e1]:
+  - banner [ref=f4e2]:
+    - img "우리WON모바일 로고" [ref=f4e3]
+    - navigation [ref=f4e4]:
+      - button "가입/개통" [ref=f4e5] [cursor=pointer]
+      - button "요금제" [ref=f4e6] [cursor=pointer]
+      - button "혜택" [ref=f4e7] [cursor=pointer]
+      - button "결합" [ref=f4e8] [cursor=pointer]
+      - button "고객지원" [ref=f4e9] [cursor=pointer]
+    - generic [ref=f4e10]:
+      - img "검색" [ref=f4e11] [cursor=pointer]
+      - img "마이페이지" [ref=f4e12] [cursor=pointer]
+      - generic [ref=f4e13] [cursor=pointer]
+      - button "로그인" [ref=f4e17] [cursor=pointer]
+  - checkbox "메뉴 ✕" [checked] [active]
+  - generic [ref=f4e18]: 메뉴
+  - generic [ref=f4e70]:
+    - generic [ref=f4e71]:
+      - generic [ref=f4e72]:
+        - paragraph [ref=f4e73]: AI챗봇과 대화중
+        - paragraph [ref=f4e74]: 2026.12.22
+      - generic [ref=f4e75] [cursor=pointer]: ✕
+    - generic [ref=f4e76]:
+      - generic [ref=f4e77]:
+        - paragraph [ref=f4e78]: 고객님, 안녕하세요!
+        - paragraph [ref=f4e79]: 궁금한 내용을 챗봇에게 말씀해주세요.
+      - list [ref=f4e80]:
+        - listitem [ref=f4e81]:
+          - button "가입/번호이동" [ref=f4e82] [cursor=pointer]
+        - listitem [ref=f4e83]:
+          - button "요금납부" [ref=f4e84] [cursor=pointer]
+        - listitem [ref=f4e85]:
+          - button "유심관리" [ref=f4e86] [cursor=pointer]
+        - listitem [ref=f4e87]:
+          - button "로밍" [ref=f4e88] [cursor=pointer]
+        - listitem [ref=f4e89]:
+          - button "부가서비스" [ref=f4e90] [cursor=pointer]
+        - listitem [ref=f4e91]:
+          - button "요금제" [ref=f4e92] [cursor=pointer]
+        - listitem [ref=f4e93]:
+          - button "혜택" [ref=f4e94] [cursor=pointer]
+      - generic [ref=f4e95]:
+        - heading "요즘 이 질문을 많이 해요." [level=4] [ref=f4e96]
+        - list [ref=f4e97]:
+          - listitem [ref=f4e98]: 유심 구입 가능한가요?
+          - listitem [ref=f4e99]: 셀프 개통 방법 알려주세요!
+          - listitem [ref=f4e100]: 어떤 경우에 가입이 제한되나요?
+          - listitem [ref=f4e101]: 요금제를 추천해 주세요
+      - generic [ref=f4e102]: 우리WON모바일 제휴카드 혜택 이벤트 이미지
+      - generic [ref=f4e103]:
+        - heading "진행중인 이벤트" [level=4] [ref=f4e104]
+        - paragraph [ref=f4e105]: 가장 인기있는 요금제를 추천합니다!
+        - list [ref=f4e106]:
+          - listitem [ref=f4e107]: 우리WON청년드림 100GB+
+          - listitem [ref=f4e108]: 우리WON더블쿠폰LTE 71GB+
+          - listitem [ref=f4e109]: 우리WON더블쿠폰 LTE 100GB+
+          - listitem [ref=f4e110]: 우리WON청년드림 71GB+
+      - generic [ref=f4e111]:
+        - heading "공지사항" [level=4] [ref=f4e112]
+        - paragraph [ref=f4e113]: 가입/개통문의 증대로 고객센터 연결이 원활하지 않습니다.
+        - paragraph [ref=f4e114]: 보다 나은 서비스 제공을 위해 최선을 다하겠습니다.
+        - generic [ref=f4e115]: 15:55
+    - textbox "메시지를 입력해 주세요" [ref=f4e117]
+  - text: ›
+  - main [ref=f4e20]:
+    - generic [ref=f4e21]:
+      - generic [ref=f4e22]:
+        - paragraph [ref=f4e23]: 통신비를 잡을 수 있는 올해의 마지막 혜택
+        - paragraph [ref=f4e24]: 2026 라스트 찬스!
+        - paragraph [ref=f4e25]: 최종혜택가는 0원
+      - generic [ref=f4e26]:
+        - generic [ref=f4e27]: ‹ 3 / 10 ›
+        - button "❚❚" [ref=f4e28] [cursor=pointer]
+    - generic [ref=f4e29]:
+      - generic [ref=f4e30]:
+        - generic [ref=f4e31]:
+          - img "갤럭시 자급제" [ref=f4e32]
+          - paragraph [ref=f4e33]: 갤럭시 자급제
+        - generic [ref=f4e34]:
+          - img "데이터쉐어링" [ref=f4e35]
+          - paragraph [ref=f4e36]: 데이터쉐어링
+        - generic [ref=f4e37]:
+          - img "WON셀럽" [ref=f4e38]
+          - paragraph [ref=f4e39]: WON셀럽
+        - generic [ref=f4e40]:
+          - img "가입신청" [ref=f4e41]
+          - paragraph [ref=f4e42]: 가입신청
+        - generic [ref=f4e43]:
+          - img "셀프개통" [ref=f4e44]
+          - paragraph [ref=f4e45]: 셀프개통
+        - generic [ref=f4e46]:
+          - img "멤버십 혜택" [ref=f4e47]
+          - paragraph [ref=f4e48]: 멤버십 혜택
+      - generic [ref=f4e49]:
+        - generic [ref=f4e50]:
+          - paragraph [ref=f4e51]: 가입 신청부터!
+          - paragraph [ref=f4e52]: 가입신청하기
+          - img "가입신청" [ref=f4e53]
+        - generic [ref=f4e54]:
+          - paragraph [ref=f4e55]: 신청을 완료했다면?
+          - paragraph [ref=f4e56]: 셀프 개통하기
+          - img "셀프개통" [ref=f4e57]
+      - generic [ref=f4e58] [cursor=pointer]:
+        - paragraph [ref=f4e61]: 고객님, 가입/개통이 헷갈리시나요?
+        - generic [ref=f4e62]: ›
+  - generic [ref=f4e63]:
+    - heading "2026 라스트 찬스! 데이터 쉐어링 출시 ✌️ 🔥" [level=2] [ref=f4e64]
+    - generic [ref=f4e65]:
+      - generic [ref=f4e66]: 청년 0원 요금제
+      - generic [ref=f4e67]: 데이터 쉐어링
+      - generic [ref=f4e68]: 통신의 VIP 클럽
+      - generic [ref=f4e69]: 데이터업! 멤버십업!

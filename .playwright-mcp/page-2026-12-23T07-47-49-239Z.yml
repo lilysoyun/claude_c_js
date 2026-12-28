@@ -1,0 +1,29 @@
+- navigation [ref=e2]:
+  - link [ref=e4] [cursor=pointer]:
+    - /url: ""
+    - img "Toss 홈" [ref=e7]
+  - generic [ref=e8]:
+    - generic [ref=e9]:
+      - button "서비스" [ref=e10] [cursor=pointer]
+      - button "비즈니스" [ref=e12] [cursor=pointer]
+      - link "회사소개" [ref=e14] [cursor=pointer]:
+        - /url: company
+      - link "뉴스룸" [ref=e16] [cursor=pointer]:
+        - /url: newsroom
+      - link "채용" [ref=e18] [cursor=pointer]:
+        - /url: career/jobs
+    - generic [ref=e23]:
+      - button "KOR" [ref=e25] [cursor=pointer]
+      - button "앱 다 운 로 드 앱 다 운 로 드" [ref=e29] [cursor=pointer]:
+        - generic [ref=e30]:
+          - generic [ref=e31]: 앱
+          - generic [ref=e33]: 다
+          - generic [ref=e34]: 운
+          - generic [ref=e35]: 로
+          - generic [ref=e36]: 드
+        - generic [ref=e37]:
+          - generic [ref=e38]: 앱
+          - generic [ref=e40]: 다
+          - generic [ref=e41]: 운
+          - generic [ref=e42]: 로
+          - generic [ref=e43]: 드

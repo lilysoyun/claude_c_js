@@ -1,0 +1,282 @@
+- generic [ref=f10e3]:
+  - generic:
+    - link "본문 바로가기" [ref=f10e4] [cursor=pointer]:
+      - /url: "#section_content"
+    - link "주 메뉴 바로가기" [ref=f10e6] [cursor=pointer]:
+      - /url: "#header"
+  - banner [ref=f10e8]:
+    - heading [level=1] [ref=f10e9]:
+      - link "네이버지도" [ref=f10e10] [cursor=pointer]:
+        - /url: https://www.naver.com/
+    - navigation [ref=f10e12]:
+      - list [ref=f10e13]:
+        - listitem [ref=f10e14]:
+          - button "지도 홈 선택됨" [ref=f10e15] [cursor=pointer]:
+            - generic [ref=f10e21]: 지도 홈
+            - generic [ref=f10e22]: 선택됨
+        - listitem [ref=f10e23]:
+          - button "길찾기" [ref=f10e24] [cursor=pointer]
+        - listitem [ref=f10e30]:
+          - button "버스" [ref=f10e31] [cursor=pointer]
+        - listitem [ref=f10e37]:
+          - button "지하철" [ref=f10e38] [cursor=pointer]
+        - listitem [ref=f10e44]:
+          - button "기차" [ref=f10e45] [cursor=pointer]
+        - listitem [ref=f10e51]:
+          - button "new 저장" [ref=f10e52] [cursor=pointer]:
+            - generic [ref=f10e53]: new
+            - generic [ref=f10e59]: 저장
+        - listitem [ref=f10e60]:
+          - button "더보기" [ref=f10e61] [cursor=pointer]
+    - generic [ref=f10e68]:
+      - strong [ref=f10e69]: 사용자 링크
+      - list [ref=f10e70]:
+        - listitem [ref=f10e71]:
+          - link "로그인" [ref=f10e72] [cursor=pointer]:
+            - /url: https://nid.naver.com/nidlogin.login
+        - listitem [ref=f10e74]:
+          - link "서비스 더보기" [ref=f10e75] [cursor=pointer]:
+            - /url: javascript:;
+  - generic:
+    - application [ref=f10e80]:
+      - region "Map" [ref=f10e330]
+      - generic [ref=f10e85]:
+        - img "NAVER" [ref=f10e87] [cursor=pointer]
+        - generic [ref=f10e88]: 100m
+    - generic [ref=f10e92]:
+      - generic [ref=f10e94]:
+        - button "검색" [ref=f10e95] [cursor=pointer]
+        - button "삭제" [ref=f10e954] [cursor=pointer]
+        - combobox [ref=f10e956]: 코리아 ai 아카데미
+      - generic [ref=f10e958]:
+        - status [ref=f10e959]
+        - generic [ref=f10e961]:
+          - heading "검색" [level=2] [ref=f10e962]
+          - generic [ref=f10e963] [cursor=pointer]: loading
+          - iframe [ref=f10e970]:
+            - /baseURI: https://pcmap.place.naver.com/place/list?query=%EC%BD%94%EB%A6%AC%EC%95%84%20ai%20%EC%95%84%EC%B9%B4%EB%8D%B0%EB%AF%B8&x=127.06420694606163&y=37.50228499999919&clientX=127.064207&clientY=37.502285&bounds=127.05887471453826%3B37.49926335726397%3B127.06975375430198%3B37.50513629719556&display=70&ts=1796975363115&additionalHeight=76&locale=ko&mapUrl=https%3A%2F%2Fmap.naver.com%2Fp%2Fsearch%2F%EC%BD%94%EB%A6%AC%EC%95%84%20ai%20%EC%95%84%EC%B9%B4%EB%8D%B0%EB%AF%B8
+            - generic [ref=f21e5]:
+              - list [ref=f21e7]:
+                - listitem [ref=f21e8]:
+                  - generic [ref=f21e9]:
+                    - generic:
+                      - button
+                    - generic [ref=f21e10]:
+                      - button "코리아IT아카데미 강남점 쿠폰 컴퓨터" [ref=f21e12] [cursor=pointer]:
+                        - text: 코리아IT아카데미 강남점
+                        - generic [ref=f21e13]: 쿠폰
+                        - text: 컴퓨터
+                      - button "네이버 예약시 문화상품권 선착순 지급! 쿠폰" [ref=f21e20] [cursor=pointer]
+                      - button "운영 중 22:00에 운영 종료" [ref=f21e22] [cursor=pointer]
+                      - generic [ref=f21e25]:
+                        - generic [ref=f21e26]:
+                          - generic [ref=f21e27]: 현재 위치에서
+                          - text: 2.5km
+                        - button "서울 강남구 역삼동 상세주소 열기" [ref=f21e29] [cursor=pointer]:
+                          - generic [ref=f21e30]: 서울 강남구 역삼동
+                          - generic [ref=f21e31]: 상세주소 열기
+                  - generic [ref=f21e37]:
+                    - generic [ref=f21e39]:
+                      - button "출발" [ref=f21e40] [cursor=pointer]
+                      - button "도착" [ref=f21e41] [cursor=pointer]
+                    - button [ref=f21e43] [cursor=pointer]
+                    - button "예약" [ref=f21e46] [cursor=pointer]
+                - listitem [ref=f21e47]:
+                  - generic [ref=f21e48]:
+                    - generic:
+                      - button
+                    - generic [ref=f21e49]:
+                      - button "코리아AI아카데미학원 쿠폰 컴퓨터" [ref=f21e51] [cursor=pointer]:
+                        - text: 코리아AI아카데미학원
+                        - generic [ref=f21e52]: 쿠폰
+                        - text: 컴퓨터
+                      - button "네이버 예약시 스타벅스 상품권 지급 쿠폰 외" [ref=f21e59] [cursor=pointer]
+                      - button "운영 중 22:00에 운영 종료" [ref=f21e61] [cursor=pointer]
+                      - generic [ref=f21e64]:
+                        - generic [ref=f21e65]:
+                          - generic [ref=f21e66]: 현재 위치에서
+                          - text: 13km
+                        - button "서울 마포구 노고산동 상세주소 열기" [ref=f21e68] [cursor=pointer]:
+                          - generic [ref=f21e69]: 서울 마포구 노고산동
+                          - generic [ref=f21e70]: 상세주소 열기
+                  - generic [ref=f21e76]:
+                    - generic [ref=f21e78]:
+                      - button "출발" [ref=f21e79] [cursor=pointer]
+                      - button "도착" [ref=f21e80] [cursor=pointer]
+                    - button [ref=f21e82] [cursor=pointer]
+                    - button "예약" [ref=f21e85] [cursor=pointer]
+                - listitem [ref=f21e86]:
+                  - generic [ref=f21e87]:
+                    - generic:
+                      - button
+                    - generic [ref=f21e88]:
+                      - button "코리아AI아카데미학원 쿠폰 컴퓨터" [ref=f21e90] [cursor=pointer]:
+                        - text: 코리아AI아카데미학원
+                        - generic [ref=f21e91]: 쿠폰
+                        - text: 컴퓨터
+                      - button "네이버 예약시 AI 특강 1회 무료 체험권 쿠폰" [ref=f21e98] [cursor=pointer]
+                      - button "운영 중 22:00에 운영 종료" [ref=f21e100] [cursor=pointer]
+                      - generic [ref=f21e103]:
+                        - generic [ref=f21e104]:
+                          - generic [ref=f21e105]: 현재 위치에서
+                          - text: 17km
+                        - button "서울 노원구 상계동 상세주소 열기" [ref=f21e107] [cursor=pointer]:
+                          - generic [ref=f21e108]: 서울 노원구 상계동
+                          - generic [ref=f21e109]: 상세주소 열기
+                  - generic [ref=f21e115]:
+                    - generic [ref=f21e117]:
+                      - button "출발" [ref=f21e118] [cursor=pointer]
+                      - button "도착" [ref=f21e119] [cursor=pointer]
+                    - button [ref=f21e121] [cursor=pointer]
+                    - button "예약" [ref=f21e124] [cursor=pointer]
+                - listitem [ref=f21e125]:
+                  - generic [ref=f21e126]:
+                    - generic:
+                      - button
+                    - generic [ref=f21e127]:
+                      - button "아크인텔리전스코리아소프트웨어개발" [ref=f21e129] [cursor=pointer]
+                      - button "영업 중 21:00에 영업 종료" [ref=f21e131] [cursor=pointer]
+                      - generic [ref=f21e134]:
+                        - generic [ref=f21e135]:
+                          - generic [ref=f21e136]: 현재 위치에서
+                          - text: 7.8km
+                        - button "서울 강동구 둔촌동 상세주소 열기" [ref=f21e138] [cursor=pointer]:
+                          - generic [ref=f21e139]: 서울 강동구 둔촌동
+                          - generic [ref=f21e140]: 상세주소 열기
+                  - generic [ref=f21e146]:
+                    - generic [ref=f21e148]:
+                      - button "출발" [ref=f21e149] [cursor=pointer]
+                      - button "도착" [ref=f21e150] [cursor=pointer]
+                    - button [ref=f21e152] [cursor=pointer]
+                - listitem [ref=f21e154]:
+                  - generic [ref=f21e155]:
+                    - generic:
+                      - button
+                    - generic [ref=f21e156]:
+                      - button "코리아IT아카데미학원 인천점 쿠폰 컴퓨터" [ref=f21e158] [cursor=pointer]:
+                        - text: 코리아IT아카데미학원 인천점
+                        - generic [ref=f21e159]: 쿠폰
+                        - text: 컴퓨터
+                      - button "네이버 예약시 40% 할인 쿠폰" [ref=f21e166] [cursor=pointer]
+                      - button "운영 중 22:00에 운영 종료" [ref=f21e168] [cursor=pointer]
+                      - generic [ref=f21e171]:
+                        - generic [ref=f21e172]:
+                          - generic [ref=f21e173]: 현재 위치에서
+                          - text: 30km
+                        - button "인천 부평구 부평동 상세주소 열기" [ref=f21e175] [cursor=pointer]:
+                          - generic [ref=f21e176]: 인천 부평구 부평동
+                          - generic [ref=f21e177]: 상세주소 열기
+                  - generic [ref=f21e183]:
+                    - generic [ref=f21e185]:
+                      - button "출발" [ref=f21e186] [cursor=pointer]
+                      - button "도착" [ref=f21e187] [cursor=pointer]
+                    - button [ref=f21e189] [cursor=pointer]
+                    - button "예약" [ref=f21e192] [cursor=pointer]
+                - listitem [ref=f21e193]:
+                  - generic [ref=f21e194]:
+                    - generic:
+                      - button
+                    - generic [ref=f21e195]:
+                      - button "코리아IT아카데미학원 부산점 쿠폰 컴퓨터" [ref=f21e197] [cursor=pointer]:
+                        - text: 코리아IT아카데미학원 부산점
+                        - generic [ref=f21e198]: 쿠폰
+                        - text: 컴퓨터
+                      - button "네이버 예약시 스타벅스 상품권 지급 쿠폰 외" [ref=f21e205] [cursor=pointer]
+                      - button "운영 중 22:00에 운영 종료" [ref=f21e207] [cursor=pointer]
+                      - generic [ref=f21e210]:
+                        - generic [ref=f21e211]:
+                          - generic [ref=f21e212]: 현재 위치에서
+                          - text: 317km
+                        - button "부산 부산진구 부전동 상세주소 열기" [ref=f21e214] [cursor=pointer]:
+                          - generic [ref=f21e215]: 부산 부산진구 부전동
+                          - generic [ref=f21e216]: 상세주소 열기
+                  - generic [ref=f21e222]:
+                    - generic [ref=f21e224]:
+                      - button "출발" [ref=f21e225] [cursor=pointer]
+                      - button "도착" [ref=f21e226] [cursor=pointer]
+                    - button [ref=f21e228] [cursor=pointer]
+                    - button "예약" [ref=f21e231] [cursor=pointer]
+                - listitem [ref=f21e232]:
+                  - generic [ref=f21e233]:
+                    - generic:
+                      - button
+                    - generic [ref=f21e234]:
+                      - button "코리아IT아카데미 대구점 쿠폰 컴퓨터" [ref=f21e236] [cursor=pointer]:
+                        - text: 코리아IT아카데미 대구점
+                        - generic [ref=f21e237]: 쿠폰
+                        - text: 컴퓨터
+                      - button "네이버 예약시 IT진로적성검사 무료 체험권 쿠폰 외" [ref=f21e244] [cursor=pointer]
+                      - button "운영 중 22:00에 운영 종료" [ref=f21e246] [cursor=pointer]
+                      - generic [ref=f21e249]:
+                        - generic [ref=f21e250]:
+                          - generic [ref=f21e251]: 현재 위치에서
+                          - text: 228km
+                        - button "대구 중구 덕산동 상세주소 열기" [ref=f21e253] [cursor=pointer]:
+                          - generic [ref=f21e254]: 대구 중구 덕산동
+                          - generic [ref=f21e255]: 상세주소 열기
+                  - generic [ref=f21e261]:
+                    - generic [ref=f21e263]:
+                      - button "출발" [ref=f21e264] [cursor=pointer]
+                      - button "도착" [ref=f21e265] [cursor=pointer]
+                    - button [ref=f21e267] [cursor=pointer]
+                    - button "예약" [ref=f21e270] [cursor=pointer]
+                - listitem [ref=f21e271]:
+                  - generic [ref=f21e272]:
+                    - generic:
+                      - button
+                    - generic [ref=f21e273]:
+                      - button "코리아IT코딩아카데미학원 대전점컴퓨터" [ref=f21e275] [cursor=pointer]
+                      - button "운영 중 18:00에 운영 종료" [ref=f21e277] [cursor=pointer]
+                      - generic [ref=f21e280]:
+                        - generic [ref=f21e281]:
+                          - generic [ref=f21e282]: 현재 위치에서
+                          - text: 131km
+                        - button "대전 서구 둔산동 상세주소 열기" [ref=f21e284] [cursor=pointer]:
+                          - generic [ref=f21e285]: 대전 서구 둔산동
+                          - generic [ref=f21e286]: 상세주소 열기
+                  - generic [ref=f21e292]:
+                    - generic [ref=f21e294]:
+                      - button "출발" [ref=f21e295] [cursor=pointer]
+                      - button "도착" [ref=f21e296] [cursor=pointer]
+                    - button [ref=f21e298] [cursor=pointer]
+                    - button "예약" [ref=f21e301] [cursor=pointer]
+              - generic [ref=f21e302]:
+                - button "이전페이지" [disabled] [ref=f21e303]
+                - button "1" [ref=f21e307] [cursor=pointer]
+                - button "다음페이지" [disabled] [ref=f21e308]
+          - button "loading" [ref=f10e971] [cursor=pointer]
+      - button "패널 접기" [expanded] [ref=f10e296] [cursor=pointer]
+    - generic:
+      - generic:
+        - generic:
+          - button "흐림 6° 기온 미세 좋음 초미세 좋음" [ref=f10e931] [cursor=pointer]:
+            - generic [ref=f10e932]:
+              - generic [ref=f10e933]:
+                - generic [ref=f10e934]: 흐림
+                - generic [ref=f10e936]:
+                  - text: 6°
+                  - generic [ref=f10e937]: 기온
+              - generic [ref=f10e938]:
+                - generic [ref=f10e941]:
+                  - text: 미세
+                  - generic [ref=f10e942]: 좋음
+                - generic [ref=f10e945]:
+                  - text: 초미세
+                  - generic [ref=f10e946]: 좋음
+          - generic:
+            - generic:
+              - generic [ref=f10e298]:
+                - button "일반지도" [ref=f10e299] [cursor=pointer]
+                - button "위성지도" [ref=f10e301] [cursor=pointer]
+                - button "지형지도" [ref=f10e303] [cursor=pointer]
+              - generic [ref=f10e305]:
+                - button "테마" [ref=f10e306] [cursor=pointer]
+                - button "저장" [ref=f10e308] [cursor=pointer]
+                - button "지적편집도" [ref=f10e310] [cursor=pointer]
+                - button "거리뷰" [ref=f10e312] [cursor=pointer]
+            - generic:
+              - button "접속위치" [ref=f10e316] [cursor=pointer]
+              - generic [ref=f10e322]:
+                - button "확대" [ref=f10e323] [cursor=pointer]
+                - button "축소" [ref=f10e326] [cursor=pointer]
+  - status [ref=f10e328]

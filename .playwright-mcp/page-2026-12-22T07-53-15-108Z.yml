@@ -1,0 +1,217 @@
+- generic [active] [ref=f1e1]:
+  - banner [ref=f1e2]:
+    - img "우리WON모바일 로고" [ref=f1e3]
+    - navigation [ref=f1e4]:
+      - button "가입/개통" [ref=f1e5] [cursor=pointer]
+      - button "요금제" [ref=f1e6] [cursor=pointer]
+      - button "혜택" [ref=f1e7] [cursor=pointer]
+      - button "결합" [ref=f1e8] [cursor=pointer]
+      - button "고객지원" [ref=f1e9] [cursor=pointer]
+    - generic [ref=f1e10]:
+      - img "검색" [ref=f1e11] [cursor=pointer]
+      - img "마이페이지" [ref=f1e12] [cursor=pointer]
+      - generic [ref=f1e13] [cursor=pointer]
+      - button "로그인" [ref=f1e17] [cursor=pointer]
+  - checkbox "AI 챗봇 ✕"
+  - generic [ref=f1e18]:
+    - generic [ref=f1e19]: AI챗봇에게 물어보세요!
+    - generic [ref=f1e20] [cursor=pointer]:
+      - generic [ref=f1e21]: AI
+      - generic [ref=f1e22]: 챗봇
+  - text: ›
+  - main [ref=f1e23]:
+    - generic [ref=f1e24]:
+      - group "1 / 1" [ref=f1e26]:
+        - img "2026 라스트 찬스!" [ref=f1e27]
+        - generic [ref=f1e28]:
+          - paragraph [ref=f1e29]: 통신비를 잡을 수 있는 올해의 마지막 혜택
+          - paragraph [ref=f1e30]: 2026 라스트 찬스!
+          - paragraph [ref=f1e31]: 최종혜택가는 0원
+      - generic: prev next
+    - generic [ref=f1e32]:
+      - generic [ref=f1e33]:
+        - generic [ref=f1e34]:
+          - img "갤럭시 자급제" [ref=f1e35]
+          - paragraph [ref=f1e36]: 갤럭시 자급제
+        - generic [ref=f1e37]:
+          - img "데이터쉐어링" [ref=f1e38]
+          - paragraph [ref=f1e39]: 데이터쉐어링
+        - generic [ref=f1e40]:
+          - img "WON셀럽" [ref=f1e41]
+          - paragraph [ref=f1e42]: WON셀럽
+        - generic [ref=f1e43]:
+          - img "가입신청" [ref=f1e44]
+          - paragraph [ref=f1e45]: 가입신청
+        - generic [ref=f1e46]:
+          - img "셀프개통" [ref=f1e47]
+          - paragraph [ref=f1e48]: 셀프개통
+        - generic [ref=f1e49]:
+          - img "멤버십 혜택" [ref=f1e50]
+          - paragraph [ref=f1e51]: 멤버십 혜택
+      - generic [ref=f1e52]:
+        - generic [ref=f1e53]:
+          - paragraph [ref=f1e54]: 가입 신청부터!
+          - paragraph [ref=f1e55]: 가입신청하기
+          - img "가입신청" [ref=f1e56]
+        - generic [ref=f1e57]:
+          - paragraph [ref=f1e58]: 신청을 완료했다면?
+          - paragraph [ref=f1e59]: 셀프 개통하기
+          - img "셀프개통" [ref=f1e60]
+      - generic [ref=f1e61] [cursor=pointer]:
+        - paragraph [ref=f1e64]: 고객님, 가입/개통이 헷갈리시나요?
+        - generic [ref=f1e65]: ›
+  - generic [ref=f1e66]:
+    - heading "2026 라스트 찬스! 데이터 쉐어링 출시 ✌️ 🔥" [level=2] [ref=f1e67]
+    - generic [ref=f1e68]:
+      - generic [ref=f1e69]:
+        - generic [ref=f1e70]:
+          - button "청년 0원 요금제👀" [ref=f1e71] [cursor=pointer]
+          - button "데이터 쉐어링✌️" [ref=f1e72] [cursor=pointer]
+          - button "통신의 VIP 클럽💫" [ref=f1e73] [cursor=pointer]
+          - button "데이터업! 멤버십업!💔" [ref=f1e74] [cursor=pointer]
+        - button "›" [ref=f1e75] [cursor=pointer]
+      - generic [ref=f1e76]:
+        - generic [ref=f1e77]:
+          - generic [ref=f1e78]:
+            - generic [ref=f1e79]: 매월 5천원 쿠폰 + 이벤트 응모 끝마니
+            - paragraph [ref=f1e81]: 우리WON 청년드림 71GB+
+            - generic [ref=f1e82]:
+              - generic [ref=f1e83]: 11GB+일2GB+3Mbps
+              - generic [ref=f1e84]: +20GB
+            - paragraph [ref=f1e85]: LTE · 기본제공 · 기본제공
+          - generic [ref=f1e86]:
+            - generic [ref=f1e87]: 최종 혜택가(6개월)
+            - generic [ref=f1e88]: 월
+            - generic [ref=f1e89]: 0원
+        - generic [ref=f1e90]:
+          - generic [ref=f1e91]:
+            - generic [ref=f1e92]: 매월 5천원 쿠폰 + 이벤트 응모 끝마니
+            - paragraph [ref=f1e94]: 우리WON 청년드림 15GB+
+            - generic [ref=f1e95]:
+              - generic [ref=f1e96]: 15GB+1Mbps
+              - generic [ref=f1e97]: +10GB
+            - paragraph [ref=f1e98]: LTE · 기본제공 · 기본제공
+          - generic [ref=f1e99]:
+            - generic [ref=f1e100]: 최종 혜택가(6개월)
+            - generic [ref=f1e101]: 월
+            - generic [ref=f1e102]: 0원
+        - generic [ref=f1e103]:
+          - generic [ref=f1e104]:
+            - generic [ref=f1e105]:
+              - generic [ref=f1e106]: MZ전용
+              - generic [ref=f1e107]: 이벤트 응모 끝마니 재공
+            - paragraph [ref=f1e108]: 우리WON 청년드림 5GB+
+            - generic [ref=f1e109]: 5GB+1Mbps
+            - paragraph [ref=f1e111]: LTE · 기본제공 · 기본제공
+          - generic [ref=f1e112]:
+            - generic [ref=f1e113]: 최종 혜택가(6개월)
+            - generic [ref=f1e114]: 월
+            - generic [ref=f1e115]: 0원
+        - generic [ref=f1e116]:
+          - generic [ref=f1e117]:
+            - generic [ref=f1e118]:
+              - generic [ref=f1e119]: 우리ONLY
+              - generic [ref=f1e120]: 추천
+            - paragraph [ref=f1e121]: 우리WON LTE 데이터쉐어링
+            - generic [ref=f1e122]: 데이터 쉐어링
+            - paragraph [ref=f1e124]: LTE · 미제공 · 미제공
+          - generic [ref=f1e125]:
+            - generic [ref=f1e126]: 0원
+            - generic [ref=f1e127]: 월
+            - generic [ref=f1e128]: 0원
+        - generic [ref=f1e129]:
+          - generic [ref=f1e130]:
+            - generic [ref=f1e131]:
+              - generic [ref=f1e132]: 멤버십 매월 5천원 쿠폰
+              - generic [ref=f1e133]: Npay 3만원
+            - paragraph [ref=f1e134]: 우리WON LTE 500MB/50분
+            - generic [ref=f1e135]: 500MB
+            - paragraph [ref=f1e137]: LTE · 50분 · 50건
+          - generic [ref=f1e138]:
+            - generic [ref=f1e139]: 2,100원
+            - generic [ref=f1e140]: 월
+            - generic [ref=f1e141]: 1,000원
+      - button "전체 요금제 보기" [ref=f1e142] [cursor=pointer]
+  - generic [ref=f1e143]:
+    - generic [ref=f1e144]:
+      - heading "우리WON 모바일의 서비스를 한눈에 봐요 👀" [level=2] [ref=f1e145]
+      - generic [ref=f1e146]:
+        - img "WON데이터 쿠폰" [ref=f1e148]
+        - img "휴대폰 보험" [ref=f1e150]
+        - img "친구 결합" [ref=f1e152]
+        - img "제휴카드" [ref=f1e154]
+    - generic [ref=f1e155]:
+      - heading "사용자들의 생생한! 요금제 고객 후기 💬" [level=2] [ref=f1e156]
+      - generic [ref=f1e157]:
+        - generic [ref=f1e158]: ‹
+        - generic [ref=f1e159]:
+          - paragraph [ref=f1e160]: 우리WON LTE 데이터 쉐어링
+          - generic [ref=f1e161]: 전체 고객 후기 보러가기
+        - generic [ref=f1e163]:
+          - paragraph [ref=f1e164]: 간단한 개통으로 쉐어링서비스를 무료로 이용할 수 있다니 좋습니다.
+          - paragraph [ref=f1e165]: ★ 5 m*g4*5
+        - generic [ref=f1e172]: ›
+    - generic [ref=f1e173]:
+      - generic [ref=f1e174]:
+        - heading "우리WON모바일의 따끈한 최신 소식이에요 🔍" [level=2] [ref=f1e175]
+        - generic [ref=f1e176]: 더보기 ›
+      - generic [ref=f1e177]:
+        - generic [ref=f1e178]:
+          - generic [ref=f1e179]:
+            - generic [ref=f1e180]: "N"
+            - generic [ref=f1e181]: 우리WON모바일 가입 신청서 작성 방식 변경 안내
+          - generic [ref=f1e182]: 2026.12.22
+        - generic [ref=f1e183]:
+          - generic [ref=f1e184]:
+            - generic [ref=f1e185]: "N"
+            - generic [ref=f1e186]: 해외 IP를 통한 홈페이지 접속 임시 차단 안내
+          - generic [ref=f1e187]: 2026.12.18
+        - generic [ref=f1e188]:
+          - generic [ref=f1e189]: 운전면허증을 통한 가입신청 일시 중단 안내(12/10 목요일, 19시~익일 02시)
+          - generic [ref=f1e191]: 2026.12.08
+    - generic [ref=f1e192]:
+      - heading "다양한 고객지원! 서비스를 이용해보세요 ❤️" [level=2] [ref=f1e193]
+      - generic [ref=f1e194]:
+        - generic [ref=f1e195]:
+          - paragraph [ref=f1e196]: 전화 상담
+          - paragraph [ref=f1e197]: 상담사와 전화로 빠르게 문제를 해결해요!
+          - paragraph [ref=f1e198]: "상담 가능 시간: 평일 09:00~18:00"
+          - generic [ref=f1e199]:
+            - generic [ref=f1e200]: 우리WON모바일 가입자 (무료)
+            - generic [ref=f1e201]: "114"
+          - generic [ref=f1e202]:
+            - generic [ref=f1e203]: 신청/개통 문의 (유료)
+            - generic [ref=f1e204]: 1544-1000
+        - generic [ref=f1e205]:
+          - generic [ref=f1e206]:
+            - paragraph [ref=f1e207]: 챗봇 상담
+            - paragraph [ref=f1e208]: 챗봇으로 간편하게, 궁금증을 해결해요!
+          - generic [ref=f1e210]:
+            - generic [ref=f1e211] [cursor=pointer]:
+              - text: 서비스 소개
+              - generic [ref=f1e212]: ›
+            - generic [ref=f1e213] [cursor=pointer]:
+              - text: 이용자 피해 예방센터
+              - generic [ref=f1e214]: ›
+            - generic [ref=f1e215] [cursor=pointer]:
+              - text: 서비스 센터찾기
+              - generic [ref=f1e216]: ›
+  - contentinfo [ref=f1e217]:
+    - generic [ref=f1e218]:
+      - generic [ref=f1e219]:
+        - img "우리WON모바일 로고" [ref=f1e220]
+        - generic [ref=f1e221]:
+          - generic [ref=f1e222]:
+            - text: 패밀리 사이트
+            - generic [ref=f1e223]: +
+          - generic [ref=f1e224]:
+            - generic [ref=f1e225]: WA
+            - generic [ref=f1e226]: ISMS
+      - paragraph [ref=f1e227]: 이용약관 | 개인정보처리방침 | 명의도용방지서비스 | 이용자피해예방 | 불법스팸대응센터 | 서비스 이용가능 지역
+      - generic [ref=f1e228]:
+        - paragraph [ref=f1e229]: "고객센터 운영시간: 평일 09시~18시"
+        - paragraph [ref=f1e230]: 114 (우리WON모바일 가입자 무료) | 1544-1000 (유료)
+      - generic [ref=f1e231]:
+        - paragraph [ref=f1e232]: (주) ○○은행
+        - paragraph [ref=f1e233]: "대표자: ○○○ | 사업자등록번호: 000-00-00000 | 주소: ○○시 ○○구 ○○로 00 | 통신판매업신고: 0000-○○-0000호"
+        - paragraph [ref=f1e234]: ⓒ Woori Bank. All Rights Reserved.

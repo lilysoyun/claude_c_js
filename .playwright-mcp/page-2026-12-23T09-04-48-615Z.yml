@@ -1,0 +1,45 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - paragraph [ref=e3]: GSAP TEMPLATE
+    - heading "Move with GSAP" [level=1] [ref=e4]:
+      - generic [ref=e5]: Move
+      - generic [ref=e7]: with
+      - generic [ref=e9]: GSAP
+    - paragraph [ref=e11]: 타임라인, 스크롤 트리거, 카운터, 고정 스크롤, 마우스 반응 버튼을 담은 예시입니다.
+    - button "더 보기" [ref=e12] [cursor=pointer]
+  - generic [ref=e13]:
+    - heading "스크롤 등장 (stagger)" [level=2] [ref=e14]
+    - list [ref=e15]:
+      - listitem [ref=e16]:
+        - heading "타임라인" [level=3] [ref=e17]
+        - paragraph [ref=e18]: 여러 동작을 순서대로 묶고, 위치 값으로 겹침 시간을 조절합니다.
+      - listitem [ref=e19]:
+        - heading "스크롤 트리거" [level=3] [ref=e20]
+        - paragraph [ref=e21]: 요소가 화면의 정해진 위치에 닿을 때 애니메이션을 시작합니다.
+      - listitem [ref=e22]:
+        - heading "고정 스크롤" [level=3] [ref=e23]
+        - paragraph [ref=e24]: 섹션을 화면에 붙여 두고, 스크롤 양에 맞춰 진행 막대를 채웁니다.
+  - generic [ref=e25]:
+    - heading "숫자 카운터" [level=2] [ref=e26]
+    - list [ref=e27]:
+      - listitem [ref=e28]:
+        - paragraph [ref=e29]: "0"
+        - paragraph [ref=e30]: 프로젝트
+      - listitem [ref=e31]:
+        - paragraph [ref=e32]: "0"
+        - paragraph [ref=e33]: 방문 고객
+      - listitem [ref=e34]:
+        - paragraph [ref=e35]: "0"
+        - paragraph [ref=e36]: 만족도 (%)
+  - generic [ref=e39]:
+    - generic [ref=e42]:
+      - paragraph [ref=e43]: STEP 01
+      - heading "기획" [level=2] [ref=e44]
+    - generic [ref=e45]:
+      - paragraph [ref=e46]: STEP 02
+      - heading "제작" [level=2] [ref=e47]
+    - generic [ref=e48]:
+      - paragraph [ref=e49]: STEP 03
+      - heading "공개" [level=2] [ref=e50]
+  - contentinfo [ref=e51]:
+    - paragraph [ref=e52]: 이 파일을 복사해서 새 예시를 만들어 보세요.

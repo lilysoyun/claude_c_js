@@ -1,0 +1,43 @@
+- generic [ref=e6]:
+  - heading "⌛ 연말 파티 준비, 마지막 찬스! ›" [level=2] [ref=e7]
+  - paragraph [ref=e8]: 홈파티 메뉴부터 선물까지, 최대 55%OFF
+  - list [ref=e9]:
+    - listitem [ref=e10]:
+      - generic [ref=e11]:
+        - img "상품 이미지 01" [ref=e12]
+        - generic [ref=e13]: 최대 20%쿠폰
+      - button "담기" [ref=e14] [cursor=pointer]
+      - paragraph [ref=e15]: 상품명 01
+      - paragraph [ref=e16]: 11,900원
+      - paragraph [ref=e17]: 15% 10,110원
+      - paragraph [ref=e18]: 리뷰 9,999+
+      - generic [ref=e19]: Only
+    - listitem [ref=e20]:
+      - generic [ref=e21]:
+        - img "상품 이미지 02" [ref=e22]
+        - generic [ref=e23]: 멤버십특가
+      - button "담기" [ref=e24] [cursor=pointer]
+      - paragraph [ref=e25]: 상품명 02
+      - paragraph [ref=e26]: 10,900원
+      - paragraph [ref=e27]: 30% 7,630원
+      - paragraph [ref=e28]: 리뷰 9,999+
+      - generic [ref=e29]: Only
+    - listitem [ref=e30]:
+      - img "상품 이미지 03" [ref=e32]
+      - button "담기" [ref=e33] [cursor=pointer]
+      - paragraph [ref=e34]: 상품명 03
+      - paragraph [ref=e35]: 26,900원
+      - paragraph [ref=e36]: 35% 17,470원
+      - paragraph [ref=e37]: 리뷰 9,999+
+      - generic [ref=e38]: Only
+    - listitem [ref=e39]:
+      - generic [ref=e40]:
+        - img "상품 이미지 04" [ref=e41]
+        - generic [ref=e42]: 멤버십특가
+      - button "담기" [ref=e43] [cursor=pointer]
+      - paragraph [ref=e44]: 상품명 04
+      - paragraph [ref=e45]: 11,900원
+      - paragraph [ref=e46]: 15% 10,115원
+      - paragraph [ref=e47]: 리뷰 999+
+      - generic [ref=e48]: Only
+  - button "›" [ref=e49] [cursor=pointer]

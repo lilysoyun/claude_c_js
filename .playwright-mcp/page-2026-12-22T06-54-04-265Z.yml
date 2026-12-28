@@ -1,0 +1,436 @@
+- generic [ref=f1e2]:
+  - generic:
+    - link "본문 바로가기" [ref=f1e3] [cursor=pointer]:
+      - /url: "#Contents"
+    - link "주메뉴 바로가기" [ref=f1e4] [cursor=pointer]:
+      - /url: "#header"
+  - banner [ref=f1e6]:
+    - generic [ref=f1e7]:
+      - button [ref=f1e9] [cursor=pointer]:
+        - heading [level=1] [ref=f1e10]:
+          - img "우리WON모바일 로고" [ref=f1e11]
+      - navigation "메인":
+        - list [ref=f1e12]:
+          - listitem [ref=f1e13]:
+            - button "가입/개통" [ref=f1e14] [cursor=pointer]
+          - listitem [ref=f1e15]:
+            - button "요금제" [ref=f1e16] [cursor=pointer]
+          - listitem [ref=f1e17]:
+            - button "혜택" [ref=f1e18] [cursor=pointer]
+          - listitem [ref=f1e19]:
+            - button "결합" [ref=f1e20] [cursor=pointer]
+          - listitem [ref=f1e21]:
+            - button "고객지원" [ref=f1e22] [cursor=pointer]
+      - generic [ref=f1e23]:
+        - generic [ref=f1e24]:
+          - button "검색" [ref=f1e25] [cursor=pointer]
+          - generic [ref=f1e490]:
+            - article [ref=f1e491]:
+              - heading "검색어 입력 필드" [level=3] [ref=f1e492]
+              - generic [ref=f1e495]:
+                - textbox "검색어 입력" [active] [ref=f1e497]:
+                  - /placeholder: 메뉴, 요금제 등을 검색해 보세요
+                - button "검색" [ref=f1e498] [cursor=pointer]
+            - generic [ref=f1e499]:
+              - article [ref=f1e500]:
+                - heading "최근 검색어" [level=3] [ref=f1e501]
+                - generic [ref=f1e502]:
+                  - strong [ref=f1e503]: 최근 검색어
+                  - button "자동저장 끄기" [ref=f1e505] [cursor=pointer]
+                - paragraph [ref=f1e507]: 최근 검색한 내역이 없습니다.
+              - generic [ref=f1e508]:
+                - article [ref=f1e509]:
+                  - heading "인기 검색어" [level=3] [ref=f1e510]
+                  - generic [ref=f1e511]:
+                    - strong [ref=f1e512]: 인기 검색어
+                    - generic [ref=f1e513]: 2026.12.22 기준
+                  - list [ref=f1e515]:
+                    - listitem [ref=f1e516]:
+                      - button [ref=f1e517] [cursor=pointer]:
+                        - strong [ref=f1e518]: "1"
+                        - text: 로밍
+                    - listitem [ref=f1e519]:
+                      - button [ref=f1e520] [cursor=pointer]:
+                        - strong [ref=f1e521]: "2"
+                        - text: 꿀머니
+                    - listitem [ref=f1e522]:
+                      - button [ref=f1e523] [cursor=pointer]:
+                        - strong [ref=f1e524]: "3"
+                        - text: 쿠폰
+                    - listitem [ref=f1e525]:
+                      - button [ref=f1e526] [cursor=pointer]:
+                        - strong [ref=f1e527]: "4"
+                        - text: 이벤트
+                    - listitem [ref=f1e528]:
+                      - button [ref=f1e529] [cursor=pointer]:
+                        - strong [ref=f1e530]: "5"
+                        - text: 납부
+                - article [ref=f1e531]:
+                  - heading "추천 검색어" [level=3] [ref=f1e532]
+                  - strong [ref=f1e534]: 추천 검색어
+                  - generic [ref=f1e535]:
+                    - button [ref=f1e536] [cursor=pointer]:
+                      - strong [ref=f1e537]: 유심 신청
+                    - button [ref=f1e538] [cursor=pointer]:
+                      - strong [ref=f1e539]: 이벤트
+                    - button [ref=f1e540] [cursor=pointer]:
+                      - strong [ref=f1e541]: 나만의 요금제 찾기
+                    - button [ref=f1e542] [cursor=pointer]:
+                      - strong [ref=f1e543]: 친구추천
+                    - button [ref=f1e544] [cursor=pointer]:
+                      - strong [ref=f1e545]: 친구결합
+                - button [ref=f1e547] [cursor=pointer]:
+                  - strong [ref=f1e548]: 챗봇
+                  - text: 에게 물어보세요!
+            - button "닫기" [ref=f1e549] [cursor=pointer]
+        - button "마이페이지" [ref=f1e29] [cursor=pointer]
+        - button "전체메뉴" [ref=f1e33] [cursor=pointer]
+        - button "로그인" [ref=f1e36] [cursor=pointer]
+  - main [ref=f1e37]:
+    - generic [ref=f1e39]:
+      - generic [ref=f1e40]:
+        - heading "이벤트 배너 영역" [level=2] [ref=f1e41]
+        - generic [ref=f1e42]:
+          - generic [ref=f1e43]:
+            - button "일시정지" [ref=f1e45] [cursor=pointer]
+            - generic [ref=f1e46]:
+              - button "이전 배너" [ref=f1e47] [cursor=pointer]: 이전
+              - button "다음 배너" [ref=f1e48] [cursor=pointer]: 다음
+              - generic [ref=f1e49]:
+                - generic [ref=f1e50]: "2"
+                - text: /
+                - generic [ref=f1e51]: "10"
+          - generic [ref=f1e53]:
+            - group [aria-hidden] [ref=f1e54] [cursor=pointer]
+            - group [aria-hidden] [ref=f1e483] [cursor=pointer]
+            - group "2 / 10" [ref=f1e485] [cursor=pointer]:
+              - img "12월_메인_빅배너_데이터쉐어링" [ref=f1e486]
+            - group [aria-hidden] [ref=f1e60] [cursor=pointer]
+            - group [aria-hidden] [ref=f1e62] [cursor=pointer]
+            - group [aria-hidden] [ref=f1e64] [cursor=pointer]
+            - group [aria-hidden] [ref=f1e65] [cursor=pointer]
+            - group [aria-hidden] [ref=f1e66] [cursor=pointer]
+            - group [aria-hidden] [ref=f1e67] [cursor=pointer]
+            - group [aria-hidden] [ref=f1e68] [cursor=pointer]
+            - group [aria-hidden] [ref=f1e69] [cursor=pointer]
+            - group [aria-hidden] [ref=f1e71] [cursor=pointer]
+        - heading [level=2] [ref=f1e73]:
+          - text: 2026 라스트 찬스!
+          - strong [ref=f1e74]: 데이터 쉐어링 출시✌️
+        - generic [ref=f1e77]:
+          - tablist [ref=f1e78]:
+            - button "다음 메뉴" [ref=f1e80] [cursor=pointer]
+            - generic [ref=f1e82]:
+              - tab "청년 0원 요금제👀 카테고리가 활성화 상태입니다." [ref=f1e83] [cursor=pointer]:
+                - generic "청년 0원 요금제👀 카테고리가 활성화 상태입니다." [ref=f1e84]: 청년 0원 요금제👀
+              - tab "데이터 쉐어링✌️" [ref=f1e85] [cursor=pointer]
+              - tab "통신의 VIP 클럽✨" [ref=f1e87] [cursor=pointer]
+              - tab "데이터업! 멤버십업!💖" [ref=f1e89] [cursor=pointer]
+              - tab "갤럭시 자급제 사용한다면🎈" [ref=f1e91] [cursor=pointer]
+              - tab "더블쿠폰 월5천원X2🎉" [ref=f1e93] [cursor=pointer]
+              - tab "직장인을 위한😎" [ref=f1e95] [cursor=pointer]
+          - tabpanel [ref=f1e97]:
+            - heading "청년 0원 요금제👀" [level=2] [ref=f1e98]
+            - generic [ref=f1e99]:
+              - link "매월 5천원 쿠폰 + 이벤트 응모 꿀머니 우리WON 청년드림 71GB+ 11GB+일2GB+3Mbps +20GB 데이터 LTE 음성 기본제공 문자 기본제공 최종 혜택가(6개월) 월 0원" [ref=f1e100] [cursor=pointer]:
+                - /url: rate-plan/detail/01/01/PD00006001
+                - generic [ref=f1e101]: 매월 5천원 쿠폰 + 이벤트 응모 꿀머니
+                - paragraph [ref=f1e103]: 우리WON 청년드림 71GB+
+                - generic [ref=f1e104]:
+                  - generic [ref=f1e105]: 11GB+일2GB+3Mbps
+                  - generic [ref=f1e106]:
+                    - generic [ref=f1e107]: +20GB
+                    - button [ref=f1e109]
+                - list [ref=f1e110]:
+                  - listitem [ref=f1e111]:
+                    - generic [ref=f1e112]: 데이터
+                    - generic [ref=f1e113]: LTE
+                  - listitem [ref=f1e114]:
+                    - generic [ref=f1e115]: 음성
+                    - generic [ref=f1e116]: 기본제공
+                  - listitem [ref=f1e117]:
+                    - generic [ref=f1e118]: 문자
+                    - generic [ref=f1e119]: 기본제공
+                - generic [ref=f1e120]:
+                  - generic [ref=f1e121]: 최종 혜택가(6개월)
+                  - paragraph [ref=f1e122]:
+                    - text: 월
+                    - strong [ref=f1e123]: 0원
+              - link "매월 5천원 쿠폰 + 이벤트 응모 꿀머니 우리WON 청년드림 15GB+ 15GB+1Mbps +10GB 데이터 LTE 음성 기본제공 문자 기본제공 최종 혜택가(6개월) 월 0원" [ref=f1e124] [cursor=pointer]:
+                - /url: rate-plan/detail/01/01/PD00006004
+                - generic [ref=f1e125]: 매월 5천원 쿠폰 + 이벤트 응모 꿀머니
+                - paragraph [ref=f1e127]: 우리WON 청년드림 15GB+
+                - generic [ref=f1e128]:
+                  - generic [ref=f1e129]: 15GB+1Mbps
+                  - generic [ref=f1e130]:
+                    - generic [ref=f1e131]: +10GB
+                    - button [ref=f1e133]
+                - list [ref=f1e134]:
+                  - listitem [ref=f1e135]:
+                    - generic [ref=f1e136]: 데이터
+                    - generic [ref=f1e137]: LTE
+                  - listitem [ref=f1e138]:
+                    - generic [ref=f1e139]: 음성
+                    - generic [ref=f1e140]: 기본제공
+                  - listitem [ref=f1e141]:
+                    - generic [ref=f1e142]: 문자
+                    - generic [ref=f1e143]: 기본제공
+                - generic [ref=f1e144]:
+                  - generic [ref=f1e145]: 최종 혜택가(6개월)
+                  - paragraph [ref=f1e146]:
+                    - text: 월
+                    - strong [ref=f1e147]: 0원
+              - link "MZ전용 이벤트 응모 꿀머니 제공 우리WON 청년드림 5GB+ 5GB+1Mbps 데이터 LTE 음성 기본제공 문자 기본제공 최종 혜택가(6개월) 월 0원" [ref=f1e148] [cursor=pointer]:
+                - /url: rate-plan/detail/01/01/PD00006002
+                - generic [ref=f1e149]:
+                  - generic [ref=f1e150]: MZ전용
+                  - generic [ref=f1e151]: 이벤트 응모 꿀머니 제공
+                - paragraph [ref=f1e152]: 우리WON 청년드림 5GB+
+                - generic [ref=f1e153]: 5GB+1Mbps
+                - list [ref=f1e155]:
+                  - listitem [ref=f1e156]:
+                    - generic [ref=f1e157]: 데이터
+                    - generic [ref=f1e158]: LTE
+                  - listitem [ref=f1e159]:
+                    - generic [ref=f1e160]: 음성
+                    - generic [ref=f1e161]: 기본제공
+                  - listitem [ref=f1e162]:
+                    - generic [ref=f1e163]: 문자
+                    - generic [ref=f1e164]: 기본제공
+                - generic [ref=f1e165]:
+                  - generic [ref=f1e166]: 최종 혜택가(6개월)
+                  - paragraph [ref=f1e167]:
+                    - text: 월
+                    - strong [ref=f1e168]: 0원
+              - link "우리ONLY 추천 우리WON LTE 데이터쉐어링 데이터 쉐어링 데이터 LTE 음성 미제공 문자 미제공 0원 월 0원" [ref=f1e169] [cursor=pointer]:
+                - /url: rate-plan/detail/01/01/PD00006038
+                - generic [ref=f1e170]:
+                  - generic [ref=f1e171]: 우리ONLY
+                  - generic [ref=f1e172]: 추천
+                - paragraph [ref=f1e173]: 우리WON LTE 데이터쉐어링
+                - generic [ref=f1e174]: 데이터 쉐어링
+                - list [ref=f1e176]:
+                  - listitem [ref=f1e177]:
+                    - generic [ref=f1e178]: 데이터
+                    - generic [ref=f1e179]: LTE
+                  - listitem [ref=f1e180]:
+                    - generic [ref=f1e181]: 음성
+                    - generic [ref=f1e182]: 미제공
+                  - listitem [ref=f1e183]:
+                    - generic [ref=f1e184]: 문자
+                    - generic [ref=f1e185]: 미제공
+                - generic [ref=f1e186]:
+                  - generic [ref=f1e187]: 0원
+                  - paragraph [ref=f1e188]:
+                    - text: 월
+                    - strong [ref=f1e189]: 0원
+              - link "멤버십 매월 5천원 쿠폰 Npay 3만원 우리WON LTE 500MB/50분 500MB 데이터 LTE 음성 50분 문자 50건 2,100원 월 1,000원" [ref=f1e190] [cursor=pointer]:
+                - /url: rate-plan/detail/01/01/PD00006021
+                - generic [ref=f1e191]:
+                  - generic [ref=f1e192]: 멤버십 매월 5천원 쿠폰
+                  - generic [ref=f1e193]: Npay 3만원
+                - paragraph [ref=f1e194]: 우리WON LTE 500MB/50분
+                - generic [ref=f1e195]: 500MB
+                - list [ref=f1e197]:
+                  - listitem [ref=f1e198]:
+                    - generic [ref=f1e199]: 데이터
+                    - generic [ref=f1e200]: LTE
+                  - listitem [ref=f1e201]:
+                    - generic [ref=f1e202]: 음성
+                    - generic [ref=f1e203]: 50분
+                  - listitem [ref=f1e204]:
+                    - generic [ref=f1e205]: 문자
+                    - generic [ref=f1e206]: 50건
+                - generic [ref=f1e207]:
+                  - generic [ref=f1e208]: 2,100원
+                  - paragraph [ref=f1e209]:
+                    - text: 월
+                    - strong [ref=f1e210]: 1,000원
+        - button "전체 요금제 보기" [ref=f1e212] [cursor=pointer]
+        - heading [level=2] [ref=f1e213]:
+          - text: 우리WON 모바일의
+          - strong [ref=f1e214]: 서비스를 한눈에 봐요
+        - generic [ref=f1e216]:
+          - button [ref=f1e217] [cursor=pointer]:
+            - img "WON데이터 쿠폰" [ref=f1e218]
+          - button [ref=f1e219] [cursor=pointer]:
+            - img "휴대폰 보험" [ref=f1e220]
+          - button [ref=f1e221] [cursor=pointer]:
+            - img "친구결합" [ref=f1e222]
+          - button [ref=f1e223] [cursor=pointer]:
+            - img "제휴카드" [ref=f1e224]
+        - heading [level=2] [ref=f1e225]:
+          - text: 사용자들의 생생한!
+          - strong [ref=f1e226]: 요금제 고객 후기
+        - generic [ref=f1e231]:
+          - generic [ref=f1e232]:
+            - generic [ref=f1e233]:
+              - generic [ref=f1e234]: 우리WON 청년드림 5G 125GB+
+              - generic "우리캐릭터" [ref=f1e235]
+            - generic [ref=f1e237]:
+              - button "1번째 리뷰" [ref=f1e238] [cursor=pointer]
+              - button "2번째 리뷰" [ref=f1e239] [cursor=pointer]
+              - button "3번째 리뷰" [ref=f1e240] [cursor=pointer]
+              - button "4번째 리뷰" [ref=f1e241] [cursor=pointer]
+              - button "5번째 리뷰" [ref=f1e242] [cursor=pointer]
+            - generic [ref=f1e243]:
+              - button "이전 배너" [disabled]
+              - button "다음 배너" [ref=f1e244] [cursor=pointer]
+              - generic [ref=f1e245]:
+                - group "1 / 5" [ref=f1e246]:
+                  - button "꿀머니 이벤트 좋아요:) 5 i*is*w" [ref=f1e247] [cursor=pointer]:
+                    - paragraph [ref=f1e248]: 꿀머니 이벤트 좋아요:)
+                    - generic [ref=f1e249]:
+                      - generic [ref=f1e251]: "5"
+                      - generic [ref=f1e252]: i*is*w
+                - group "2 / 5" [ref=f1e253]:
+                  - button "저렴한 요금에 큰 혜택 좋아요 상담원분들도 너무 친절하네요 5 i*is*w" [ref=f1e254] [cursor=pointer]:
+                    - paragraph [ref=f1e255]: 저렴한 요금에 큰 혜택 좋아요 상담원분들도 너무 친절하네요
+                    - generic [ref=f1e256]:
+                      - generic [ref=f1e258]: "5"
+                      - generic [ref=f1e259]: i*is*w
+                - group "3 / 5" [ref=f1e260]:
+                  - button "간단한 개통으로 쉐어링서비스를 무료로 이용할수 있다니 좋습니다. 5 i*is*w" [ref=f1e261] [cursor=pointer]:
+                    - paragraph [ref=f1e262]: 간단한 개통으로 쉐어링서비스를 무료로 이용할수 있다니 좋습니다.
+                    - generic [ref=f1e263]:
+                      - generic [ref=f1e265]: "5"
+                      - generic [ref=f1e266]: i*is*w
+                - group "4 / 5" [ref=f1e267]:
+                  - button "너무 마음에 들어요 5 i*is*w" [ref=f1e268] [cursor=pointer]:
+                    - paragraph [ref=f1e269]: 너무 마음에 들어요
+                    - generic [ref=f1e270]:
+                      - generic [ref=f1e272]: "5"
+                      - generic [ref=f1e273]: i*is*w
+                - group "5 / 5" [ref=f1e274]:
+                  - button "오늘 개통 도와준 상담사님 승진시켜주세요 정말 목소리부터 모든게 우리모바일의 보물입니다 5 i*is*w" [ref=f1e275] [cursor=pointer]:
+                    - paragraph [ref=f1e276]: 오늘 개통 도와준 상담사님 승진시켜주세요 정말 목소리부터 모든게 우리모바일의 보물입니다
+                    - generic [ref=f1e277]:
+                      - generic [ref=f1e279]: "5"
+                      - generic [ref=f1e280]: i*is*w
+          - button "전체 고객 후기 보러가기" [ref=f1e282] [cursor=pointer]
+        - generic [ref=f1e466]:
+          - generic [ref=f1e467]:
+            - heading [level=2] [ref=f1e468]:
+              - text: 우리WON모바일의
+              - strong [ref=f1e469]: 따끈한 최신 소식이에요
+            - button "더보기" [ref=f1e471] [cursor=pointer]
+          - generic [ref=f1e472]:
+            - button "우리WON모바일 가입 신청서 작성 방식 변경 안내 2026.12.22" [ref=f1e473] [cursor=pointer]:
+              - generic [ref=f1e474]: 우리WON모바일 가입 신청서 작성 방식 변경 안내
+              - generic [ref=f1e475]: 2026.12.22
+            - button "해외 IP를 통한 홈페이지 접속 임시 차단 안내 2026.12.18" [ref=f1e476] [cursor=pointer]:
+              - generic [ref=f1e477]: 해외 IP를 통한 홈페이지 접속 임시 차단 안내
+              - generic [ref=f1e478]: 2026.12.18
+            - button "운전면허증을 통한 가입신청 일시 중단 안내(12/10 목요일, 19시~익일 02시) 2026.12.08" [ref=f1e479] [cursor=pointer]:
+              - generic [ref=f1e480]: 운전면허증을 통한 가입신청 일시 중단 안내(12/10 목요일, 19시~익일 02시)
+              - generic [ref=f1e481]: 2026.12.08
+        - heading [level=2] [ref=f1e283]:
+          - text: 다양한 고객지원!
+          - strong [ref=f1e284]: 서비스를 이용해보세요
+        - generic [ref=f1e287]:
+          - generic [ref=f1e288]:
+            - strong [ref=f1e289]: 전화 상담
+            - paragraph [ref=f1e290]: 상담사와 전화로 빠르게문제를 해결해요!
+            - paragraph [ref=f1e291]: "상담 가능 시간: 평일 09:00~18:00"
+            - generic [ref=f1e292]:
+              - button "우리WON모바일 가입자 (무료) 114" [ref=f1e293] [cursor=pointer]:
+                - generic [ref=f1e294]:
+                  - generic [ref=f1e295]: 우리WON모바일 가입자 (무료)
+                  - strong [ref=f1e296]: "114"
+              - button "신청/개통 문의 (유료) 1544-1000" [ref=f1e297] [cursor=pointer]:
+                - generic [ref=f1e298]:
+                  - generic [ref=f1e299]: 신청/개통 문의 (유료)
+                  - strong [ref=f1e300]: 1544-1000
+          - generic [ref=f1e301]:
+            - button [ref=f1e302] [cursor=pointer]:
+              - strong [ref=f1e303]: 챗봇 상담
+              - paragraph [ref=f1e304]: 챗봇으로 간편하게, 궁금증을 해결해요!
+            - generic [ref=f1e305]:
+              - button "서비스 소개" [ref=f1e306] [cursor=pointer]
+              - separator [aria-hidden] [ref=f1e307]
+              - button "이용자 피해 예방센터" [ref=f1e308] [cursor=pointer]
+              - separator [aria-hidden] [ref=f1e309]
+              - button "서비스 센터찾기" [ref=f1e310] [cursor=pointer]
+      - generic [ref=f1e311]:
+        - generic [ref=f1e312]:
+          - button [ref=f1e313] [cursor=pointer]:
+            - img "갤럭시 자급제" [ref=f1e314]
+            - text: 갤럭시 자급제
+          - button [ref=f1e315] [cursor=pointer]:
+            - img "데이터쉐어링" [ref=f1e316]
+            - text: 데이터쉐어링
+          - button [ref=f1e317] [cursor=pointer]:
+            - img "WON셀럽" [ref=f1e318]
+            - text: WON셀럽
+          - button [ref=f1e319] [cursor=pointer]:
+            - img "가입신청" [ref=f1e320]
+            - text: 가입신청
+          - button [ref=f1e321] [cursor=pointer]:
+            - img "셀프개통" [ref=f1e322]
+            - text: 셀프개통
+          - button [ref=f1e323] [cursor=pointer]:
+            - img "멤버십 혜택" [ref=f1e324]
+            - text: 멤버십 혜택
+        - generic [ref=f1e325]:
+          - generic [ref=f1e326]:
+            - button "먼저 가입 신청부터! 가입 신청하기" [ref=f1e327] [cursor=pointer]:
+              - generic [ref=f1e328]: 먼저 가입 신청부터!
+              - strong [ref=f1e329]: 가입 신청하기
+            - button "신청을 완료했다면? 셀프 개통하기" [ref=f1e330] [cursor=pointer]:
+              - generic [ref=f1e331]: 신청을 완료했다면?
+              - strong [ref=f1e332]: 셀프 개통하기
+          - button "고객님, 가입/개통이 헷갈리시나요?" [ref=f1e333] [cursor=pointer]
+  - contentinfo [ref=f1e337]:
+    - generic [ref=f1e338]:
+      - generic [ref=f1e339]:
+        - generic "우리WON모바일 로고"
+        - generic [ref=f1e341]:
+          - navigation [ref=f1e343]:
+            - button [ref=f1e344] [cursor=pointer]:
+              - strong [ref=f1e345]: 이용약관
+            - button [ref=f1e346] [cursor=pointer]:
+              - strong [ref=f1e347]: 개인정보처리방침
+            - link "명의도용방지서비스" [ref=f1e348] [cursor=pointer]:
+              - /url: https://www.msafer.or.kr/index.do
+            - button "이용자피해예방" [ref=f1e349] [cursor=pointer]
+            - link "불법스팸대응센터" [ref=f1e350] [cursor=pointer]:
+              - /url: https://spam.kisa.or.kr/spam/main.do
+            - link "서비스 이용가능 지역" [ref=f1e351] [cursor=pointer]:
+              - /url: https://coveragemap.lguplus.co.kr/
+          - generic [ref=f1e352]:
+            - term [ref=f1e353]: 고객센터 운영시간
+            - definition [ref=f1e354]: ": 평일 09시-18시"
+          - list [ref=f1e355]:
+            - listitem [ref=f1e356]: 114 (우리WON모바일 가입자 무료)
+            - listitem [ref=f1e357]: 1544-1000 (유료)
+          - generic [ref=f1e358]:
+            - heading "(주) 우리은행" [level=3] [ref=f1e360]
+            - generic [ref=f1e361]:
+              - generic [ref=f1e362]:
+                - generic [ref=f1e363]:
+                  - term [ref=f1e364]: "대표자:"
+                  - definition [ref=f1e365]: 정진완
+                - generic [ref=f1e366]:
+                  - term [ref=f1e367]: "사업자등록번호:"
+                  - definition [ref=f1e368]: 201-81-02819
+              - generic [ref=f1e369]:
+                - term [ref=f1e370]: "주소:"
+                - definition [ref=f1e371]: 서울특별시 중구 소공로48 우리금융디지털타워 (주)우리은행
+              - generic [ref=f1e372]:
+                - term [ref=f1e373]: "통신판매신고:"
+                - definition [ref=f1e374]:
+                  - text: 제2010-서울 중구-0642호
+                  - link "사업자 정보 확인" [ref=f1e375] [cursor=pointer]:
+                    - /url: https://www.ftc.go.kr/bizCommPop.do?wrkr_no=2018102819
+      - button "패밀리 사이트" [ref=f1e377] [cursor=pointer]
+      - paragraph [ref=f1e380]: ⓒ Woori Bank. All Rights Reserved.
+      - generic [ref=f1e381]:
+        - link [ref=f1e382] [cursor=pointer]:
+          - /url: https://www.webwatch.or.kr/
+          - img "과학기술정보통신부 WA(WEB접근성) 품질인증 마크, 웹와치(WebWatch) 2026.05.16 ~ 2027.05.15" [ref=f1e383]
+        - link [ref=f1e384] [cursor=pointer]:
+          - /url: https://isms-p.or.kr/
+          - img "정보보호 관리체계 인증 ISMS" [ref=f1e385]
+  - complementary [ref=f1e386]:
+    - button "챗봇" [ref=f1e390] [cursor=pointer]
+    - button "맨 위로 이동" [ref=f1e487] [cursor=pointer]
