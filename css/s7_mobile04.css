@@ -1,0 +1,113 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Noto Sans KR", sans-serif;
+    background: #ebe7e0;
+    color: #1d1d1d;
+}
+
+.page {
+    max-width: 480px;
+    margin: 0 auto;
+    padding-bottom: 24px;
+    background: #f5f2ed;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 24px 24px 16px;
+}
+
+.header__brand {
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.header__label {
+    font-size: 10px;
+    line-height: 16px;
+    letter-spacing: 0.08em;
+    color: #8a8580;
+}
+
+.content {
+    padding: 0 24px;
+}
+
+.hero {
+    overflow: hidden;
+    border-radius: 16px;
+    background: #e9e3da;
+}
+
+.hero__image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 6 / 5;
+    object-fit: cover;
+}
+
+.intro {
+    margin-top: 24px;
+}
+
+.intro__eyebrow {
+    font-size: 10px;
+    line-height: 16px;
+    letter-spacing: 0.12em;
+    color: #8a8580;
+}
+
+.intro__title {
+    margin-top: 8px;
+    font-size: 24px;
+    line-height: 32px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.intro__text {
+    margin-top: 16px;
+    font-size: 14px;
+    line-height: 24px;
+    color: #6f6a64;
+}
+
+.footer {
+    padding: 24px 24px 0;
+}
+
+.footer__button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    height: 56px;
+    border: none;
+    border-radius: 12px;
+    background: #1d1d1d;
+    color: #fff;
+    font-family: inherit;
+    font-size: 15px;
+    line-height: 24px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.footer__button:hover {
+    background: #333;
+}
+
+.footer__arrow {
+    font-size: 16px;
+    line-height: 24px;
+}

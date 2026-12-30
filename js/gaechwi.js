@@ -1,0 +1,939 @@
+(function () {
+    'use strict';
+
+    var DATA = window.GAECHWI_DATA;
+    var STORAGE_PREFIX = 'gaechwi:test:';
+    var TRANSITION_MS = 280;     // 답변을 고른 뒤 선택 표시를 보여주는 시간
+    var TOAST_MS = 2000;
+    var HINT_SWAP_MS = 180;      // 안내 문구가 흐려지는 시간 (CSS .is-swapping 과 같은 값)
+    var CONFETTI_COUNT = 18;     // CSS .confetti__piece 의 개수와 같은 값
+    var LEAVE_MS = 130;          // 이전 화면이 페이드아웃하는 시간 (CSS .is-leaving 과 같은 값)
+    var SHARE_TEXT = '나의 취향을 알려주는 짧은 테스트 링크예요.';
+    var QUESTION_COUNT = DATA.questions.length;
+
+    // 조건 설정 항목 (폼 생성과 설정값 검증에 함께 사용)
+    var FIELDS = [
+        {
+            key: 'budget',
+            label: '어느 정도 가격대가 좋을까요?',
+            list: DATA.budgets,
+            columns: 2,
+            help: '평소 판매가 기준으로 행사나 쿠폰에 따라 달라질 수 있어요'
+        },
+        { key: 'gender', label: '받는 분의 성별', list: DATA.genders, columns: 3 },
+        { key: 'occasion', label: '선물하는 순간', list: DATA.occasions, columns: 3 }
+    ];
+
+    function icon(name, path) {
+        return '<svg class="icon icon--' + name + '" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="' + path + '"/></svg>';
+    }
+
+    var ICONS = {
+        back: icon('back', 'M15 5l-7 7 7 7'),
+        close: icon('close', 'M6 6l12 12M18 6L6 18'),
+        next: icon('next', 'M9 5l7 7-7 7'),
+        arrow: icon('arrow', 'M7 17L17 7M8 7h9v9'),
+        lock: icon('lock', 'M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3'),
+        heart: icon('heart', 'M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z')
+    };
+
+    // 조건 설정 안내 문구 (순서 = 아직 고르지 않은 항목 수)
+    var CREATE_HINTS = [
+        '링크를 만들기 전까지는 언제든 다시 고를 수 있어요',
+        '마지막 선택지만 골라주시면 바로 링크가 만들어져요',
+        '남은 두 가지만 골라주시면 바로 링크가 만들어져요',
+        '세 가지만 골라주시면 바로 링크가 만들어져요'
+    ];
+
+    // DOM 선택은 CSS 선택자로만 합니다.
+    var app = document.querySelector('#app');
+    var toast = document.querySelector('.toast');
+    var toastTimer = null;
+    var hintTimer = null;
+
+    var previewStore = {};   // 미리 보기 모드의 답변 (저장하지 않음, 메모리에만 유지)
+    var activeTest = null;   // 현재 열려 있는 테스트 { config, testId, preview, stale, state }
+    var busy = false;        // 답변 전환 중 연속 탭 차단
+    var transitionTimer = null;
+    var celebratedId = '';   // 콘페티를 이미 보여준 테스트 (뒤로 가기로 돌아왔을 때 반복하지 않음)
+    var shareLink = '';      // 링크 완료 화면에서 보낼 테스트 주소 (화면에는 표시하지 않음)
+
+    /* ---------- 공통 유틸 ---------- */
+
+    function esc(value) {
+        return String(value).replace(/[&<>"']/g, function (ch) {
+            return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
+        });
+    }
+
+    function findById(list, id) {
+        for (var i = 0; i < list.length; i += 1) {
+            if (list[i].id === id) {
+                return list[i];
+            }
+        }
+        return null;
+    }
+
+    function pad(n) {
+        return n < 10 ? '0' + n : String(n);
+    }
+
+    function formatPrice(won) {
+        return '₩' + won.toLocaleString('ko-KR');
+    }
+
+    function isValidTestId(id) {
+        return typeof id === 'string' && /^[a-z0-9]{6,16}$/.test(id);
+    }
+
+    function createTestId() {
+        var chars = 'abcdefghjkmnpqrstuvwxyz23456789';
+        var bytes = new Uint32Array(8);
+        window.crypto.getRandomValues(bytes);
+        var id = '';
+        for (var i = 0; i < bytes.length; i += 1) {
+            id += chars.charAt(bytes[i] % chars.length);
+        }
+        return id;
+    }
+
+    function buildQuery(values) {
+        var params = new URLSearchParams();
+        Object.keys(values).forEach(function (key) {
+            if (values[key] !== undefined && values[key] !== null) {
+                params.set(key, values[key]);
+            }
+        });
+        return params.toString();
+    }
+
+    function baseUrl() {
+        // 접속 주소에 붙은 ? 값이 공유 링크에 섞이지 않도록 주소만 남깁니다.
+        return window.location.href.split(/[?#]/)[0];
+    }
+
+    /* ---------- 주소(해시) 라우팅 ---------- */
+
+    function parseRoute() {
+        var raw = window.location.hash.replace(/^#/, '') || '/';
+        var idx = raw.indexOf('?');
+        var path = idx === -1 ? raw : raw.slice(0, idx);
+        var params = new URLSearchParams(idx === -1 ? '' : raw.slice(idx + 1));
+        return { path: path.replace(/\/+$/, '') || '/', params: params };
+    }
+
+    // 조건 객체 { budget, gender, occasion } 를 주소에서 읽습니다. 하나라도 잘못되면 null
+    function readConfig(params) {
+        var config = {
+            budget: findById(DATA.budgets, params.get('b')),
+            gender: findById(DATA.genders, params.get('g')),
+            occasion: findById(DATA.occasions, params.get('o'))
+        };
+        if (!config.budget || !config.gender || !config.occasion) {
+            return null;
+        }
+        return config;
+    }
+
+    // 공유 URL에 들어가는 값: 비민감 설정값, 테스트 식별자, 데이터 버전
+    function linkQuery(config, testId, preview) {
+        return buildQuery({
+            t: testId,
+            b: config.budget.id,
+            g: config.gender.id,
+            o: config.occasion.id,
+            v: DATA.version,
+            p: preview ? '1' : null
+        });
+    }
+
+    function testHash(ctx) {
+        return '#/test?' + linkQuery(ctx.config, ctx.testId, ctx.preview);
+    }
+
+    function resultHash(ctx) {
+        return '#/result?' + linkQuery(ctx.config, ctx.testId, ctx.preview);
+    }
+
+    /* ---------- 답변 저장 (테스트별 localStorage) ---------- */
+
+    function emptyState() {
+        return { v: DATA.version, answers: {}, step: 0 };
+    }
+
+    function loadState(testId, preview) {
+        if (preview) {
+            return previewStore[testId] || emptyState();
+        }
+        try {
+            var raw = window.localStorage.getItem(STORAGE_PREFIX + testId);
+            var data = raw ? JSON.parse(raw) : null;
+            if (data && data.v === DATA.version && data.answers && typeof data.answers === 'object') {
+                return data;
+            }
+        } catch (error) {
+            // 저장소를 읽을 수 없으면 새로 시작합니다.
+        }
+        return emptyState();
+    }
+
+    function saveState(ctx) {
+        if (ctx.preview) {
+            previewStore[ctx.testId] = ctx.state;
+            return;
+        }
+        try {
+            window.localStorage.setItem(STORAGE_PREFIX + ctx.testId, JSON.stringify(ctx.state));
+        } catch (error) {
+            // 저장에 실패해도 화면 진행은 계속됩니다.
+        }
+    }
+
+    // 답변은 화면 순서가 아니라 질문 id → 선택지 id 로 저장합니다. 고른 선택지 객체를 돌려줍니다.
+    function getAnswer(state, index) {
+        var question = DATA.questions[index];
+        return findById(question.options, state.answers[question.id]) || undefined;
+    }
+
+    // 같은 seed면 항상 같은 순서가 나오는 셔플. 링크(testId)마다 순서가 고정됩니다.
+    function seededShuffle(list, seed) {
+        var hash = 2166136261;
+        for (var i = 0; i < seed.length; i += 1) {
+            hash = Math.imul(hash ^ seed.charCodeAt(i), 16777619);
+        }
+        function random() {
+            hash = (hash + 0x6D2B79F5) | 0;
+            var t = Math.imul(hash ^ (hash >>> 15), 1 | hash);
+            t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+            return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        }
+        var result = list.slice();
+        for (var k = result.length - 1; k > 0; k -= 1) {
+            var pick = Math.floor(random() * (k + 1));
+            var held = result[k];
+            result[k] = result[pick];
+            result[pick] = held;
+        }
+        return result;
+    }
+
+    function displayOptions(question, testId) {
+        return question.shuffle ? seededShuffle(question.options, testId + ':' + question.id) : question.options;
+    }
+
+    function firstOpenIndex(state) {
+        for (var i = 0; i < QUESTION_COUNT; i += 1) {
+            if (getAnswer(state, i) === undefined) {
+                return i;
+            }
+        }
+        return QUESTION_COUNT;
+    }
+
+    /* ---------- 공통 렌더링 ---------- */
+
+    function setView(html, focusSelector) {
+        app.innerHTML = html;
+        if (focusSelector) {
+            var target = app.querySelector(focusSelector);
+            if (target) {
+                target.setAttribute('tabindex', '-1');
+                target.focus({ preventScroll: true });
+            }
+        }
+    }
+
+    // 이전 내용을 먼저 부드럽게 지운 뒤 다음 내용을 그립니다.
+    function leaveThen(target, next) {
+        var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.clearTimeout(transitionTimer);
+        if (!target || reduced) {
+            next();
+            return;
+        }
+        target.classList.add('is-leaving');
+        target.inert = true;
+        transitionTimer = window.setTimeout(next, LEAVE_MS);
+    }
+
+    // plain이 true이면 서비스명을 링크가 아닌 일반 텍스트로 보여줍니다.
+    function siteHeader(plain) {
+        var name = '<span class="brand__ko">개취존중</span>';
+        return '<header class="site-header">' +
+            (plain
+                ? '<span class="brand">' + name + '</span>'
+                : '<a class="brand" href="#/" aria-label="개취존중 처음으로">' + name + '</a>') +
+            '<span class="brand__en" aria-hidden="true">GAE–CHWI</span>' +
+        '</header>';
+    }
+
+    // 뒤로 가기 · 서비스명 · 닫기로 구성된 단계 화면용 헤더
+    function stepHeader(backControl) {
+        return '<header class="site-header site-header--step">' +
+            backControl +
+            '<span class="brand__ko">개취존중</span>' +
+            '<a class="icon-button icon-button--close" href="#/" aria-label="닫고 처음으로">' + ICONS.close + '</a>' +
+        '</header>';
+    }
+
+    function backLink() {
+        return '<a class="icon-button" href="#/" aria-label="처음으로">' + ICONS.back + '</a>';
+    }
+
+    function renderError(title, message) {
+        setView(
+            '<section class="view">' +
+                siteHeader() +
+                '<h1 class="page-title">' + esc(title) + '</h1>' +
+                '<p class="lead">' + esc(message) + '</p>' +
+                '<a class="button" href="#/">처음으로 가기</a>' +
+                '<a class="text-link" href="#/create">새 테스트 링크 만들기</a>' +
+            '</section>',
+            '.page-title'
+        );
+    }
+
+    function renderBrokenLink() {
+        renderError('링크를 열 수 없어요', '링크가 잘못되었거나 일부가 빠져 있어요. 보내주신 분께 링크를 다시 받아 주세요.');
+    }
+
+    /* ---------- 랜딩 (/) ---------- */
+
+    function renderLanding() {
+        setView(
+            '<section class="view view--landing">' +
+                siteHeader() +
+                '<img class="hero__image" src="assets/gaechwi/hero_photo.png" width="684" height="684" alt="은빛 트레이, 푸른 초승달 오브제, 나무 구슬, 테라코타 접시, 아이보리 리본이 햇살 아래 놓인 사진">' +
+                '<p class="eyebrow">A GIFT, AS YOU ARE.</p>' +
+                '<h1 class="title">취향은 달라도,<br>마음은 닿도록.</h1>' +
+                '<p class="lead">단 아홉 가지 질문으로 발견하는 그 사람의 취향.<br>고르는 마음까지 담아, 선물을 큐레이션 해드려요.</p>' +
+                '<div class="landing-actions">' +
+                    '<a class="button button--arrow" href="#/create">개취존중 테스트 링크 만들기' + ICONS.arrow + '</a>' +
+                '</div>' +
+            '</section>',
+            '.title'
+        );
+    }
+
+    /* ---------- 조건 설정 (/create) ---------- */
+
+    function simpleRadioGroup(field) {
+        var items = field.list.map(function (item) {
+            return '<label class="choice choice--chip">' +
+                '<input class="choice__input" type="radio" name="' + field.key + '" value="' + esc(item.id) + '">' +
+                '<span class="choice__body">' + esc(item.label) + '</span>' +
+            '</label>';
+        }).join('');
+        return '<fieldset class="field field--' + field.key + '">' +
+            '<legend class="field__legend">' + esc(field.label) + '</legend>' +
+            '<div class="choice-list choice-list--cols-' + field.columns + '">' + items + '</div>' +
+            (field.help ? '<p class="field__help"><span class="field__help-text">' + esc(field.help) + '</span></p>' : '') +
+        '</fieldset>';
+    }
+
+    function renderCreate() {
+        setView(
+            '<section class="view view--create">' +
+                stepHeader(backLink()) +
+                '<h1 class="page-title">당신의 따스한 마음에,<br>몇 가지 기준만 더해주세요</h1>' +
+                '<form class="create-form" novalidate>' +
+                    FIELDS.map(simpleRadioGroup).join('') +
+                    '<p class="form-hint" aria-live="polite"></p>' +
+                    '<button type="submit" class="button button--arrow" disabled>개취존중 테스트 링크 만들기' + ICONS.arrow + '</button>' +
+                '</form>' +
+            '</section>',
+            '.page-title'
+        );
+        updateCreateState();
+    }
+
+    // 세 항목을 모두 골라야 CTA가 켜집니다.
+    function readFormConfig(form) {
+        var config = {};
+        for (var i = 0; i < FIELDS.length; i += 1) {
+            var field = FIELDS[i];
+            var checked = form.querySelector('input[name="' + field.key + '"]:checked');
+            if (!checked) {
+                return null;
+            }
+            config[field.key] = findById(field.list, checked.value);
+        }
+        return config;
+    }
+
+    // 문구가 달라질 때만 이전 문구를 흐리게 지운 뒤 다음 문구를 보여줍니다.
+    function swapHint(hint, message) {
+        var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.clearTimeout(hintTimer);
+        if (!hint.textContent || reduced) {
+            hint.textContent = message;
+            return;
+        }
+        if (hint.textContent === message) {
+            hint.classList.remove('is-swapping');
+            return;
+        }
+        hint.classList.add('is-swapping');
+        hintTimer = window.setTimeout(function () {
+            hint.textContent = message;
+            hint.classList.remove('is-swapping');
+        }, HINT_SWAP_MS);
+    }
+
+    function updateCreateState() {
+        var form = app.querySelector('.create-form');
+        if (!form) {
+            return;
+        }
+        var left = FIELDS.filter(function (field) {
+            return !form.querySelector('input[name="' + field.key + '"]:checked');
+        }).length;
+        swapHint(form.querySelector('.form-hint'), CREATE_HINTS[left]);
+        form.querySelector('button[type="submit"]').disabled = left > 0;
+    }
+
+    function handleCreateSubmit(form) {
+        var config = readFormConfig(form);
+        if (!config) {
+            updateCreateState();
+            return;
+        }
+        var testId = createTestId();
+        window.location.hash = '#/created?' + linkQuery(config, testId, false);
+    }
+
+    /* ---------- 링크 생성 완료 (/created) ---------- */
+
+    // 배경에 한 번만 흩날리는 종이 조각. 색·모양·위치는 CSS에서 정합니다.
+    function paperConfetti() {
+        var pieces = '';
+        for (var i = 0; i < CONFETTI_COUNT; i += 1) {
+            pieces += '<span class="confetti__piece"></span>';
+        }
+        return '<div class="confetti" aria-hidden="true">' + pieces + '</div>';
+    }
+
+    function renderCreated(params) {
+        var config = readConfig(params);
+        var testId = params.get('t');
+        if (!config || !isValidTestId(testId)) {
+            return renderBrokenLink();
+        }
+        shareLink = baseUrl() + '#/test?' + linkQuery(config, testId, false);
+
+        var confetti = celebratedId === testId ? '' : paperConfetti();
+        celebratedId = testId;
+
+        setView(
+            '<section class="view view--created">' +
+                confetti +
+                siteHeader(true) +
+                '<h1 class="page-title">링크가 준비됐어요<br>이제 보내볼까요?</h1>' +
+                '<p class="lead">아래 링크를 받는 분께 편하게 보내주세요<br>아홉 가지 질문에 답하면 취향에 맞는 선물을 추천해 드려요</p>' +
+                '<div class="ticket">' +
+                    '<div class="ticket__top">' +
+                        '<img class="ticket__image" src="assets/gaechwi/gift_box.jpg" width="1080" height="720" alt="노끈과 나뭇잎으로 장식한 크림색 선물 상자">' +
+                        '<p class="ticket__caption" lang="en">A SOFT WAY TO SAY I KNOW YOU</p>' +
+                        '<dl class="ticket__chips">' +
+                            '<div class="ticket__chip"><dt>받는 분 :</dt><dd>' + esc(config.gender.label) + '</dd></div>' +
+                            '<div class="ticket__chip"><dt>선물하는 순간 :</dt><dd>' + esc(config.occasion.label) + '</dd></div>' +
+                        '</dl>' +
+                    '</div>' +
+                    '<div class="ticket__bottom">' +
+                        '<dl class="ticket__budget"><dt>예산 :</dt><dd>' + esc(config.budget.label) + '</dd></dl>' +
+                        '<p class="ticket__private">' + ICONS.lock + '받는 분에겐 보이지 않아요</p>' +
+                    '</div>' +
+                '</div>' +
+                '<div class="share-actions">' +
+                    '<button type="button" class="button" data-action="kakao">카톡으로 보내기</button>' +
+                    '<button type="button" class="button button--soft" data-action="copy-link">링크만 복사하기</button>' +
+                '</div>' +
+                '<div class="sub-links">' +
+                    '<a class="text-link" href="#/test?' + esc(linkQuery(config, testId, true)) + '">링크 미리보기' + ICONS.arrow + '</a>' +
+                    '<a class="text-link" href="#/create">다른 친구 링크 만들기' + ICONS.arrow + '</a>' +
+                '</div>' +
+            '</section>',
+            '.page-title'
+        );
+    }
+
+    // 다시 부르면 타이머가 처음부터 시작됩니다.
+    function showToast(message, duration) {
+        window.clearTimeout(toastTimer);
+        toast.textContent = message;
+        toast.classList.add('is-visible');
+        toastTimer = window.setTimeout(function () {
+            toast.classList.remove('is-visible');
+        }, duration || TOAST_MS);
+    }
+
+    // 클립보드 API가 없으면 임시 textarea로 복사합니다.
+    function copyText(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+            return navigator.clipboard.writeText(text).then(function () {
+                return true;
+            }, function () {
+                return fallbackCopy(text);
+            });
+        }
+        return Promise.resolve(fallbackCopy(text));
+    }
+
+    function fallbackCopy(text) {
+        var field = document.createElement('textarea');
+        field.className = 'clipboard-helper';
+        field.value = text;
+        field.setAttribute('readonly', '');
+        document.body.appendChild(field);
+        field.select();
+        var copied = false;
+        try {
+            copied = document.execCommand('copy');
+        } catch (error) {
+            copied = false;
+        }
+        document.body.removeChild(field);
+        return copied;
+    }
+
+    function copyAndNotify(text, message, duration) {
+        copyText(text).then(function (copied) {
+            if (copied) {
+                showToast(message, duration);
+                return;
+            }
+            // 복사가 막힌 환경에서는 주소를 직접 복사할 수 있는 창을 띄웁니다.
+            window.prompt('자동으로 복사하지 못했어요. 아래 주소를 복사해 주세요.', shareLink);
+        });
+    }
+
+    function shareMessage() {
+        return SHARE_TEXT + '\n' + shareLink;
+    }
+
+    // 카카오 앱 키가 없으므로 기기의 공유 창(카카오톡 선택 가능)을 열고, 없으면 복사로 대신합니다.
+    function handleKakao() {
+        var copyInstead = function () {
+            copyAndNotify(shareMessage(), '링크가 복사됐어요. 카톡에 붙여넣어 주세요', 3500);
+        };
+        if (typeof navigator.share !== 'function') {
+            copyInstead();
+            return;
+        }
+        navigator.share({ title: '개취존중', text: SHARE_TEXT, url: shareLink }).catch(function (error) {
+            // 사용자가 공유를 취소한 경우는 무시합니다.
+            if (error.name !== 'AbortError') {
+                copyInstead();
+            }
+        });
+    }
+
+    /* ---------- 취향 테스트 (/test) ---------- */
+
+    function renderTest(params) {
+        var config = readConfig(params);
+        var testId = params.get('t');
+        if (!config || !isValidTestId(testId)) {
+            return renderBrokenLink();
+        }
+        var preview = params.get('p') === '1';
+        var state = loadState(testId, preview);
+
+        // 저장된 단계는 새로고침 후에도 유지하되, 아직 답하지 않은 질문보다 앞서갈 수 없습니다.
+        var step = Math.min(Math.max(Number(state.step) || 0, 0), QUESTION_COUNT - 1);
+        var open = firstOpenIndex(state);
+        if (step > open) {
+            step = open;
+        }
+        state.step = step;
+
+        activeTest = {
+            config: config,
+            testId: testId,
+            preview: preview,
+            stale: params.get('v') !== String(DATA.version),
+            state: state
+        };
+        renderTestStep();
+    }
+
+    // fromProgress가 있으면 질문 사이 이동입니다. 상단은 그대로 두고 게이지와 질문만 바뀝니다.
+    function renderTestStep(fromProgress) {
+        var ctx = activeTest;
+        var step = ctx.state.step;
+        var question = DATA.questions[step];
+        var chosen = getAnswer(ctx.state, step);
+        var progress = step + 1;
+        var isLast = step === QUESTION_COUNT - 1;
+
+        var notices = '';
+        if (ctx.stale) {
+            notices += '<p class="notice">이 링크는 이전 질문 버전으로 만들어졌을 수 있어요. 답변이 어긋나면 링크를 새로 받아 주세요.</p>';
+        }
+        if (ctx.preview) {
+            notices += '<p class="notice">미리 보기 모드예요. 답변은 저장되지 않아요.</p>';
+        }
+
+        var choices = displayOptions(question, ctx.testId).map(function (option, index) {
+            var tone = (DATA.badgeTone === 'position' ? index : question.options.indexOf(option)) + 1;
+            return '<label class="choice choice--detail" data-tone="' + tone + '">' +
+                '<input class="choice__input" type="radio" name="answer" value="' + esc(option.id) + '"' +
+                    (chosen === option ? ' checked' : '') + '>' +
+                '<span class="choice__number" aria-hidden="true">' + pad(index + 1) + '</span>' +
+                '<span class="choice__body">' +
+                    '<span class="choice__label">' + esc(option.label) + '</span>' +
+                    '<span class="choice__desc">' + esc(option.desc) + '</span>' +
+                '</span>' +
+                ICONS.next +
+            '</label>';
+        }).join('');
+
+        setView(
+            '<section class="view view--test' + (fromProgress ? ' view--step' : '') + '">' +
+                stepHeader(step === 0
+                    ? backLink()
+                    : '<button type="button" class="icon-button" data-action="prev" aria-label="이전 질문">' + ICONS.back + '</button>') +
+                '<div class="progress" role="progressbar" aria-label="취향 테스트 진행률" aria-valuemin="1" aria-valuemax="' + QUESTION_COUNT + '" aria-valuenow="' + progress + '" aria-valuetext="' + QUESTION_COUNT + '문항 중 ' + progress + '번째">' +
+                    '<div class="progress__fill" data-progress="' + (fromProgress || progress) + '"></div>' +
+                '</div>' +
+                '<div class="test-top">' +
+                    '<p class="eyebrow eyebrow--blue">YOUR TASTE, YOUR WAY</p>' +
+                    '<p class="counter">' + pad(progress) + ' / ' + pad(QUESTION_COUNT) + '</p>' +
+                '</div>' +
+                notices +
+                '<div class="question-panel">' +
+                '<form class="test-form" novalidate>' +
+                    '<fieldset class="question">' +
+                        '<legend class="question__title">' + esc(question.title) + '</legend>' +
+                        '<p class="question__desc">' + esc(question.desc) + '</p>' +
+                        '<div class="choice-list">' + choices + '</div>' +
+                    '</fieldset>' +
+                '</form>' +
+                '<div class="test-footer">' +
+                    '<p class="footnote test-footer__hint">선택하면 다음 질문으로 넘어가요.</p>' +
+                    // 이미 답한 질문으로 돌아왔을 때만 앞으로 가는 버튼을 보여줍니다.
+                    (chosen === undefined ? '' :
+                        '<button type="button" class="button button--ghost" data-action="next">' +
+                            (isLast ? '결과 보기' : '다음 질문') +
+                        '</button>') +
+                    '<button type="button" class="text-button text-button--prev" data-action="prev"' + (step === 0 ? ' disabled' : '') + '>← 이전 질문</button>' +
+                '</div>' +
+                '</div>' +
+            '</section>',
+            '.question__title'
+        );
+
+        if (fromProgress) {
+            var fill = app.querySelector('.progress__fill');
+            fill.getBoundingClientRect();   // 이전 너비를 먼저 반영해야 게이지가 이어서 움직입니다.
+            fill.setAttribute('data-progress', progress);
+        }
+    }
+
+    function moveTo(index) {
+        var fromProgress = activeTest.state.step + 1;
+        activeTest.state.step = index;
+        saveState(activeTest);
+        busy = true;
+        leaveThen(app.querySelector('.question-panel'), function () {
+            busy = false;
+            renderTestStep(fromProgress);
+        });
+    }
+
+    // 선택지를 누르면 잠깐 잠그고 다음 질문으로 넘어갑니다. 잠금 중 탭은 무시됩니다.
+    function handleAnswer(input) {
+        if (busy || !activeTest) {
+            return;
+        }
+        var ctx = activeTest;
+        var step = ctx.state.step;
+        busy = true;
+        ctx.state.answers[DATA.questions[step].id] = input.value;
+        saveState(ctx);
+
+        var fieldset = input.closest('fieldset');
+        if (fieldset) {
+            fieldset.disabled = true;
+        }
+
+        transitionTimer = window.setTimeout(function () {
+            busy = false;
+            if (step + 1 >= QUESTION_COUNT) {
+                window.location.hash = resultHash(ctx);
+                return;
+            }
+            moveTo(step + 1);
+        }, TRANSITION_MS);
+    }
+
+    function goPrev() {
+        if (busy || !activeTest || activeTest.state.step === 0) {
+            return;
+        }
+        moveTo(activeTest.state.step - 1);
+    }
+
+    function goNext() {
+        if (busy || !activeTest) {
+            return;
+        }
+        var step = activeTest.state.step;
+        if (getAnswer(activeTest.state, step) === undefined) {
+            return;
+        }
+        if (step === QUESTION_COUNT - 1) {
+            window.location.hash = resultHash(activeTest);
+            return;
+        }
+        moveTo(step + 1);
+    }
+
+    /* ---------- 추천 결과 (/result) ---------- */
+
+    function priceDistance(price, budget) {
+        if (price < budget.min) {
+            return budget.min - price;
+        }
+        if (price > budget.max) {
+            return price - budget.max;
+        }
+        return 0;
+    }
+
+    // 답변 태그를 합산하고, 예산 구간 안의 상품을 우선해 점수순으로 3개를 고릅니다.
+    function buildResult(config, state) {
+        var counts = {};
+        DATA.questions.forEach(function (question, index) {
+            var option = getAnswer(state, index);
+            option.tags.forEach(function (tag) {
+                counts[tag] = (counts[tag] || 0) + 1;
+            });
+        });
+
+        var rankedTags = Object.keys(counts).sort(function (a, b) {
+            return counts[b] - counts[a] || (a < b ? -1 : 1);
+        });
+        var occasionTags = DATA.occasionTags[config.occasion.id] || [];
+
+        var scored = DATA.products.map(function (product) {
+            var score = 0;
+            var matched = [];
+            product.tags.forEach(function (tag) {
+                if (counts[tag]) {
+                    score += counts[tag];
+                    matched.push(tag);
+                }
+                if (occasionTags.indexOf(tag) !== -1) {
+                    score += 2;
+                }
+            });
+            var labels = matched
+                .sort(function (a, b) { return counts[b] - counts[a]; })
+                .slice(0, 2)
+                .map(function (tag) { return DATA.tagLabels[tag]; });
+            return {
+                product: product,
+                score: score,
+                dist: priceDistance(product.price, config.budget),
+                reason: labels.length
+                    ? '추천 이유 · ' + labels.join(' · ') + ' 키워드가 맞아요.'
+                    : '추천 이유 · 샘플 조건에 가까운 상품이에요.'
+            };
+        });
+
+        scored.sort(function (a, b) {
+            if (a.dist !== b.dist) {
+                return a.dist - b.dist;
+            }
+            if (a.score !== b.score) {
+                return b.score - a.score;
+            }
+            return a.product.price - b.product.price;
+        });
+
+        var picks = scored.slice(0, 3);
+        return {
+            topTags: rankedTags.slice(0, 4),
+            picks: picks,
+            nearby: picks.some(function (item) { return item.dist > 0; })
+        };
+    }
+
+    function renderResult(params) {
+        var config = readConfig(params);
+        var testId = params.get('t');
+        if (!config || !isValidTestId(testId)) {
+            return renderBrokenLink();
+        }
+        var preview = params.get('p') === '1';
+        var state = loadState(testId, preview);
+        activeTest = { config: config, testId: testId, preview: preview, stale: false, state: state };
+
+        // 답변이 모두 없으면 테스트로 돌려보냅니다.
+        if (firstOpenIndex(state) < QUESTION_COUNT) {
+            window.location.hash = testHash(activeTest);
+            return;
+        }
+
+        var result = buildResult(config, state);
+        var tags = result.topTags.map(function (tag) {
+            return '<li class="tag">' + esc(DATA.tagLabels[tag]) + '</li>';
+        }).join('');
+
+        // 가격 정보는 보내는 사람의 미리 보기에서만 보여줍니다. 받는 분에게는 숨깁니다.
+        var cards = result.picks.map(function (item) {
+            var product = item.product;
+            var liked = Boolean(state.likes && state.likes[product.id]);
+            return '<li class="product-card">' +
+                '<img class="product-card__image" src="' + esc(product.image) + '" alt="' + esc(product.name) + ' 샘플 이미지" width="112" height="112">' +
+                '<div class="product-card__body">' +
+                    '<span class="badge">샘플</span>' +
+                    '<h2 class="product-card__name">' + esc(product.name) + '</h2>' +
+                    (preview ? '<p class="product-card__price">' + formatPrice(product.price) + '</p>' : '') +
+                    '<p class="product-card__reason">' + esc(item.reason) + '</p>' +
+                '</div>' +
+                '<button type="button" class="like-button" data-action="like" data-product="' + esc(product.id) + '" aria-pressed="' + liked + '" aria-label="' + esc(product.name) + ' 찜하기">' + ICONS.heart + '</button>' +
+            '</li>';
+        }).join('');
+
+        setView(
+            '<section class="view view--result">' +
+                siteHeader() +
+                '<p class="eyebrow eyebrow--blue">RESULT · ' + esc(config.occasion.label) + '</p>' +
+                '<h1 class="page-title">' + esc(DATA.tagLabels[result.topTags[0]]) + '에<br>마음이 머무는 취향</h1>' +
+                '<p class="lead">아홉 가지 답변에 자주 담긴 취향을 모아<br>어울리는 선물을 골랐어요</p>' +
+                '<ul class="tag-list" aria-label="주요 취향 태그">' + tags + '</ul>' +
+                (preview ? '<p class="footnote">가격대 ' + esc(config.budget.label) + ' · 받는 분에겐 보이지 않아요</p>' : '') +
+                (preview && result.nearby ? '<p class="notice">예산에 딱 맞는 상품이 적어 가까운 가격대의 상품도 함께 골랐어요.</p>' : '') +
+                '<ul class="product-list">' + cards + '</ul>' +
+                '<p class="footnote">샘플 상품은 임시 데이터예요. 실제 판매처나 구매 링크는 없어요.</p>' +
+                '<div class="result-actions">' +
+                    '<button type="button" class="button button--soft" data-action="retest">다시 테스트하기</button>' +
+                    '<a class="text-link" href="#/">처음으로</a>' +
+                '</div>' +
+            '</section>',
+            '.page-title'
+        );
+    }
+
+    // 찜은 이 기기에만 저장됩니다. (미리 보기에서는 저장하지 않음)
+    function handleLike(button) {
+        if (!activeTest) {
+            return;
+        }
+        var id = button.getAttribute('data-product');
+        var likes = activeTest.state.likes || {};
+        var liked = !likes[id];
+        if (liked) {
+            likes[id] = true;
+        } else {
+            delete likes[id];
+        }
+        activeTest.state.likes = likes;
+        saveState(activeTest);
+
+        button.setAttribute('aria-pressed', String(liked));
+        button.classList.remove('is-popping');
+        button.getBoundingClientRect();   // 연속으로 눌러도 피드백이 다시 재생되게 합니다.
+        button.classList.add('is-popping');
+    }
+
+    function handleRetest() {
+        if (!activeTest) {
+            return;
+        }
+        activeTest.state = emptyState();
+        saveState(activeTest);
+        window.location.hash = testHash(activeTest);
+    }
+
+    /* ---------- 라우터 ---------- */
+
+    function route() {
+        window.clearTimeout(transitionTimer);
+        busy = false;
+        activeTest = null;
+        leaveThen(app.querySelector('.view'), renderRoute);
+    }
+
+    function renderRoute() {
+        window.scrollTo(0, 0);
+        var current = parseRoute();
+        switch (current.path) {
+            case '/':
+                renderLanding();
+                break;
+            case '/create':
+                renderCreate();
+                break;
+            case '/created':
+                renderCreated(current.params);
+                break;
+            case '/test':
+                renderTest(current.params);
+                break;
+            case '/result':
+                renderResult(current.params);
+                break;
+            default:
+                renderError('페이지를 찾을 수 없어요', '주소가 바뀌었거나 잘못 입력된 주소예요.');
+        }
+    }
+
+    /* ---------- 이벤트 (위임) ---------- */
+
+    app.addEventListener('change', function (event) {
+        var target = event.target;
+        if (target.matches('.create-form input[type="radio"]')) {
+            updateCreateState();
+            return;
+        }
+        if (target.matches('.question input[name="answer"]')) {
+            handleAnswer(target);
+        }
+    });
+
+    app.addEventListener('submit', function (event) {
+        event.preventDefault();
+        if (event.target.matches('.create-form')) {
+            handleCreateSubmit(event.target);
+        }
+    });
+
+    app.addEventListener('click', function (event) {
+        var button = event.target.closest('button[data-action]');
+        if (!button || button.disabled) {
+            return;
+        }
+        switch (button.getAttribute('data-action')) {
+            case 'prev':
+                goPrev();
+                break;
+            case 'next':
+                goNext();
+                break;
+            case 'kakao':
+                handleKakao();
+                break;
+            case 'copy-link':
+                copyAndNotify(shareLink, '링크가 복사됐어요');
+                break;
+            case 'like':
+                handleLike(button);
+                break;
+            case 'retest':
+                handleRetest();
+                break;
+            default:
+                break;
+        }
+    });
+
+    // iOS 사파리는 터치 이벤트를 듣고 있어야 :active(눌림) 스타일을 보여줍니다.
+    app.addEventListener('touchstart', function () {}, { passive: true });
+
+    window.addEventListener('hashchange', route);
+    route();
+})();
