@@ -10,11 +10,18 @@
     var TOTAL = QUESTIONS.length;
     var TYPE_KEYS = Object.keys(DATA.types);
 
+    var TIE_BREAK = ['q8', 'q7', 'q3', 'q2', 'q1', 'q4', 'q5', 'q6', 'q9'];
+    var SHARE_COLORS = ['#A9A3DB', '#EDB995', '#8FC3BD'];   // 구성비 바의 색 (비율이 큰 순서)
+    var LIVE_TEXT = 'LIVE • 알고리즘 해독 완료';
+    var TYPE_LABEL = '나의 알고리즘';   // 결과 제목 위 문구 (모든 유형 공통)
+    var REEL_ICONS = [['heart'], ['bookmark'], ['wave', 'note']];   // 한 묶음이 한 줄
+
     var TEST_NAME = '내 무의식 알고리즘 해독기';
     var STORAGE_PREFIX = 'gaechwi:decoder:';
     var ANSWER_MS = 240;     // 고른 표시를 보여준 뒤 다음 문항으로 넘어가기까지의 시간
     var LEAVE_MS = 160;      // 이전 문항이 사라지는 시간 (CSS .is-leaving 과 같은 값)
-    var LOADING_MS = 1200;
+    var LOADING_MS = 900;     // CSS .loading__prism 과 같은 값
+    var FADE_MS = 240;       // 선택 화면이 사라지는 시간 (CSS .view--pick.is-leaving 과 같은 값)
     var TOAST_MS = 2600;
     var FONT = '"Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
 
@@ -28,7 +35,7 @@
     var busy = false;        // 전환 중 연속 탭 차단
     var saving = false;
     var memory = {};         // 저장소를 쓸 수 없을 때의 임시 보관
-    var current = null;      // 지금 보고 있는 결과 { result, gifts, answers, picks: 고른 선물 id }
+    var current = null;      // 지금 보고 있는 선택·결과 { answers, result, gifts, selectedGiftId: 고른 선물 id (없으면 '') }
 
     function icon(path) {
         return '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="' + path + '"/></svg>';
@@ -88,7 +95,8 @@
     /* ---------- 주소(해시) ----------
      * #/            인트로
      * #/q1 ~ #/q9   질문
-     * #/result      결과 (a, k 값이 있으면 공유받은 결과)
+     * #/pick        결과 직전 선물 고르기
+     * #/result      결과 (a 값이 있으면 공유받은 결과)
      * 뒤에 붙는 t·b·g·o 는 gaechwi.html 의 링크 만들기에서 넘어온 값입니다.
      */
 
@@ -135,7 +143,7 @@
         QUESTIONS.forEach(function (question) {
             order[question.id] = shuffle(question.options.map(function (option) { return option.id; }));
         });
-        return { order: order, answers: {} };
+        return { order: order, answers: {}, selectedGiftId: '' };
     }
 
     function isValidState(state) {
@@ -193,36 +201,18 @@
             moodTag = option.moodTag || moodTag;
         });
 
-        // 동점이면 '친구들이 말하는 나'(q8)에서 고른 유형을 앞에 둡니다.
-        var tieBreak = findById(QUESTIONS[7].options, answers.q8).weights;
+        // 동점이면 성향이 뚜렷하게 드러나는 문항에서 높은 점수를 준 유형을 앞에 둡니다.
         var ranked = TYPE_KEYS.slice().sort(function (a, b) {
-            return scores[b] - scores[a] ||
-                (tieBreak[b] || 0) - (tieBreak[a] || 0) ||
-                TYPE_KEYS.indexOf(a) - TYPE_KEYS.indexOf(b);
+            return scores[b] - scores[a] || TIE_BREAK.reduce(function (diff, id) {
+                if (diff) {
+                    return diff;
+                }
+                var weights = findById(findById(QUESTIONS, id).options, answers[id]).weights;
+                return (weights[b] || 0) - (weights[a] || 0);
+            }, 0) || TYPE_KEYS.indexOf(a) - TYPE_KEYS.indexOf(b);
         });
 
-        return { type: ranked[0], scores: scores, moodTag: moodTag, shares: toShares(ranked, scores) };
-    }
-
-    // 상위 3개 점수를 합이 정확히 100인 %로 바꿉니다.
-    function toShares(ranked, scores) {
-        var top = ranked.slice(0, 3).filter(function (key) { return scores[key] > 0; });
-        var sum = top.reduce(function (acc, key) { return acc + scores[key]; }, 0);
-        var shares = top.map(function (key) {
-            var exact = scores[key] / sum * 100;
-            return { key: key, percent: Math.floor(exact), rest: exact % 1 };
-        });
-        var left = 100 - shares.reduce(function (acc, item) { return acc + item.percent; }, 0);
-        shares.slice().sort(function (a, b) { return b.rest - a.rest; }).slice(0, left).forEach(function (item) {
-            item.percent += 1;
-        });
-        return shares;
-    }
-
-    function sharesText(result) {
-        return result.shares.map(function (item) {
-            return DATA.types[item.key].shareLabel + ' ' + item.percent + '%';
-        }).join(' · ');
+        return { type: ranked[0], scores: scores, moodTag: moodTag };
     }
 
     /* ---------- 선물 고르기 ---------- */
@@ -261,16 +251,14 @@
     }
 
     /* ---------- 결과 공유 링크 ----------
-     * 답변 번호(a), 추천 선물(k), 고른 선물(s)만 담습니다. 예산 등 보낸 사람이 정한 조건은 넣지 않습니다.
+     * 답변 번호(a)와 고른 선물(s)만 담습니다. 예산 등 보낸 사람이 정한 조건은 넣지 않습니다.
      */
 
-    function resultLink(picks) {
+    function resultLink() {
         var answers = QUESTIONS.map(function (question) {
             return current.answers[question.id].slice(-1);
         }).join('');
-        var gifts = current.gifts.map(function (gift) { return gift.id; }).join('.');
-        return window.location.href.split('#')[0] + '#/result?a=' + answers + '&k=' + gifts +
-            (picks ? '&s=' + picks.join('.') : '');
+        return window.location.href.split('#')[0] + '#/result?a=' + answers + '&s=' + current.selectedGiftId;
     }
 
     function readSharedResult(params) {
@@ -286,18 +274,13 @@
         if (!valid) {
             return null;
         }
-        var result = scoreAnswers(answers);
-        var ids = (params.get('k') || '').split('.');
-        var gifts = GIFTS.filter(function (gift) { return ids.indexOf(gift.id) !== -1; })
-            .sort(function (a, b) { return ids.indexOf(a.id) - ids.indexOf(b.id); });
-        if (gifts.length !== 4) {
-            gifts = pickGifts(result, {});
-        }
+        // 여러 개를 고르던 이전 버전의 링크는 첫 번째 선물만 보여줍니다.
+        var giftId = (params.get('s') || '').split('.')[0];
         return {
             answers: answers,
-            result: result,
-            gifts: gifts,
-            picks: (params.get('s') || '').split('.').filter(function (id) { return findById(gifts, id); })
+            result: scoreAnswers(answers),
+            gifts: [],
+            selectedGiftId: findById(GIFTS, giftId) ? giftId : ''
         };
     }
 
@@ -498,38 +481,134 @@
             '</section>',
             '.loading__text'
         );
-        viewTimer = window.setTimeout(function () { go('/result'); }, LOADING_MS);
+        viewTimer = window.setTimeout(function () { go('/pick'); }, LOADING_MS);
     }
 
-    /* ---------- 화면 3: 결과 ---------- */
+    /* ---------- 화면 3: 결과 직전, 99% 깜짝 선택 ---------- */
 
-    // 카드를 누르면 선택, '보러가기'를 누르면 상품 페이지로 갑니다. 공유받은 화면에서는 고른 결과만 보여줍니다.
-    function giftCard(gift, shared) {
-        var picked = current.picks.indexOf(gift.id) !== -1;
-        var body = '<span class="gift__photo"><img class="gift__image" src="' + esc(gift.imageUrl) + '" alt="" width="180" height="150" referrerpolicy="no-referrer">' +
-                '<span class="gift__check">' + lineIcon('check') + '</span></span>' +
+    function giftCard(gift) {
+        var picked = current.selectedGiftId === gift.id;
+        return '<li><button type="button" class="gift' + (picked ? ' is-picked' : '') + '" data-action="pick" data-gift="' + esc(gift.id) + '" aria-pressed="' + picked + '">' +
+            '<span class="gift__photo"><img class="gift__image" src="' + esc(gift.imageUrl) + '" alt="" width="180" height="150" referrerpolicy="no-referrer">' +
+                '<span class="gift__heart">' + lineIcon('heart') + '</span></span>' +
             '<span class="gift__brand">' + esc(gift.brand) + '</span>' +
-            '<span class="gift__name">' + esc(gift.name) + '</span>';
-        return '<li class="gift glass' + (picked ? ' is-picked' : '') + '">' +
-            (shared
-                ? '<div class="gift__pick">' + body + (picked ? '<span class="sr-only">고른 선물</span>' : '') + '</div>'
-                : '<button type="button" class="gift__pick" data-action="pick" data-gift="' + esc(gift.id) + '" aria-pressed="' + picked + '">' + body + '</button>') +
-            '<a class="gift__more" href="' + esc(gift.productUrl) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(gift.name) + ' 보러가기 (새 창)">보러가기' + ICONS.next + '</a>' +
-        '</li>';
+            '<span class="gift__name">' + esc(gift.name) + '</span>' +
+        '</button></li>';
     }
 
-    function giftHeading(shared) {
-        if (!shared) {
-            return ['이 알고리즘이 반가워할 추천 선물', '마음에 드는 선물을 골라주세요'];
+    function renderPick() {
+        setView(
+            '<section class="view view--pick">' +
+                '<header class="pick-header">' +
+                    '<p class="result-header__brand">GAE-CHWI</p>' +
+                    '<button type="button" class="pick-header__prev" data-action="back-to-test">' + ICONS.prev + '이전</button>' +
+                '</header>' +
+                '<div class="decode">' +
+                    '<p class="decode__badge glass"><span class="decode__dot" aria-hidden="true"></span>' + lineIcon('sparkle') + '알고리즘 해독 99% 완료</p>' +
+                    '<div class="decode__bar" aria-hidden="true"><div class="decode__fill"></div></div>' +
+                '</div>' +
+                '<h1 class="pick-title">결과가 거의 다 나왔어요!<br>이 중 제일 끌리는 1가지는?</h1>' +
+                '<p class="pick-lead">방금 해독된 알고리즘으로 추려봤어요.<br>하나를 고르면 결과가 바로 열려요</p>' +
+                '<ul class="gift-list">' + current.gifts.map(giftCard).join('') + '</ul>' +
+                '<div class="pick-dock"><button type="button" class="button button--navy" data-action="confirm"></button></div>' +
+            '</section>',
+            '.pick-title'
+        );
+        new Image().src = DATA.types[current.result.type].image;   // 결과 그림을 미리 받아 둡니다.
+        updatePick();
+    }
+
+    // 고른 선물에 맞춰 카드와 아래 버튼의 상태를 바꿉니다.
+    function updatePick() {
+        var ready = Boolean(current.selectedGiftId);
+        app.querySelectorAll('.gift').forEach(function (card) {
+            var picked = card.getAttribute('data-gift') === current.selectedGiftId;
+            card.classList.toggle('is-picked', picked);
+            card.setAttribute('aria-pressed', String(picked));
+        });
+        app.querySelector('.gift-list').classList.toggle('has-pick', ready);
+
+        var button = app.querySelector('.pick-dock .button');
+        button.disabled = !ready;
+        button.innerHTML = ready ? '선택하고 내 결과 보기' + ICONS.arrow : '마음에 드는 1가지를 골라주세요';
+    }
+
+    // 하나만 고를 수 있습니다. 고른 선물을 다시 누르면 해제됩니다.
+    function handlePick(button) {
+        if (busy) {
+            return;
         }
-        return current.picks.length
-            ? ['이 선물에 마음이 머물렀어요', '체크된 선물이 직접 고른 선물이에요']
-            : ['이 알고리즘이 반가워할 추천 선물', ''];
+        var id = button.getAttribute('data-gift');
+        var state = loadState();
+        current.selectedGiftId = current.selectedGiftId === id ? '' : id;
+        if (state) {
+            state.selectedGiftId = current.selectedGiftId;
+            saveState(state);
+        }
+        updatePick();
+    }
+
+    function handleConfirm() {
+        if (busy) {
+            return;
+        }
+        busy = true;
+        app.querySelector('.view--pick').classList.add('is-leaving');
+        viewTimer = window.setTimeout(function () { go('/result'); }, FADE_MS);
+    }
+
+    /* ---------- 화면 4: 결과 ---------- */
+
+    // 폭을 인라인 스타일 없이 정하려고 SVG로 그립니다.
+    function shareBar(shares) {
+        var offset = 0;
+        var parts = shares.map(function (item, index) {
+            var part = '<svg x="' + offset + '%" width="' + item.percent + '%" height="100%"><rect class="ratio__part" width="100%" height="100%" rx="2" fill="' + SHARE_COLORS[index] + '"/></svg>';
+            offset += item.percent;
+            return part;
+        }).join('');
+        return '<section class="ratio">' +
+            '<h2 class="ratio__title">무의식 알고리즘 구성비</h2>' +
+            '<ul class="ratio__legend">' + shares.map(function (item, index) {
+                return '<li><svg class="ratio__dot" viewBox="0 0 8 8" aria-hidden="true" focusable="false"><circle cx="4" cy="4" r="4" fill="' + SHARE_COLORS[index] + '"/></svg>' +
+                    esc(item.label) + ' <strong>' + item.percent + '%</strong></li>';
+            }).join('') + '</ul>' +
+            '<svg class="ratio__bar" aria-hidden="true" focusable="false">' + parts + '</svg>' +
+        '</section>';
+    }
+
+    function chemistry(type) {
+        return '<dl class="chemi">' +
+            '<div class="chemi__item"><dt><span aria-hidden="true">🤝</span> 환상의 케미</dt><dd>' + esc(DATA.types[type.goodWith].name) + '</dd></div>' +
+            '<div class="chemi__item"><dt><span aria-hidden="true">⚡</span> 아쉬운 케미</dt><dd>' + esc(DATA.types[type.badWith].name) + '</dd></div>' +
+        '</dl>';
+    }
+
+    // 릴스 화면처럼 보이는 그림. 겹쳐진 아이콘과 재생 줄은 장식이라 누를 수 없습니다.
+    function reel(type) {
+        return '<div class="reel">' +
+            '<img class="reel__image" src="' + type.image + '" alt="" width="1200" height="1200">' +
+            '<span class="reel__scrim" aria-hidden="true"></span>' +
+            '<div class="reel__icons" aria-hidden="true">' + REEL_ICONS.map(function (row) { return '<span class="reel__row">' + row.map(lineIcon).join('') + '</span>'; }).join('') + '</div>' +
+            '<p class="reel__tag">#' + esc(type.name) + '</p>' +
+            '<div class="reel__line" aria-hidden="true"></div>' +
+        '</div>';
+    }
+
+    // 고른 선물을 알려주는 한 줄. 결과 카드(저장 이미지) 밖에 둡니다.
+    function onePick(shared) {
+        var gift = findById(GIFTS, current.selectedGiftId);
+        if (!gift) {
+            return '';
+        }
+        return '<div class="one-pick">' +
+            '<p class="one-pick__text">알고리즘 추천 원픽: <strong>' + esc(gift.brand + ' ' + gift.name) + '</strong></p>' +
+            (shared ? '' : '<button type="button" class="one-pick__change" data-action="repick" aria-label="원픽 변경">변경</button>') +
+        '</div>';
     }
 
     function renderResult(shared) {
         var type = DATA.types[current.result.type];
-        var heading = giftHeading(shared);
         setView(
             '<section class="view view--result">' +
                 '<header class="result-header">' +
@@ -537,59 +616,34 @@
                     '<p class="result-header__title">내 무의식 알고리즘 해독 결과</p>' +
                     '<button type="button" class="icon-button" data-action="share" aria-label="결과 공유하기">' + ICONS.share + '</button>' +
                 '</header>' +
-                '<article class="id-card glass">' +
-                    '<img class="id-card__art" src="' + ART.types[current.result.type] + '" alt="" width="430" height="120">' +
-                    '<p class="id-card__share">' + lineIcon('sparkle') + esc(sharesText(current.result)) + '</p>' +
+                '<article class="phone">' +
+                    '<span class="phone__key phone__key--mute" aria-hidden="true"></span>' +
+                    '<span class="phone__key phone__key--up" aria-hidden="true"></span>' +
+                    '<span class="phone__key phone__key--down" aria-hidden="true"></span>' +
+                    '<span class="phone__key phone__key--power" aria-hidden="true"></span>' +
+                    '<div class="id-card">' +
+                    '<p class="id-card__live"><span class="id-card__dot" aria-hidden="true"></span>' + LIVE_TEXT + '</p>' +
+                    reel(type) +
+                    '<p class="id-card__type">' + TYPE_LABEL + '</p>' +
                     '<h1 class="id-card__title">' + esc(type.title) + '</h1>' +
-                    '<p class="id-card__tags">' + type.tags.map(function (tag) { return '<span>' + esc(tag) + '</span>'; }).join(' ') + '</p>' +
+                    '<ul class="id-card__traits">' + type.traits.map(function (trait) { return '<li>' + esc(trait) + '</li>'; }).join('') + '</ul>' +
+                    shareBar(type.shares) +
+                    chemistry(type) +
+                    '<span class="id-card__home" aria-hidden="true"></span>' +
+                    '</div>' +
                 '</article>' +
-                '<h2 class="gift-title">' + lineIcon('gift') + heading[0] + '</h2>' +
-                (heading[1] ? '<p class="gift-guide">' + heading[1] + '</p>' : '') +
-                '<ul class="gift-list">' + current.gifts.map(function (gift) { return giftCard(gift, shared); }).join('') + '</ul>' +
-                (shared
-                    ? '<button type="button" class="button button--navy send-button" data-action="retry">나도 테스트하기' + ICONS.arrow + '</button>'
-                    : '<button type="button" class="button button--navy send-button" data-action="send"></button>') +
+                (shared ? '<button type="button" class="button button--navy try-button" data-action="retry">나도 테스트하기' + ICONS.arrow + '</button>' : '') +
                 '<div class="actions">' +
-                    '<button type="button" class="button button--light" data-action="save">' + ICONS.save + '결과 이미지 저장</button>' +
+                    '<button type="button" class="button ' + (shared ? 'button--light' : 'button--navy') + '" data-action="save">' + ICONS.save + '결과 이미지 저장</button>' +
                     '<button type="button" class="button button--light" data-action="share">' + ICONS.chat + '카톡으로 결과 공유</button>' +
                 '</div>' +
+                onePick(shared) +
                 '<footer class="footer">' + footerText() +
                     (shared ? '' : '<button type="button" class="retry-button" data-action="retry">테스트 다시하기' + lineIcon('refresh') + '</button>') +
                 '</footer>' +
             '</section>',
             '.id-card__title'
         );
-        if (!shared) {
-            updateSendButton();
-        }
-    }
-
-    // 하나 이상 골라야 버튼이 켜지고, 켜진 뒤에는 화면 아래에 따라다닙니다. (CSS .is-ready)
-    function updateSendButton() {
-        var button = app.querySelector('.send-button');
-        var count = current.picks.length;
-        button.disabled = count === 0;
-        button.classList.toggle('is-ready', count > 0);
-        button.innerHTML = count
-            ? '선택한 선물로 마음 전하기<span class="send-button__count">' + count + '</span>' + ICONS.arrow
-            : '선물을 1개 이상 골라주세요';
-    }
-
-    function handlePick(button) {
-        var id = button.getAttribute('data-gift');
-        var picked = current.picks.indexOf(id) === -1;
-        // 고른 순서와 상관없이 화면에 보이는 순서로 담습니다.
-        current.picks = current.gifts.map(function (gift) { return gift.id; }).filter(function (giftId) {
-            return giftId === id ? picked : current.picks.indexOf(giftId) !== -1;
-        });
-        var state = loadState();
-        if (state) {
-            state.picks = current.picks;
-            saveState(state);
-        }
-        button.setAttribute('aria-pressed', String(picked));
-        button.closest('.gift').classList.toggle('is-picked', picked);
-        updateSendButton();
     }
 
     function handleRetry() {
@@ -646,24 +700,14 @@
         });
     }
 
+    // 링크를 보내준 사람이 무엇을 골랐는지 알 수 있게 원픽도 함께 전합니다.
     function handleShare() {
+        var gift = findById(GIFTS, current.selectedGiftId);
         shareOrCopy(
-            '내 무의식 알고리즘은 "' + DATA.types[current.result.type].title + '"!',
+            '내 무의식 알고리즘은 "' + DATA.types[current.result.type].name + '"! ' + DATA.types[current.result.type].title +
+                (gift ? '\n취향 원픽: ' + gift.brand + ' ' + gift.name : ''),
             resultLink(),
             '결과 링크를 복사했어요. 카톡에 붙여넣어 주세요'
-        );
-    }
-
-    // 고른 선물 이름과, 고른 표시가 보이는 결과 링크를 링크를 보내준 사람에게 전합니다.
-    function handleSend() {
-        var names = current.picks.map(function (id) {
-            var gift = findById(current.gifts, id);
-            return '· ' + gift.brand + ' ' + gift.name;
-        });
-        shareOrCopy(
-            '이 선물에 마음이 머물렀어요\n' + names.join('\n'),
-            resultLink(current.picks),
-            '고른 선물을 복사했어요. 링크를 보내준 분께 붙여넣어 주세요'
         );
     }
 
@@ -682,34 +726,27 @@
         ctx.closePath();
     }
 
+    function wrapText(ctx, text, maxWidth) {
+        var lines = [];
+        var line = '';
+        text.split(' ').forEach(function (word) {
+            var next = line ? line + ' ' + word : word;
+            if (line && ctx.measureText(next).width > maxWidth) {
+                lines.push(line);
+                line = word;
+            } else {
+                line = next;
+            }
+        });
+        return lines.concat(line);
+    }
+
     function drawOrb(ctx, x, y, radius, rgb) {
         var orb = ctx.createRadialGradient(x, y, 0, x, y, radius);
         orb.addColorStop(0, 'rgba(' + rgb + ', 0.95)');
         orb.addColorStop(1, 'rgba(' + rgb + ', 0)');
         ctx.fillStyle = orb;
         ctx.fillRect(x - radius, y - radius, radius * 2, radius * 2);
-    }
-
-    function drawIcon(ctx, name, x, y, size, color) {
-        ctx.save();
-        ctx.translate(x, y - size / 2);
-        ctx.scale(size / 24, size / 24);
-        ctx.strokeStyle = color;
-        ctx.lineWidth = 1.8;
-        ctx.lineCap = 'round';
-        ctx.lineJoin = 'round';
-        ART.icons[name].forEach(function (path) { ctx.stroke(new Path2D(path)); });
-        ctx.restore();
-    }
-
-    // 아이콘과 글자를 한 덩어리로 centerX 에 가운데 맞춰 그립니다.
-    function drawIconText(ctx, icon, text, centerX, y, size, color) {
-        var gap = size * 0.35;
-        var start = centerX - (size + gap + ctx.measureText(text).width) / 2;
-        drawIcon(ctx, icon, start, y - 1, size, color);
-        ctx.textAlign = 'left';
-        ctx.fillStyle = color;
-        ctx.fillText(text, start + size + gap, y);
     }
 
     function loadImage(src) {
@@ -726,12 +763,23 @@
         var canvas = document.createElement('canvas');
         var ctx = canvas.getContext('2d');
         var width = 720;
-        var left = 76;
+        var left = 84;
         var inner = width - left * 2;
+        var center = width / 2;
 
-        var artHeight = inner * 120 / 430;
-        var cardBottom = 452;
-        var height = cardBottom + 84;
+        ctx.font = '500 25px ' + FONT;
+        var traits = type.traits.map(function (trait) { return wrapText(ctx, trait, inner); });
+        var lineCount = traits.reduce(function (acc, item) { return acc + item.length; }, 0);
+
+        var reelTop = 130;
+        var reelHeight = inner;
+        var typeTop = reelTop + reelHeight + 42;
+        var traitsTop = typeTop + 82;
+        var dividerTop = traitsTop + lineCount * 39 + (traits.length - 1) * 10 + 28;
+        var barTop = dividerTop + 34;
+        var chemiTop = barTop + 92;
+        var cardBottom = chemiTop + 92 + 64;
+        var height = cardBottom + 80;
 
         canvas.width = width * 2;
         canvas.height = height * 2;
@@ -746,47 +794,182 @@
         drawOrb(ctx, 90, 130, 380, '216, 220, 242');
         drawOrb(ctx, 640, height - 160, 400, '243, 223, 206');
 
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.5)';
-        roundedPath(ctx, 40, 40, width - 80, cardBottom - 40, 36);
-        ctx.fill();
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.95)';
-        ctx.lineWidth = 2;
+        var fill = function (x, y, w, h, r, color) {
+            ctx.fillStyle = color;
+            roundedPath(ctx, x, y, w, h, r);
+            ctx.fill();
+        };
+        var text = function (value, x, y, font, color, align, maxWidth) {
+            ctx.textAlign = align;
+            ctx.font = font + ' ' + FONT;
+            ctx.fillStyle = color;
+            ctx.fillText(value, x, y, maxWidth);
+        };
+        var dot = function (x, y, radius, color) {
+            ctx.beginPath();
+            ctx.arc(x, y, radius, 0, Math.PI * 2);
+            ctx.fillStyle = color;
+            ctx.fill();
+        };
+
+        // 유리 스마트폰: 측면 버튼 → 바깥 테두리 → 안쪽 화면
+        [[33, 206, 40], [33, 276, 76], [33, 368, 76], [width - 43, 296, 118]].forEach(function (key) {
+            var metal = ctx.createLinearGradient(key[0], 0, key[0] + 10, 0);
+            metal.addColorStop(0, '#A3A8C6');
+            metal.addColorStop(0.5, '#F3F3FA');
+            metal.addColorStop(1, '#B4B8D2');
+            fill(key[0], key[1], 10, key[2], 4, metal);
+        });
+        ctx.save();
+        ctx.shadowColor = 'rgba(62, 66, 112, 0.2)';
+        ctx.shadowBlur = 60;
+        ctx.shadowOffsetY = 32;
+        fill(40, 40, width - 80, cardBottom - 40, 76, '#F1F0F8');
+        ctx.restore();
+        var rim = ctx.createLinearGradient(40, 40, width - 40, cardBottom);
+        rim.addColorStop(0, '#FFFFFF');
+        rim.addColorStop(0.28, '#D9DAEA');
+        rim.addColorStop(0.5, '#FBFBFE');
+        rim.addColorStop(0.76, '#D3D3E5');
+        rim.addColorStop(1, '#FFFFFF');
+        fill(40, 40, width - 80, cardBottom - 40, 76, rim);
+        ctx.strokeStyle = 'rgba(140, 146, 184, 0.45)';
+        ctx.lineWidth = 1.5;
         ctx.stroke();
-        ctx.drawImage(art, left, 62, inner, artHeight);
+        var screen = ctx.createLinearGradient(54, 54, width - 54, cardBottom);
+        screen.addColorStop(0, '#F3F2FA');
+        screen.addColorStop(1, '#FBF6F1');
+        fill(54, 54, width - 108, cardBottom - 68, 63, screen);
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+        fill(center - 62, cardBottom - 36, 124, 7, 3.5, 'rgba(28, 33, 53, 0.2)');
 
-        ctx.textAlign = 'center';
-        ctx.font = '600 21px ' + FONT;
-        var chip = sharesText(result);
-        var chipWidth = Math.min(ctx.measureText(chip).width + 74, inner);
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.7)';
-        roundedPath(ctx, (width - chipWidth) / 2, 238, chipWidth, 46, 23);
-        ctx.fill();
-        drawIconText(ctx, 'sparkle', chip, width / 2, 262, 22, '#3E455E');
+        ctx.font = '600 20px ' + FONT;
+        var liveWidth = ctx.measureText(LIVE_TEXT).width + 62;
+        fill(center - liveWidth / 2, 74, liveWidth, 40, 20, 'rgba(255, 255, 255, 0.65)');
+        dot(center - liveWidth / 2 + 25, 94, 6, '#3DB57C');
+        text(LIVE_TEXT, center + 9, 95, '600 20px', '#3B4260', 'center');
 
-        ctx.textAlign = 'center';
-        ctx.font = '800 43px ' + FONT;
-        ctx.fillStyle = '#181C2E';
-        ctx.fillText(type.title, width / 2, 336, inner);
+        // 피드 그림. 화면의 object-fit: cover 처럼 가운데를 잘라 그립니다.
+        ctx.save();
+        roundedPath(ctx, left, reelTop, inner, reelHeight, 34);
+        ctx.clip();
+        ctx.fillStyle = '#E3E0EF';
+        ctx.fillRect(left, reelTop, inner, reelHeight);
+        if (art) {
+            var scale = Math.max(inner / art.naturalWidth, reelHeight / art.naturalHeight);
+            var cropWidth = inner / scale;
+            var cropHeight = reelHeight / scale;
+            ctx.drawImage(art, (art.naturalWidth - cropWidth) / 2, (art.naturalHeight - cropHeight) / 2, cropWidth, cropHeight, left, reelTop, inner, reelHeight);
+        }
+        // 흰 해시태그와 재생 줄이 밝은 그림에 묻히지 않게 아래 28%만 은은하게 어둡게 합니다.
+        var scrimTop = reelTop + reelHeight * 0.72;
+        var scrim = ctx.createLinearGradient(0, reelTop + reelHeight, 0, scrimTop);
+        scrim.addColorStop(0, 'rgba(24, 28, 46, 0.28)');
+        scrim.addColorStop(1, 'rgba(24, 28, 46, 0)');
+        ctx.fillStyle = scrim;
+        ctx.fillRect(left, scrimTop, inner, reelHeight * 0.28);
+        // CSS의 radial-gradient(at 92% 85%)와 같은 타원 모양 음영
+        var corner = ctx.createRadialGradient(0, 0, 0, 0, 0, 0.55);
+        corner.addColorStop(0, 'rgba(24, 28, 46, 0.22)');
+        corner.addColorStop(1, 'rgba(24, 28, 46, 0)');
+        ctx.translate(left + inner * 0.92, reelTop + reelHeight * 0.85);
+        ctx.scale(inner * 0.92 * Math.SQRT2, reelHeight * 0.85 * Math.SQRT2);
+        ctx.fillStyle = corner;
+        ctx.fillRect(-1, -1, 2, 2);
+        ctx.restore();
+        // 아이콘 [이름, 오른쪽 끝에서 중심까지, 아래 끝에서 중심까지, 크기]
+        [['heart', 40, 158, 36], ['bookmark', 40, 104, 36], ['wave', 88, 52, 32], ['note', 38, 52, 32]].forEach(function (item) {
+            var shape = new Path2D(ART.icons[item[0]].join(' '));
+            ctx.save();
+            ctx.shadowColor = 'rgba(24, 28, 46, 0.42)';
+            ctx.shadowBlur = 14;
+            ctx.shadowOffsetY = 4;
+            ctx.translate(left + inner - item[1] - item[3] / 2, reelTop + reelHeight - item[2] - item[3] / 2);
+            ctx.scale(item[3] / 24, item[3] / 24);
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.96)';
+            ctx.lineWidth = 1.75;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+            ctx.stroke(shape);
+            ctx.restore();
+        });
+        var lineTop = reelTop + reelHeight - 26;
+        fill(left + 28, lineTop, inner - 56, 2, 1, 'rgba(255, 255, 255, 0.55)');
+        fill(left + 28, lineTop, (inner - 56) * 0.62, 2, 1, '#FFFFFF');
+        dot(left + 28 + (inner - 56) * 0.62, lineTop + 1, 6, '#FFFFFF');
 
-        ctx.font = '500 24px ' + FONT;
-        ctx.fillStyle = '#5B6178';
-        ctx.fillText(type.tags.join('  '), width / 2, 398, inner);
+        ctx.save();
+        ctx.shadowColor = 'rgba(24, 28, 46, 0.35)';
+        ctx.shadowBlur = 14;   // 그림자는 캔버스 배율(2배)의 영향을 받지 않습니다.
+        ctx.shadowOffsetY = 4;
+        text('#' + type.name, left + 22, lineTop - 28, '500 22px', 'rgba(255, 255, 255, 0.96)', 'left', inner - 120);
+        ctx.restore();
 
-        ctx.textAlign = 'center';
-        ctx.font = '500 20px ' + FONT;
-        ctx.fillStyle = '#5B6178';
-        ctx.fillText('개취존중  |  ' + TEST_NAME, width / 2, cardBottom + 42);
+        text(TYPE_LABEL, center, typeTop, '500 23px', '#6D7185', 'center', inner);
+        text(type.title, center, typeTop + 42, '700 38px', '#181C2E', 'center', inner);
+
+        var y = traitsTop + 20;
+        traits.forEach(function (item) {
+            item.forEach(function (line) {
+                text(line, center, y, '500 25px', '#333B50', 'center');
+                y += 39;
+            });
+            y += 10;
+        });
+        fill(left, dividerTop, inner, 1.5, 0.5, 'rgba(33, 41, 61, 0.09)');
+
+        // 구성비: 제목 → 범례 → 바
+        text('무의식 알고리즘 구성비', left, barTop, '500 20px', '#73778A', 'left');
+        ctx.save();
+        roundedPath(ctx, left, barTop + 53, inner, 15, 7.5);
+        ctx.clip();
+        var offset = left;
+        type.shares.forEach(function (item, index) {
+            var part = inner * item.percent / 100;
+            var gap = index < type.shares.length - 1 ? 4 : 0;
+            fill(offset, barTop + 53, part - gap, 15, 4, SHARE_COLORS[index]);
+            offset += part;
+        });
+        ctx.restore();
+        // 범례는 화면의 space-between처럼 남는 폭을 항목 사이에 똑같이 나눕니다.
+        ctx.font = '500 21px ' + FONT;
+        var labels = type.shares.map(function (item) {
+            var value = item.label + ' ' + item.percent + '%';
+            return { value: value, width: ctx.measureText(value).width + 20 };
+        });
+        var labelsWidth = labels.reduce(function (acc, item) { return acc + item.width; }, 0);
+        var labelGap = (inner - labelsWidth) / (labels.length - 1);
+        var start = left;
+        labels.forEach(function (item, index) {
+            dot(start + 6, barTop + 31, 6, SHARE_COLORS[index]);
+            text(item.value, start + 20, barTop + 32, '500 21px', '#3E455E', 'left');
+            start += item.width + labelGap;
+        });
+
+        // 케미
+        fill(left, chemiTop, inner, 92, 26, 'rgba(255, 255, 255, 0.5)');
+        fill(center - 0.75, chemiTop + 20, 1.5, 52, 0.5, 'rgba(33, 41, 61, 0.12)');
+        [['🤝 환상의 케미', type.goodWith], ['⚡ 아쉬운 케미', type.badWith]].forEach(function (item, index) {
+            var x = left + inner * (index * 2 + 1) / 4;
+            text(item[0], x, chemiTop + 31, '500 20px', '#5B6178', 'center');
+            text(DATA.types[item[1]].name, x, chemiTop + 62, '700 23px', '#181C2E', 'center', inner / 2 - 24);
+        });
+
+        text('개취존중  |  ' + TEST_NAME, center, cardBottom + 40, '500 20px', '#5B6178', 'center');
         return canvas;
     }
 
     function createCardBlob(result) {
         var type = DATA.types[result.type];
-        var text = type.title + type.tags.join('') + sharesText(result) + TEST_NAME + '개취존중';
+        // 화면에 있는 글자는 이미 받아 둔 글꼴로 그립니다.
+        var text = app.querySelector('.id-card').textContent + TEST_NAME + '개취존중';
         // 글꼴을 받지 못해도 기본 글꼴로 이미지를 만듭니다.
-        var fonts = document.fonts ? Promise.all(['500', '600', '800'].map(function (weight) {
+        var fonts = document.fonts ? Promise.all(['500', '600', '700', '800'].map(function (weight) {
             return document.fonts.load(weight + ' 20px "Pretendard Variable"', text);
         })).catch(function () {}) : Promise.resolve();
-        return Promise.all([loadImage(ART.types[result.type]), fonts]).then(function (loaded) {
+        return Promise.all([loadImage(type.image).catch(function () { return null; }), fonts]).then(function (loaded) {
             var canvas = drawCard(result, loaded[0]);
             return new Promise(function (resolve, reject) {
                 canvas.toBlob(function (blob) {
@@ -819,7 +1002,7 @@
             var url = URL.createObjectURL(blob);
             var link = document.createElement('a');
             link.href = url;
-            link.download = 'gaechwi-type-' + current.result.type.toLowerCase() + '.png';
+            link.download = 'gaechwi-type-' + current.result.type + '.png';
             document.body.appendChild(link);
             link.click();
             link.remove();
@@ -857,26 +1040,33 @@
             return;
         }
 
-        if (here.path === '/result') {
-            var shared = readSharedResult(here.params);
+        if (here.path === '/pick' || here.path === '/result') {
+            var shared = here.path === '/result' && readSharedResult(here.params);
             if (shared) {
                 current = shared;
                 renderResult(true);
                 return;
             }
-            if (state && answeredCount(state) === TOTAL) {
-                var result = scoreAnswers(state.answers);
-                var gifts = pickGifts(result, readConfig(here.params));
-                current = {
-                    answers: state.answers,
-                    result: result,
-                    gifts: gifts,
-                    picks: (state.picks || []).filter(function (id) { return findById(gifts, id); })
-                };
-                renderResult(false);
+            if (!state || answeredCount(state) !== TOTAL) {
+                go('/', true);
                 return;
             }
-            go('/', true);
+            var result = scoreAnswers(state.answers);
+            var gifts = pickGifts(result, readConfig(here.params));
+            current = {
+                answers: state.answers,
+                result: result,
+                gifts: gifts,
+                selectedGiftId: findById(gifts, state.selectedGiftId) ? state.selectedGiftId : ''
+            };
+            if (here.path === '/pick') {
+                renderPick();
+            } else if (current.selectedGiftId) {
+                renderResult(false);
+            } else {
+                // 선물을 골라야 결과를 볼 수 있습니다.
+                go('/pick', true);
+            }
             return;
         }
 
@@ -890,9 +1080,13 @@
         if (!button) {
             return;
         }
+        var state = loadState();
         switch (button.getAttribute('data-action')) {
             case 'start':
-                saveState(newState());
+                // 답변과 고른 선물은 '테스트 다시하기'에서만 지웁니다.
+                if (!state) {
+                    saveState(newState());
+                }
                 go('/q1');
                 break;
             case 'answer':
@@ -909,8 +1103,14 @@
             case 'pick':
                 handlePick(button);
                 break;
-            case 'send':
-                handleSend();
+            case 'confirm':
+                handleConfirm();
+                break;
+            case 'back-to-test':
+                go('/q' + TOTAL);
+                break;
+            case 'repick':
+                go('/pick');
                 break;
             case 'save':
                 handleSave();
@@ -923,9 +1123,9 @@
         }
     });
 
-    // 상품 사진을 불러오지 못하면 깨진 그림 대신 빈 유리판을 보여줍니다. (error는 버블링되지 않아 캡처로 듣습니다.)
+    // 사진을 불러오지 못하면 깨진 그림 대신 빈 유리판을 보여줍니다. (error는 버블링되지 않아 캡처로 듣습니다.)
     app.addEventListener('error', function (event) {
-        if (event.target.matches('.gift__image')) {
+        if (event.target.matches('.gift__image, .reel__image')) {
             event.target.classList.add('is-broken');
         }
     }, true);

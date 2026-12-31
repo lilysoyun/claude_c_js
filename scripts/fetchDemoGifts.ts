@@ -14,7 +14,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { chromium, type BrowserContext } from 'playwright';
 
-type GiftType = 'MOOD' | 'HEAL' | 'DETAIL' | 'SMART';
+type GiftType = 'food' | 'bar' | 'scent' | 'beauty' | 'mood' | 'fashion' | 'desk' | 'sleep' | 'wellness' | 'voucher';
 
 interface Source {
     id: string;
@@ -40,33 +40,73 @@ const OUTPUT = new URL('../js/gaechwi_test_gifts.js', import.meta.url);
 const BASE_DATA = new URL('../js/gaechwi_data.js', import.meta.url);
 const DELAY_MS = 1000;   // 같은 쇼핑몰에 연속으로 접속할 때의 간격
 
+const JAIME = 'https://jaimeblanc.com/product/detail.html?product_no=';
+const MOOAS = 'https://www.mooas.co.kr/product/detail.html?product_no=';
+const DECOVIEW = 'https://decoview.co.kr/product/detail.html?product_no=';
+const OA = 'https://oa-mall.co.kr/product/detail.html?product_no=';
+const ELAGO = 'https://www.elago.co.kr/product/detail.html?product_no=';
+const VITAMIN = 'https://vitaminvillage.co.kr/product/detail.html?product_no=';
 const GRANHAND = 'https://granhand.com/product/detail.html?product_no=';
-const OIMU = 'https://oimu-seoul.com/product/detail.html?product_no=';
 const FRITZ = 'https://fritz.co.kr/product/detail.html?product_no=';
 const MAGPIE = 'https://magpie-and-tiger.com/product/detail.html?product_no=';
 const OROM = 'https://orom.co.kr/product/detail.html?product_no=';
 const FENNEC = 'https://www.fennec.co.kr/product/detail.html?product_no=';
+const OIMU = 'https://oimu-seoul.com/product/detail.html?product_no=';
+const HETRAS = 'https://hetras.co.kr/product/detail.html?product_no=';
+const KUNDAL = 'https://kundal.co.kr/product/detail.html?product_no=';
+const ITHINKSO = 'https://www.ithinkso.co.kr/product/detail.html?product_no=';
 
+// 상품을 바꿀 때는 새 id를 붙입니다. 이미 공유된 결과 링크에 다른 상품이 보이지 않게 하기 위해서입니다.
 const SOURCES: Source[] = [
-    { id: 'mood-1', type: 'MOOD', brand: '그랑핸드', productUrl: GRANHAND + '732', moods: ['cozy', 'pure'], occasions: ['birthday', 'housewarming', 'anniversary'] },
-    { id: 'mood-2', type: 'MOOD', brand: '그랑핸드', productUrl: GRANHAND + '720', moods: ['modern', 'pure'], occasions: ['housewarming', 'anniversary'] },
-    { id: 'mood-3', type: 'MOOD', brand: '그랑핸드', productUrl: GRANHAND + '746', moods: ['cozy', 'lovely'], occasions: ['thanks', 'just'] },
-    { id: 'mood-4', type: 'MOOD', brand: '오이뮤', productUrl: OIMU + '38', moods: ['cozy', 'pure'], occasions: ['thanks', 'cheer', 'just'] },
+    { id: 'heal-1', type: 'food', brand: '프릳츠', productUrl: FRITZ + '1790', moods: ['cozy', 'lovely'], occasions: ['thanks', 'birthday', 'cheer'] },
+    { id: 'food-1', type: 'food', brand: '프릳츠', productUrl: FRITZ + '1204', moods: ['cozy', 'modern'], occasions: ['birthday', 'housewarming', 'thanks'] },
+    { id: 'food-2', type: 'food', brand: '맥파이앤타이거', productUrl: MAGPIE + '422', moods: ['cozy', 'pure'], occasions: ['birthday', 'thanks', 'anniversary'] },
+    { id: 'food-3', type: 'food', brand: '짐블랑', productUrl: JAIME + '12750', moods: ['lovely', 'pure'], occasions: ['housewarming', 'just'] },
 
-    { id: 'heal-1', type: 'HEAL', brand: '프릳츠', productUrl: FRITZ + '1790', moods: ['cozy', 'lovely'], occasions: ['thanks', 'birthday', 'cheer'] },
-    { id: 'heal-2', type: 'HEAL', brand: '맥파이앤타이거', productUrl: MAGPIE + '414', moods: ['cozy', 'pure'], occasions: ['thanks', 'cheer', 'just'] },
-    { id: 'heal-3', type: 'HEAL', brand: '헤이온', productUrl: GRANHAND + '780', moods: ['pure', 'cozy'], occasions: ['housewarming', 'thanks'] },
-    { id: 'heal-4', type: 'HEAL', brand: '그랑핸드', productUrl: GRANHAND + '749', moods: ['lovely', 'pure'], occasions: ['birthday', 'cheer', 'just'] },
+    { id: 'bar-1', type: 'bar', brand: '프릳츠', productUrl: FRITZ + '1624', moods: ['modern', 'pure'], occasions: ['just', 'cheer'] },
+    { id: 'bar-2', type: 'bar', brand: '프릳츠', productUrl: FRITZ + '1236', moods: ['pure', 'lovely'], occasions: ['housewarming', 'just'] },
+    { id: 'bar-3', type: 'bar', brand: '프릳츠', productUrl: FRITZ + '1001', moods: ['modern', 'cozy'], occasions: ['birthday', 'thanks'] },
+    { id: 'bar-4', type: 'bar', brand: '짐블랑', productUrl: JAIME + '12150', moods: ['cozy', 'modern'], occasions: ['housewarming', 'anniversary'] },
 
-    { id: 'detail-1', type: 'DETAIL', brand: '오롬', productUrl: OROM + '3043', moods: ['modern', 'cozy'], occasions: ['cheer', 'birthday'] },
-    { id: 'detail-2', type: 'DETAIL', brand: '오롬', productUrl: OROM + '3040', moods: ['modern', 'cozy'], occasions: ['housewarming', 'cheer'] },
-    { id: 'detail-3', type: 'DETAIL', brand: '오롬', productUrl: OROM + '3091', moods: ['cozy'], occasions: ['birthday', 'anniversary', 'thanks'] },
-    { id: 'detail-4', type: 'DETAIL', brand: '오이뮤', productUrl: OIMU + '555', moods: ['lovely', 'pure'], occasions: ['just', 'cheer'] },
+    { id: 'mood-7', type: 'scent', brand: '그랑핸드', productUrl: GRANHAND + '760', moods: ['pure', 'cozy'], occasions: ['thanks', 'cheer', 'just'] },
+    { id: 'heal-5', type: 'scent', brand: '그랑핸드', productUrl: GRANHAND + '736', moods: ['cozy', 'lovely'], occasions: ['birthday', 'anniversary', 'thanks'] },
+    { id: 'mood-2', type: 'scent', brand: '그랑핸드', productUrl: GRANHAND + '720', moods: ['modern', 'pure'], occasions: ['housewarming', 'anniversary'] },
+    { id: 'mood-3', type: 'scent', brand: '그랑핸드', productUrl: GRANHAND + '746', moods: ['cozy', 'lovely'], occasions: ['thanks', 'just'] },
 
-    { id: 'smart-1', type: 'SMART', brand: '프릳츠', productUrl: FRITZ + '1415', moods: ['modern', 'pure'], occasions: ['cheer', 'birthday'] },
-    { id: 'smart-2', type: 'SMART', brand: '페넥', productUrl: FENNEC + '8103', moods: ['modern', 'lovely'], occasions: ['birthday', 'anniversary'] },
-    { id: 'smart-3', type: 'SMART', brand: '맥파이앤타이거', productUrl: MAGPIE + '297', moods: ['pure', 'modern'], occasions: ['cheer', 'just'] },
-    { id: 'smart-4', type: 'SMART', brand: '오롬', productUrl: OROM + '3433', moods: ['modern', 'cozy'], occasions: ['thanks', 'birthday'] }
+    { id: 'heal-4', type: 'beauty', brand: '그랑핸드', productUrl: GRANHAND + '749', moods: ['lovely', 'pure'], occasions: ['birthday', 'cheer', 'just'] },
+    { id: 'beauty-1', type: 'beauty', brand: '무아스', productUrl: MOOAS + '899', moods: ['modern', 'pure'], occasions: ['birthday', 'just'] },
+    { id: 'beauty-2', type: 'beauty', brand: '헤트라스', productUrl: HETRAS + '275', moods: ['lovely', 'pure'], occasions: ['thanks', 'birthday'] },
+    { id: 'beauty-3', type: 'beauty', brand: '쿤달', productUrl: KUNDAL + '5426', moods: ['pure', 'modern'], occasions: ['just', 'cheer'] },
+
+    { id: 'mood-5', type: 'mood', brand: '짐블랑', productUrl: JAIME + '13245', moods: ['modern', 'pure'], occasions: ['housewarming', 'anniversary'] },
+    { id: 'mood-6', type: 'mood', brand: '무아스', productUrl: MOOAS + '860', moods: ['cozy', 'modern'], occasions: ['birthday', 'housewarming'] },
+    { id: 'mood-8', type: 'mood', brand: '데코뷰', productUrl: DECOVIEW + '20096', moods: ['cozy', 'pure'], occasions: ['housewarming', 'just'] },
+    { id: 'mood-9', type: 'mood', brand: '무아스', productUrl: MOOAS + '865', moods: ['cozy', 'lovely'], occasions: ['housewarming', 'cheer'] },
+
+    { id: 'smart-2', type: 'fashion', brand: '페넥', productUrl: FENNEC + '8103', moods: ['modern', 'lovely'], occasions: ['birthday', 'anniversary'] },
+    { id: 'fashion-1', type: 'fashion', brand: '페넥', productUrl: FENNEC + '5546', moods: ['modern', 'lovely'], occasions: ['birthday', 'just'] },
+    { id: 'detail-7', type: 'fashion', brand: '오롬', productUrl: OROM + '3952', moods: ['modern', 'lovely'], occasions: ['birthday', 'anniversary', 'thanks'] },
+    { id: 'fashion-2', type: 'fashion', brand: '아이띵소', productUrl: ITHINKSO + '631', moods: ['modern', 'pure'], occasions: ['birthday', 'cheer'] },
+
+    { id: 'detail-5', type: 'desk', brand: '엘라고', productUrl: ELAGO + '5699', moods: ['modern', 'pure'], occasions: ['birthday', 'cheer'] },
+    { id: 'detail-6', type: 'desk', brand: '엘라고', productUrl: ELAGO + '5228', moods: ['modern', 'cozy'], occasions: ['cheer', 'housewarming'] },
+    { id: 'detail-8', type: 'desk', brand: '오아', productUrl: OA + '1165', moods: ['modern', 'pure'], occasions: ['housewarming', 'just'] },
+    { id: 'detail-4', type: 'desk', brand: '오이뮤', productUrl: OIMU + '555', moods: ['lovely', 'pure'], occasions: ['just', 'cheer'] },
+
+    { id: 'heal-6', type: 'sleep', brand: '오아', productUrl: OA + '262', moods: ['cozy', 'modern'], occasions: ['cheer', 'birthday'] },
+    { id: 'heal-3', type: 'sleep', brand: '헤이온', productUrl: GRANHAND + '780', moods: ['pure', 'cozy'], occasions: ['housewarming', 'thanks'] },
+    { id: 'heal-2', type: 'sleep', brand: '맥파이앤타이거', productUrl: MAGPIE + '414', moods: ['cozy', 'pure'], occasions: ['thanks', 'cheer', 'just'] },
+    { id: 'sleep-1', type: 'sleep', brand: '무아스', productUrl: MOOAS + '1003', moods: ['cozy', 'lovely'], occasions: ['birthday', 'cheer'] },
+
+    { id: 'smart-5', type: 'wellness', brand: '비타민마을', productUrl: VITAMIN + '3295', moods: ['pure', 'lovely'], occasions: ['thanks', 'cheer', 'just'] },
+    { id: 'wellness-1', type: 'wellness', brand: '오아', productUrl: OA + '1023', moods: ['modern', 'pure'], occasions: ['birthday', 'thanks'] },
+    { id: 'wellness-2', type: 'wellness', brand: '오아', productUrl: OA + '1748', moods: ['modern', 'cozy'], occasions: ['cheer', 'birthday'] },
+    { id: 'smart-3', type: 'wellness', brand: '맥파이앤타이거', productUrl: MAGPIE + '297', moods: ['pure', 'modern'], occasions: ['cheer', 'just'] },
+
+    { id: 'smart-1', type: 'voucher', brand: '프릳츠', productUrl: FRITZ + '1415', moods: ['modern', 'pure'], occasions: ['cheer', 'birthday'] },
+    { id: 'smart-6', type: 'voucher', brand: '무아스', productUrl: MOOAS + '918', moods: ['modern', 'pure'], occasions: ['birthday', 'housewarming'] },
+    { id: 'smart-4', type: 'voucher', brand: '오롬', productUrl: OROM + '3433', moods: ['modern', 'cozy'], occasions: ['thanks', 'birthday'] },
+    { id: 'voucher-1', type: 'voucher', brand: '무아스', productUrl: MOOAS + '999', moods: ['modern', 'pure'], occasions: ['birthday', 'cheer'] }
 ];
 
 function wait(ms: number): Promise<void> {
@@ -117,7 +157,8 @@ function cleanName(title: string, brand: string): string {
         .replace(/^No\.\d+\s*/, '')
         .replace(new RegExp('^' + brand + '\\s+'), '')
         .replace(/\s*\([^)]*\)\s*$/, '')
-        .replace(/\s+_\s+/g, ' ')
+        .replace(/\s*현 재고.*$/, '')
+        .replace(/\s+[-_]\s*/g, ' ')
         .replace(/\s+/g, ' ')
         .trim();
 }
