@@ -1,0 +1,11 @@
+{
+    "name": "c-js",
+    "private": true,
+    "scripts": {
+        "fetch-gifts": "node scripts/fetchDemoGifts.ts"
+    },
+    "devDependencies": {
+        "playwright": "^1.66.1"
+    },
+    "type": "module"
+}

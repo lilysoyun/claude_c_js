@@ -113,6 +113,11 @@
         return window.location.href.split(/[?#]/)[0];
     }
 
+    // 받는 분이 진행하는 테스트 페이지 주소. 이전에 보낸 #/test 링크는 이 파일에서 그대로 열립니다.
+    function recipientUrl(config, testId) {
+        return new URL('gaechwi_test.html', baseUrl()).href + '#/?' + linkQuery(config, testId, false);
+    }
+
     /* ---------- 주소(해시) 라우팅 ---------- */
 
     function parseRoute() {
@@ -420,7 +425,7 @@
         if (!config || !isValidTestId(testId)) {
             return renderBrokenLink();
         }
-        shareLink = baseUrl() + '#/test?' + linkQuery(config, testId, false);
+        shareLink = recipientUrl(config, testId);
 
         var confetti = celebratedId === testId ? '' : paperConfetti();
         celebratedId = testId;
@@ -450,7 +455,7 @@
                     '<button type="button" class="button button--soft" data-action="copy-link">링크만 복사하기</button>' +
                 '</div>' +
                 '<div class="sub-links">' +
-                    '<a class="text-link" href="#/test?' + esc(linkQuery(config, testId, true)) + '">링크 미리보기' + ICONS.arrow + '</a>' +
+                    '<a class="text-link" href="' + esc(shareLink) + '">링크 미리보기' + ICONS.arrow + '</a>' +
                     '<a class="text-link" href="#/create">다른 친구 링크 만들기' + ICONS.arrow + '</a>' +
                 '</div>' +
             '</section>',
