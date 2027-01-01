@@ -3,5 +3,11 @@
     "framework": null,
     "installCommand": "",
     "buildCommand": "node gaechwi/scripts/build.mjs",
-    "outputDirectory": "gaechwi/dist"
+    "outputDirectory": "gaechwi/dist",
+    "redirects": [
+        { "source": "/gaechwi_test.html", "destination": "/test", "permanent": false }
+    ],
+    "rewrites": [
+        { "source": "/test", "destination": "/gaechwi_test.html" }
+    ]
 }

@@ -19,9 +19,17 @@ mkdirSync(dist);
 ['css', 'js', 'images'].forEach((name) => {
     cpSync(join(root, name), join(dist, name), {
         recursive: true,
-        filter: (source) => !/[\\/](icon|favicon2)\.png$/.test(source)   // 쓰지 않는 큰 원본은 뺍니다.
+        filter: (source) => !/[\\/](icon|favicon2|favicon3)\.png$/.test(source)   // 쓰지 않는 큰 원본은 뺍니다.
     });
 });
+
+// 배포된 사이트에서는 테스트 주소를 /test 로 만듭니다. (PC에서 열 때는 파일 이름을 그대로 씁니다. 연결은 vercel.json)
+const linkScript = join(dist, 'js', 'gaechwi.js');
+const linkCode = readFileSync(linkScript, 'utf8');
+if (!linkCode.includes("new URL('gaechwi_test.html'")) {
+    throw new Error('js/gaechwi.js 에서 테스트 주소를 만드는 부분을 찾지 못했습니다.');
+}
+writeFileSync(linkScript, linkCode.replace("new URL('gaechwi_test.html'", "new URL('test'"));
 
 const missing = [];
 ['gaechwi.html', 'gaechwi_test.html'].forEach((name) => {
