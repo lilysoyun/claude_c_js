@@ -1,6 +1,6 @@
 /*
  * 내 무의식 알고리즘 해독기 · 라인 아이콘
- * 유형별 결과 그림은 public/images/results/ 에 있습니다.
+ * 유형별 결과 그림은 images/results/ 에 있습니다.
  */
 (function () {
     'use strict';

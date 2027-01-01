@@ -1294,6 +1294,13 @@ button {
 
 /* ---------- 접근성: 움직임 감소 설정 존중 ---------- */
 
+/* 작은 화면에서도 랜딩 제목을 두 줄로 유지합니다. */
+@media (max-width: 339px) {
+    .view--landing .title {
+        font-size: 27px;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     .confetti {
         display: none;

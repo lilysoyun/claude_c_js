@@ -293,7 +293,7 @@
                 '<h1 class="page-title">' + esc(title) + '</h1>' +
                 '<p class="lead">' + esc(message) + '</p>' +
                 '<a class="button" href="#/">처음으로 가기</a>' +
-                '<a class="text-link" href="#/create">새 테스트 링크 만들기</a>' +
+                '<a class="text-link" href="#/create">취향 선물 링크 만들기</a>' +
             '</section>',
             '.page-title'
         );
@@ -309,12 +309,12 @@
         setView(
             '<section class="view view--landing">' +
                 siteHeader() +
-                '<img class="hero__image" src="assets/gaechwi/hero_photo.png" width="684" height="684" alt="은빛 트레이, 푸른 초승달 오브제, 나무 구슬, 테라코타 접시, 아이보리 리본이 햇살 아래 놓인 사진">' +
+                '<img class="hero__image" src="images/hero_photo.png" width="684" height="684" alt="은빛 트레이, 푸른 초승달 오브제, 나무 구슬, 테라코타 접시, 아이보리 리본이 햇살 아래 놓인 사진">' +
                 '<p class="eyebrow">A GIFT, AS YOU ARE.</p>' +
-                '<h1 class="title">취향은 달라도,<br>마음은 닿도록.</h1>' +
-                '<p class="lead">단 아홉 가지 질문으로 발견하는 그 사람의 취향.<br>고르는 마음까지 담아, 선물을 큐레이션 해드려요.</p>' +
+                '<h1 class="title">선물 뭐 사줄지 고민될 때,<br>링크 하나로 알아보세요</h1>' +
+                '<p class="lead">심리테스트 링크를 보내면, 취향에 꼭 맞는 선물을 찾아드려요</p>' +
                 '<div class="landing-actions">' +
-                    '<a class="button button--arrow" href="#/create">개취존중 테스트 링크 만들기' + ICONS.arrow + '</a>' +
+                    '<a class="button button--arrow" href="#/create">취향 선물 링크 만들기' + ICONS.arrow + '</a>' +
                 '</div>' +
             '</section>',
             '.title'
@@ -345,7 +345,7 @@
                 '<form class="create-form" novalidate>' +
                     FIELDS.map(simpleRadioGroup).join('') +
                     '<p class="form-hint" aria-live="polite"></p>' +
-                    '<button type="submit" class="button button--arrow" disabled>개취존중 테스트 링크 만들기' + ICONS.arrow + '</button>' +
+                    '<button type="submit" class="button button--arrow" disabled>취향 선물 링크 만들기' + ICONS.arrow + '</button>' +
                 '</form>' +
             '</section>',
             '.page-title'
@@ -438,7 +438,7 @@
                 '<p class="lead">아래 링크를 받는 분께 편하게 보내주세요<br>아홉 가지 질문에 답하면 취향에 맞는 선물을 추천해 드려요</p>' +
                 '<div class="ticket">' +
                     '<div class="ticket__top">' +
-                        '<img class="ticket__image" src="assets/gaechwi/gift_box.jpg" width="1080" height="720" alt="노끈과 나뭇잎으로 장식한 크림색 선물 상자">' +
+                        '<img class="ticket__image" src="images/gift_box.jpg" width="1080" height="720" alt="노끈과 나뭇잎으로 장식한 크림색 선물 상자">' +
                         '<p class="ticket__caption" lang="en">A SOFT WAY TO SAY I KNOW YOU</p>' +
                         '<dl class="ticket__chips">' +
                             '<div class="ticket__chip"><dt>받는 분 :</dt><dd>' + esc(config.gender.label) + '</dd></div>' +
@@ -526,7 +526,7 @@
             copyInstead();
             return;
         }
-        navigator.share({ title: '개취존중', text: SHARE_TEXT, url: shareLink }).catch(function (error) {
+        navigator.share({ title: '내 무의식 알고리즘 해독기', text: SHARE_TEXT, url: shareLink }).catch(function (error) {
             // 사용자가 공유를 취소한 경우는 무시합니다.
             if (error.name !== 'AbortError') {
                 copyInstead();

@@ -64,6 +64,7 @@ a {
 }
 
 h1:focus,
+h2:focus,
 p:focus,
 div:focus {
     outline: none;
@@ -713,6 +714,7 @@ a:focus-visible {
 }
 
 .option__label {
+    text-wrap: balance;
     font-weight: 600;
     line-height: 1.45;
     letter-spacing: -0.02em;
@@ -752,14 +754,14 @@ a:focus-visible {
     margin-left: -7px;
 }
 
-.swatch--lovely i { background: #F4978E; }
-.swatch--lovely i + i { background: #F8E192; }
+.swatch--lovely i { background: #F9C9D6; }
+.swatch--lovely i + i { background: #F8E6A0; }
 .swatch--modern i { background: #343A40; }
 .swatch--modern i + i { background: #C5CBD3; }
-.swatch--cozy i { background: #9C7A54; }
-.swatch--cozy i + i { background: #E6D5B8; }
-.swatch--pure i { background: #CFE2F3; }
-.swatch--pure i + i { background: #F8FAFC; }
+.swatch--cozy i { background: #E6D5B8; }
+.swatch--cozy i + i { background: #9C7A54; }
+.swatch--pure i { background: #FCFDFF; }
+.swatch--pure i + i { background: #C6E6E6; }
 
 .prev-button {
     display: flex;
@@ -791,15 +793,18 @@ a:focus-visible {
     gap: 24px;
     overflow: hidden;
     padding: 58px 20px 50px;
+    border: 1px solid rgba(255, 255, 255, 0.6);
     border-radius: 28px;
     text-align: center;
 }
 
-.loading__prism {
+/* 흰 빛줄기가 카드를 한 번 천천히 지나갑니다. 움직임을 줄인 환경에서는 카드 밖에 머뭅니다. */
+.loading__shimmer {
     position: absolute;
-    inset: 0 -60%;
-    background: linear-gradient(110deg, transparent 32%, rgba(246, 201, 192, 0.5) 41%, rgba(245, 235, 198, 0.5) 47%, rgba(191, 224, 228, 0.5) 53%, rgba(189, 182, 236, 0.5) 59%, transparent 68%);
-    animation: prism 900ms ease-in-out;
+    inset: 0;
+    background: linear-gradient(120deg, transparent 20%, rgba(255, 255, 255, 0.55) 50%, transparent 80%);
+    transform: translateX(-100%);
+    animation: shimmer 2400ms ease-in-out;
 }
 
 .loading .wave,
@@ -820,11 +825,6 @@ a:focus-visible {
     color: var(--ink);
     font-size: 17px;
     font-weight: 700;
-}
-
-@keyframes prism {
-    from { transform: translateX(-45%); }
-    to { transform: translateX(45%); }
 }
 
 @keyframes wave {
@@ -854,7 +854,7 @@ a:focus-visible {
     align-items: center;
     gap: 2px;
     min-height: 44px;
-    margin: -12px -8px -12px 0;
+    margin: -12px 0 -12px -8px;
     padding: 0 8px;
     background: none;
     color: var(--muted);
@@ -884,14 +884,6 @@ a:focus-visible {
     letter-spacing: -0.02em;
 }
 
-.decode__dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: #8F8BC4;
-    animation: pulse 1.6s ease-in-out infinite;
-}
-
 .decode__bar {
     height: 3px;
     margin: 9px 6px 0;
@@ -918,10 +910,7 @@ a:focus-visible {
     animation: shimmer 2s ease-in-out infinite;
 }
 
-@keyframes pulse {
-    50% { opacity: 0.35; }
-}
-
+/* 로딩 카드와 99% 게이지가 함께 씁니다. 시작 위치는 각 요소의 transform 입니다. */
 @keyframes shimmer {
     to { transform: translateX(100%); }
 }
@@ -998,6 +987,25 @@ a:focus-visible {
 .gift__image.is-broken,
 .reel__image.is-broken {
     visibility: hidden;
+}
+
+/* 사진을 불러오지 못했을 때만 보이는 선물 아이콘 */
+.gift__placeholder {
+    position: absolute;
+    inset: 0;
+    display: none;
+    place-items: center;
+    background: linear-gradient(135deg, #ECEAF6, #F7EFE6);
+    color: #9A9DBB;
+}
+
+.gift__image.is-broken + .gift__placeholder {
+    display: grid;
+}
+
+.gift__placeholder .icon {
+    width: 40px;
+    height: 40px;
 }
 
 .gift__heart {
@@ -1085,6 +1093,39 @@ a:focus-visible {
 .view--result .footer {
     margin-top: auto;
     padding-top: 18px;
+}
+
+/* 결과에 처음 도착했을 때만(.is-revealing) 라벨 → 제목 → 그림 → 설명과 나머지 순서로 0.12초씩 늦게 떠오릅니다. */
+.is-revealing :is(.id-card__live, .id-card__type, .id-card__title, .reel, .id-card__descs, .ratio, .chemi),
+.is-revealing .phone ~ * {
+    animation: reveal 550ms ease-out backwards;
+}
+
+/* 제목과 그림은 흐린 상태에서 초점이 잡힙니다. */
+.is-revealing :is(.id-card__title, .reel) {
+    animation-name: reveal-focus;
+}
+
+.is-revealing .id-card__title {
+    animation-delay: 120ms;
+}
+
+.is-revealing .reel {
+    animation-delay: 240ms;
+}
+
+.is-revealing :is(.id-card__descs, .ratio, .chemi),
+.is-revealing .phone ~ * {
+    animation-delay: 360ms;
+}
+
+@keyframes reveal {
+    from { opacity: 0; transform: translateY(12px); }
+}
+
+@keyframes reveal-focus {
+    from { opacity: 0; transform: translateY(12px); filter: blur(8px); }
+    to { filter: blur(0); }
 }
 
 .result-header {
@@ -1335,21 +1376,37 @@ a:focus-visible {
 }
 
 .id-card__title {
-    margin-top: 2px;
-    color: var(--ink);
-    font-size: 22px;
+    margin: 4px -7px 12px;   /* 긴 제목이 한 줄에 들어가도록 좌우 여백을 조금 씁니다. */
+    color: #181C2E;
+    font-size: 24px;
     font-weight: 700;
     line-height: 1.4;
-    letter-spacing: -0.035em;
+    letter-spacing: -0.025em;
+    text-align: center;
 }
 
-.id-card__traits {
-    display: grid;
-    gap: 5px;
-    margin-top: 9px;
-    color: #333B50;
-    font-size: 13.5px;
-    line-height: 1.55;
+/* 설명 세 줄: 제목보다 작고 은은한 유리 캡슐 */
+.id-card__descs {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+}
+
+.id-card__desc {
+    max-width: 100%;
+    padding: 6px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.28);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    box-shadow: 0 1px 2px rgba(255, 255, 255, 0.2);
+    color: #52596E;
+    font-size: 12.5px;
+    font-weight: 500;
+    line-height: 1.5;
     letter-spacing: -0.025em;
     text-align: center;
     text-wrap: balance;
@@ -1473,6 +1530,49 @@ a:focus-visible {
     background: rgba(33, 41, 61, 0.24);
 }
 
+/* 대가성 고지와 판매처 링크 (고지가 버튼 바로 위) */
+.shop-link .button {
+    height: 48px;
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.shop-link__notice {
+    margin: 2px 0 8px;
+    color: #5B6178;
+    font-size: 12px;
+    line-height: 1.5;
+    letter-spacing: -0.02em;
+    text-align: center;
+    word-break: keep-all;
+}
+
+/* 결과 아래에서 선물 링크 만들기로 이어지는 배너 */
+.make-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 12px;
+    padding: 14px 18px;
+    border-radius: 18px;
+    color: #4A5169;
+    font-size: 13.5px;
+    line-height: 1.5;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+}
+
+.make-link strong {
+    color: var(--ink);
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.make-link .icon {
+    flex: none;
+}
+
 .try-button {
     margin-top: 16px;
 }
@@ -1591,7 +1691,19 @@ a:focus-visible {
     }
 }
 
+/* 긴 유형 제목도 360~389px 화면에서 한 줄에 들어가게 단계별로 줄입니다. */
+@media (max-width: 389px) {
+    .id-card__title {
+        font-size: 22px;
+    }
+}
+
 @media (max-width: 374px) {
+    .id-card__title {
+        font-size: 20px;
+        text-wrap: balance;
+    }
+
     .actions .button {
         gap: 4px;
         font-size: 13px;

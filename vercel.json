@@ -1,0 +1,7 @@
+{
+    "$schema": "https://openapi.vercel.sh/vercel.json",
+    "framework": null,
+    "installCommand": "",
+    "buildCommand": "node gaechwi/scripts/build.mjs",
+    "outputDirectory": "gaechwi/dist"
+}

@@ -4,7 +4,7 @@
 
     var DATA = window.GAECHWI_TEST_DATA;
     var BASE = window.GAECHWI_DATA;          // 조건(예산·성별·순간)
-    var GIFTS = window.GAECHWI_DEMO_GIFTS;
+    var SHOP = window.GAECHWI_PRODUCTS;      // 추천 상품과 추천 함수
     var ART = window.GAECHWI_TEST_ART;
     var QUESTIONS = DATA.questions;
     var TOTAL = QUESTIONS.length;
@@ -18,9 +18,10 @@
 
     var TEST_NAME = '내 무의식 알고리즘 해독기';
     var STORAGE_PREFIX = 'gaechwi:decoder:';
+    var REVEAL_KEY = 'gaechwi:revealed';   // 등장 효과를 이미 보여준 결과
     var ANSWER_MS = 240;     // 고른 표시를 보여준 뒤 다음 문항으로 넘어가기까지의 시간
     var LEAVE_MS = 160;      // 이전 문항이 사라지는 시간 (CSS .is-leaving 과 같은 값)
-    var LOADING_MS = 900;     // CSS .loading__prism 과 같은 값
+    var LOADING_MS = 2400;    // CSS .loading__shimmer 와 같은 값
     var FADE_MS = 240;       // 선택 화면이 사라지는 시간 (CSS .view--pick.is-leaving 과 같은 값)
     var TOAST_MS = 2600;
     var FONT = '"Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
@@ -35,6 +36,7 @@
     var busy = false;        // 전환 중 연속 탭 차단
     var saving = false;
     var memory = {};         // 저장소를 쓸 수 없을 때의 임시 보관
+    var revealed = '';       // REVEAL_KEY 의 값 (저장소를 쓸 수 없을 때도 씁니다)
     var current = null;      // 지금 보고 있는 선택·결과 { answers, result, gifts, selectedGiftId: 고른 선물 id (없으면 '') }
 
     function icon(path) {
@@ -143,7 +145,7 @@
         QUESTIONS.forEach(function (question) {
             order[question.id] = shuffle(question.options.map(function (option) { return option.id; }));
         });
-        return { order: order, answers: {}, selectedGiftId: '' };
+        return { order: order, answers: {}, moodTag: '', selectedGiftId: '' };
     }
 
     function isValidState(state) {
@@ -217,37 +219,14 @@
 
     /* ---------- 선물 고르기 ---------- */
 
-    // 예산 구간이 몇 칸 떨어져 있는지. 같은 거리라면 예산을 넘는 쪽을 뒤로 보냅니다.
-    function budgetDistance(gift, budget) {
-        var ids = BASE.budgets.map(function (item) { return item.id; });
-        var target = ids.indexOf(budget.id);
-        return Math.min.apply(null, gift.budgets.map(function (id) {
-            var gap = ids.indexOf(id) - target;
-            return gap > 0 ? gap + 0.5 : -gap;
-        }));
-    }
-
+    // 보낸 사람이 정한 예산이 없으면 기본 예산대(standard)에서 고릅니다.
     function pickGifts(result, config) {
-        var hasConfig = config.budget || config.gender || config.occasion;
-        // 조건 없이 들어오면 유형별 대표 선물 4개를 보여줍니다.
-        var pool = hasConfig ? GIFTS : GIFTS.filter(function (gift) { return gift.type === result.type; });
-        var total = TYPE_KEYS.reduce(function (acc, key) { return acc + result.scores[key]; }, 0);
-
-        return pool.map(function (gift, index) {
-            var genderFits = !config.gender || config.gender.id === 'n' || !gift.genders ||
-                gift.genders.indexOf(config.gender.id) !== -1;
-            return {
-                gift: gift,
-                index: index,
-                far: (config.budget ? budgetDistance(gift, config.budget) : 0) + (genderFits ? 0 : 10),
-                score: (gift.type === result.type ? 6 : 0) +
-                    result.scores[gift.type] / total * 4 +
-                    (gift.moods.indexOf(result.moodTag) !== -1 ? 2 : 0) +
-                    (config.occasion && gift.occasions.indexOf(config.occasion.id) !== -1 ? 2 : 0)
-            };
-        }).sort(function (a, b) {
-            return a.far - b.far || b.score - a.score || a.index - b.index;
-        }).slice(0, 4).map(function (item) { return item.gift; });
+        return SHOP.getRecommendedProducts({
+            resultType: result.type,
+            budgetTier: config.budget ? SHOP.TIER_BY_BUDGET[config.budget.id] : undefined,
+            moodTag: result.moodTag,
+            scores: result.scores
+        });
     }
 
     /* ---------- 결과 공유 링크 ----------
@@ -280,7 +259,7 @@
             answers: answers,
             result: scoreAnswers(answers),
             gifts: [],
-            selectedGiftId: findById(GIFTS, giftId) ? giftId : ''
+            selectedGiftId: findById(SHOP.PRODUCTS, giftId) ? giftId : ''
         };
     }
 
@@ -313,6 +292,38 @@
     }
 
     /* ---------- 화면 1: 인트로 ---------- */
+
+    // 같은 입력이면 항상 같은 0 이상 1 미만의 값
+    function seededRandom(seed) {
+        var n = Math.imul(seed ^ (seed >>> 15), 2246822507);
+        n = Math.imul(n ^ (n >>> 13), 3266489909);
+        return ((n ^ (n >>> 16)) >>> 0) / 4294967296;
+    }
+
+    // 지난 날은 그날 인원을 모두 더하고, 오늘은 지금까지 지난 시각만 셉니다.
+    // 날짜마다 인원과 시각이 정해져 있어 새로고침해도 숫자가 줄지 않습니다.
+    function participantCount(now) {
+        var DAY_MS = 86400000;
+        var rule = DATA.participants;
+        var elapsed = Math.max(0, now - Date.parse(rule.since));
+        var today = Math.floor(elapsed / DAY_MS);
+        var dayCount = function (day) {
+            return rule.dailyMin + Math.floor(seededRandom(day + 1) * (rule.dailyMax - rule.dailyMin + 1));
+        };
+        var count = rule.start;
+        for (var day = 0; day < today; day += 1) {
+            count += dayCount(day);
+        }
+        // 오늘 인원을 같은 간격으로 나눈 뒤, 각 간격 안에서 늘어나는 시각을 조금씩 다르게 합니다.
+        var total = dayCount(today);
+        var progress = (elapsed % DAY_MS) / DAY_MS;
+        for (var i = 0; i < total; i += 1) {
+            if ((i + seededRandom((today + 1) * 100 + i)) / total < progress) {
+                count += 1;
+            }
+        }
+        return count;
+    }
 
     function heroGraphic() {
         return '<div class="hero" aria-hidden="true">' +
@@ -363,7 +374,7 @@
                 '</div>' +
                 heroGraphic() +
                 '<div class="intro__bottom">' +
-                '<p class="intro__count glass">' + lineIcon('users') + '<span>지금까지 <strong>' + DATA.participants.toLocaleString('ko-KR') + '명</strong>이 해독 완료!</span></p>' +
+                '<p class="intro__count glass">' + lineIcon('users') + '<span>지금까지 <strong>' + participantCount(Date.now()).toLocaleString('ko-KR') + '명</strong>이 해독 완료!</span></p>' +
                 '<button type="button" class="button button--navy" data-action="start">지금 해독 시작하기' + ICONS.arrow + '</button>' +
                 '<footer class="footer">' + footerText() + '</footer>' +
                 '</div>' +
@@ -453,12 +464,14 @@
             return;
         }
         busy = true;
-        state.answers[QUESTIONS[index].id] = button.getAttribute('data-option');
+        var option = findById(QUESTIONS[index].options, button.getAttribute('data-option'));
+        state.answers[QUESTIONS[index].id] = option.id;
+        state.moodTag = option.moodTag || state.moodTag || '';   // 본능 무드 (상품 큐레이션·리포트용)
         saveState(state);
 
-        app.querySelectorAll('.option').forEach(function (option) {
-            option.classList.toggle('is-selected', option === button);
-            option.setAttribute('aria-pressed', String(option === button));
+        app.querySelectorAll('.option').forEach(function (card) {
+            card.classList.toggle('is-selected', card === button);
+            card.setAttribute('aria-pressed', String(card === button));
         });
 
         viewTimer = window.setTimeout(function () {
@@ -476,7 +489,7 @@
     function renderLoading() {
         setView(
             '<section class="view view--loading">' +
-                '<div class="loading glass"><div class="loading__prism" aria-hidden="true"></div>' + waveform() +
+                '<div class="loading glass"><div class="loading__shimmer" aria-hidden="true"></div>' + waveform() +
                 '<p class="loading__text" role="status">무의식 알고리즘 해독 중...</p></div>' +
             '</section>',
             '.loading__text'
@@ -490,6 +503,7 @@
         var picked = current.selectedGiftId === gift.id;
         return '<li><button type="button" class="gift' + (picked ? ' is-picked' : '') + '" data-action="pick" data-gift="' + esc(gift.id) + '" aria-pressed="' + picked + '">' +
             '<span class="gift__photo"><img class="gift__image" src="' + esc(gift.imageUrl) + '" alt="" width="180" height="150" referrerpolicy="no-referrer">' +
+                '<span class="gift__placeholder">' + lineIcon('gift') + '</span>' +
                 '<span class="gift__heart">' + lineIcon('heart') + '</span></span>' +
             '<span class="gift__brand">' + esc(gift.brand) + '</span>' +
             '<span class="gift__name">' + esc(gift.name) + '</span>' +
@@ -500,11 +514,11 @@
         setView(
             '<section class="view view--pick">' +
                 '<header class="pick-header">' +
-                    '<p class="result-header__brand">GAE-CHWI</p>' +
                     '<button type="button" class="pick-header__prev" data-action="back-to-test">' + ICONS.prev + '이전</button>' +
+                    '<p class="result-header__brand">GAE-CHWI</p>' +
                 '</header>' +
                 '<div class="decode">' +
-                    '<p class="decode__badge glass"><span class="decode__dot" aria-hidden="true"></span>' + lineIcon('sparkle') + '알고리즘 해독 99% 완료</p>' +
+                    '<p class="decode__badge glass">' + lineIcon('sparkle') + '알고리즘 해독 99% 완료</p>' +
                     '<div class="decode__bar" aria-hidden="true"><div class="decode__fill"></div></div>' +
                 '</div>' +
                 '<h1 class="pick-title">결과가 거의 다 나왔어요!<br>이 중 제일 끌리는 1가지는?</h1>' +
@@ -579,8 +593,8 @@
 
     function chemistry(type) {
         return '<dl class="chemi">' +
-            '<div class="chemi__item"><dt><span aria-hidden="true">🤝</span> 환상의 케미</dt><dd>' + esc(DATA.types[type.goodWith].name) + '</dd></div>' +
-            '<div class="chemi__item"><dt><span aria-hidden="true">⚡</span> 아쉬운 케미</dt><dd>' + esc(DATA.types[type.badWith].name) + '</dd></div>' +
+            '<div class="chemi__item"><dt><span aria-hidden="true">🤝</span> 환상의 케미</dt><dd>' + esc(DATA.types[type.bestChemistry].displayName) + '</dd></div>' +
+            '<div class="chemi__item"><dt><span aria-hidden="true">⚡</span> 아쉬운 케미</dt><dd>' + esc(DATA.types[type.worstChemistry].displayName) + '</dd></div>' +
         '</dl>';
     }
 
@@ -590,30 +604,60 @@
             '<img class="reel__image" src="' + type.image + '" alt="" width="1200" height="1200">' +
             '<span class="reel__scrim" aria-hidden="true"></span>' +
             '<div class="reel__icons" aria-hidden="true">' + REEL_ICONS.map(function (row) { return '<span class="reel__row">' + row.map(lineIcon).join('') + '</span>'; }).join('') + '</div>' +
-            '<p class="reel__tag">#' + esc(type.name) + '</p>' +
+            '<p class="reel__tag">' + esc(type.hashtag) + '</p>' +
             '<div class="reel__line" aria-hidden="true"></div>' +
         '</div>';
     }
 
     // 고른 선물을 알려주는 한 줄. 결과 카드(저장 이미지) 밖에 둡니다.
     function onePick(shared) {
-        var gift = findById(GIFTS, current.selectedGiftId);
+        var gift = findById(SHOP.PRODUCTS, current.selectedGiftId);
         if (!gift) {
             return '';
         }
         return '<div class="one-pick">' +
             '<p class="one-pick__text">알고리즘 추천 원픽: <strong>' + esc(gift.brand + ' ' + gift.name) + '</strong></p>' +
             (shared ? '' : '<button type="button" class="one-pick__change" data-action="repick" aria-label="원픽 변경">변경</button>') +
+        '</div>' + (shared ? shopLink(gift) : '');
+    }
+
+    // 판매처에는 가격이 나오므로 공유받은 결과(선물할 사람이 보는 화면)에서만 보여줍니다.
+    function shopLink(gift) {
+        return '<div class="shop-link">' +
+            '<p class="shop-link__notice">' + esc(SHOP.AFFILIATE_DISCLOSURE) + '</p>' +
+            '<a class="button button--light" href="' + esc(gift.affiliateUrl) + '" target="_blank" rel="noopener sponsored">' + esc(SHOP.PLATFORM_LABELS[gift.platform]) + '에서 원픽 보기' + ICONS.arrow + '</a>' +
         '</div>';
+    }
+
+    function setRevealed(value) {
+        revealed = value;
+        try {
+            window.sessionStorage.setItem(REVEAL_KEY, value);
+        } catch (error) {
+            // 저장하지 못하면 새로고침할 때 등장 효과가 한 번 더 나옵니다.
+        }
+    }
+
+    // 이 결과를 처음 여는지 확인합니다. 새로고침하거나 원픽을 바꾸고 돌아오면 처음이 아닙니다.
+    function isFirstReveal(shared) {
+        var id = (shared ? 'shared:' : storageKey() + ':') + QUESTIONS.map(function (question) { return current.answers[question.id]; }).join();
+        var last = revealed;
+        try {
+            last = window.sessionStorage.getItem(REVEAL_KEY) || last;
+        } catch (error) {
+            // 저장소를 쓸 수 없으면 메모리에 둔 값으로 확인합니다.
+        }
+        setRevealed(id);
+        return last !== id;
     }
 
     function renderResult(shared) {
         var type = DATA.types[current.result.type];
         setView(
-            '<section class="view view--result">' +
+            '<section class="view view--result' + (isFirstReveal(shared) ? ' is-revealing' : '') + '">' +
                 '<header class="result-header">' +
                     '<p class="result-header__brand">GAE-CHWI</p>' +
-                    '<p class="result-header__title">내 무의식 알고리즘 해독 결과</p>' +
+                    '<h1 class="result-header__title">내 무의식 알고리즘 해독 결과</h1>' +
                     '<button type="button" class="icon-button" data-action="share" aria-label="결과 공유하기">' + ICONS.share + '</button>' +
                 '</header>' +
                 '<article class="phone">' +
@@ -625,8 +669,8 @@
                     '<p class="id-card__live"><span class="id-card__dot" aria-hidden="true"></span>' + LIVE_TEXT + '</p>' +
                     reel(type) +
                     '<p class="id-card__type">' + TYPE_LABEL + '</p>' +
-                    '<h1 class="id-card__title">' + esc(type.title) + '</h1>' +
-                    '<ul class="id-card__traits">' + type.traits.map(function (trait) { return '<li>' + esc(trait) + '</li>'; }).join('') + '</ul>' +
+                    '<h2 class="id-card__title">' + esc(type.title) + '</h2>' +
+                    '<ul class="id-card__descs">' + type.descriptions.map(function (desc) { return '<li class="id-card__desc">' + esc(desc) + '</li>'; }).join('') + '</ul>' +
                     shareBar(type.shares) +
                     chemistry(type) +
                     '<span class="id-card__home" aria-hidden="true"></span>' +
@@ -638,6 +682,7 @@
                     '<button type="button" class="button button--light" data-action="share">' + ICONS.chat + '카톡으로 결과 공유</button>' +
                 '</div>' +
                 onePick(shared) +
+                '<a class="make-link glass" href="gaechwi.html#/create"><span>실패 없는 센스 있는 선물,<br><strong>선물 취향 링크 만들기</strong></span>' + ICONS.arrow + '</a>' +
                 '<footer class="footer">' + footerText() +
                     (shared ? '' : '<button type="button" class="retry-button" data-action="retry">테스트 다시하기' + lineIcon('refresh') + '</button>') +
                 '</footer>' +
@@ -654,6 +699,7 @@
             return;
         }
         saveState(newState());
+        setRevealed('');
         go('/');
     }
 
@@ -702,9 +748,9 @@
 
     // 링크를 보내준 사람이 무엇을 골랐는지 알 수 있게 원픽도 함께 전합니다.
     function handleShare() {
-        var gift = findById(GIFTS, current.selectedGiftId);
+        var gift = findById(SHOP.PRODUCTS, current.selectedGiftId);
         shareOrCopy(
-            '내 무의식 알고리즘은 "' + DATA.types[current.result.type].name + '"! ' + DATA.types[current.result.type].title +
+            '내 무의식 알고리즘은 "' + DATA.types[current.result.type].displayName + '"! ' + DATA.types[current.result.type].title +
                 (gift ? '\n취향 원픽: ' + gift.brand + ' ' + gift.name : ''),
             resultLink(),
             '결과 링크를 복사했어요. 카톡에 붙여넣어 주세요'
@@ -767,15 +813,23 @@
         var inner = width - left * 2;
         var center = width / 2;
 
-        ctx.font = '500 25px ' + FONT;
-        var traits = type.traits.map(function (trait) { return wrapText(ctx, trait, inner); });
-        var lineCount = traits.reduce(function (acc, item) { return acc + item.length; }, 0);
+        // 설명 캡슐: 한 줄 높이 36, 위아래 여백 11, 좌우 여백 25, 캡슐 사이 11
+        ctx.font = '500 22px ' + FONT;
+        var descs = type.descriptions.map(function (desc) {
+            var lines = wrapText(ctx, desc, inner - 50);
+            return {
+                lines: lines,
+                width: Math.max.apply(null, lines.map(function (line) { return ctx.measureText(line).width; })) + 50,
+                height: lines.length * 36 + 22
+            };
+        });
+        var descsHeight = descs.reduce(function (acc, item) { return acc + item.height; }, 0) + (descs.length - 1) * 11;
 
         var reelTop = 130;
         var reelHeight = inner;
         var typeTop = reelTop + reelHeight + 42;
-        var traitsTop = typeTop + 82;
-        var dividerTop = traitsTop + lineCount * 39 + (traits.length - 1) * 10 + 28;
+        var descsTop = typeTop + 96;
+        var dividerTop = descsTop + descsHeight + 28;
         var barTop = dividerTop + 34;
         var chemiTop = barTop + 92;
         var cardBottom = chemiTop + 92 + 64;
@@ -798,6 +852,13 @@
             ctx.fillStyle = color;
             roundedPath(ctx, x, y, w, h, r);
             ctx.fill();
+        };
+        // 저장 이미지용 유리: 블러 없이 반투명 단색 배경과 얇은 테두리로만 그립니다.
+        var glass = function (x, y, w, h, r, alpha) {
+            fill(x, y, w, h, r, 'rgba(255, 255, 255, ' + alpha + ')');
+            ctx.strokeStyle = 'rgba(140, 146, 184, 0.24)';
+            ctx.lineWidth = 1.5;
+            ctx.stroke();
         };
         var text = function (value, x, y, font, color, align, maxWidth) {
             ctx.textAlign = align;
@@ -847,7 +908,7 @@
 
         ctx.font = '600 20px ' + FONT;
         var liveWidth = ctx.measureText(LIVE_TEXT).width + 62;
-        fill(center - liveWidth / 2, 74, liveWidth, 40, 20, 'rgba(255, 255, 255, 0.65)');
+        glass(center - liveWidth / 2, 74, liveWidth, 40, 20, 0.65);
         dot(center - liveWidth / 2 + 25, 94, 6, '#3DB57C');
         text(LIVE_TEXT, center + 9, 95, '600 20px', '#3B4260', 'center');
 
@@ -904,19 +965,19 @@
         ctx.shadowColor = 'rgba(24, 28, 46, 0.35)';
         ctx.shadowBlur = 14;   // 그림자는 캔버스 배율(2배)의 영향을 받지 않습니다.
         ctx.shadowOffsetY = 4;
-        text('#' + type.name, left + 22, lineTop - 28, '500 22px', 'rgba(255, 255, 255, 0.96)', 'left', inner - 120);
+        text(type.hashtag, left + 22, lineTop - 28, '500 22px', 'rgba(255, 255, 255, 0.96)', 'left', inner - 120);
         ctx.restore();
 
         text(TYPE_LABEL, center, typeTop, '500 23px', '#6D7185', 'center', inner);
-        text(type.title, center, typeTop + 42, '700 38px', '#181C2E', 'center', inner);
+        text(type.title, center, typeTop + 44, '700 41px', '#181C2E', 'center', inner);
 
-        var y = traitsTop + 20;
-        traits.forEach(function (item) {
-            item.forEach(function (line) {
-                text(line, center, y, '500 25px', '#333B50', 'center');
-                y += 39;
+        var descTop = descsTop;
+        descs.forEach(function (item) {
+            glass(center - item.width / 2, descTop, item.width, item.height, 22, 0.42);
+            item.lines.forEach(function (line, index) {
+                text(line, center, descTop + 29 + index * 36, '500 22px', '#52596E', 'center');
             });
-            y += 10;
+            descTop += item.height + 11;
         });
         fill(left, dividerTop, inner, 1.5, 0.5, 'rgba(33, 41, 61, 0.09)');
 
@@ -949,12 +1010,12 @@
         });
 
         // 케미
-        fill(left, chemiTop, inner, 92, 26, 'rgba(255, 255, 255, 0.5)');
+        glass(left, chemiTop, inner, 92, 26, 0.5);
         fill(center - 0.75, chemiTop + 20, 1.5, 52, 0.5, 'rgba(33, 41, 61, 0.12)');
-        [['🤝 환상의 케미', type.goodWith], ['⚡ 아쉬운 케미', type.badWith]].forEach(function (item, index) {
+        [['🤝 환상의 케미', type.bestChemistry], ['⚡ 아쉬운 케미', type.worstChemistry]].forEach(function (item, index) {
             var x = left + inner * (index * 2 + 1) / 4;
             text(item[0], x, chemiTop + 31, '500 20px', '#5B6178', 'center');
-            text(DATA.types[item[1]].name, x, chemiTop + 62, '700 23px', '#181C2E', 'center', inner / 2 - 24);
+            text(DATA.types[item[1]].displayName, x, chemiTop + 62, '700 23px', '#181C2E', 'center', inner / 2 - 24);
         });
 
         text('개취존중  |  ' + TEST_NAME, center, cardBottom + 40, '500 20px', '#5B6178', 'center');
@@ -1123,7 +1184,7 @@
         }
     });
 
-    // 사진을 불러오지 못하면 깨진 그림 대신 빈 유리판을 보여줍니다. (error는 버블링되지 않아 캡처로 듣습니다.)
+    // 사진을 불러오지 못하면 깨진 그림 대신 빈 유리판(선물은 선물 아이콘)을 보여줍니다. (error는 버블링되지 않아 캡처로 듣습니다.)
     app.addEventListener('error', function (event) {
         if (event.target.matches('.gift__image, .reel__image')) {
             event.target.classList.add('is-broken');

@@ -5,7 +5,7 @@
  * - 질문 8문항과 상품은 임시 샘플입니다. 실제 판매 상품이 아니며 구매 링크도 없습니다.
  * - 선택지의 id는 답변 저장에 쓰이므로 겹치지 않게 하고, 공개한 뒤에는 바꾸지 않습니다.
  * - 선택지의 tags는 추천 점수 계산에 쓰입니다. 상품의 tags와 겹칠수록 점수가 올라갑니다.
- * - 상품 이미지는 image 경로를 바꾸면 교체됩니다. (assets/gaechwi/ 폴더)
+ * - 상품 이미지는 image 경로를 바꾸면 교체됩니다. (images/ 폴더)
  * - version을 올리면 이전 버전 링크와 저장된 임시 답변이 구분됩니다.
  */
 window.GAECHWI_DATA = {
@@ -185,15 +185,15 @@ window.GAECHWI_DATA = {
 
     // 샘플 상품 (실제 판매처·구매 링크 없음)
     products: [
-        { id: 'p01', name: '실버 라인 북마크', price: 9800, tags: ['metal', 'minimal', 'quiet'], image: 'assets/gaechwi/product_metal.svg' },
-        { id: 'p02', name: '리넨 포근 파우치', price: 14000, tags: ['soft', 'everyday', 'warm'], image: 'assets/gaechwi/product_fabric.svg' },
-        { id: 'p03', name: '아크릴 카드 스탠드', price: 18000, tags: ['light', 'fun', 'desk'], image: 'assets/gaechwi/product_acrylic.svg' },
-        { id: 'p04', name: '월넛 소형 트레이', price: 28000, tags: ['wood', 'home', 'everyday'], image: 'assets/gaechwi/product_wood.svg' },
-        { id: 'p05', name: '실버 체인 키링', price: 32000, tags: ['metal', 'minimal', 'outdoor'], image: 'assets/gaechwi/product_metal.svg' },
-        { id: 'p06', name: '패브릭 쿠션 커버', price: 45000, tags: ['soft', 'home', 'warm', 'round'], image: 'assets/gaechwi/product_fabric.svg' },
-        { id: 'p07', name: '우드 탁상 시계', price: 58000, tags: ['wood', 'quiet', 'desk', 'minimal'], image: 'assets/gaechwi/product_wood.svg' },
-        { id: 'p08', name: '투명 아크릴 캔들홀더', price: 67000, tags: ['light', 'home', 'minimal', 'scent'], image: 'assets/gaechwi/product_acrylic.svg' },
-        { id: 'p09', name: '블렌드 울 머플러', price: 85000, tags: ['soft', 'warm', 'outdoor', 'round'], image: 'assets/gaechwi/product_fabric.svg' },
-        { id: 'p10', name: '실버 디퓨저 세트', price: 125000, tags: ['metal', 'scent', 'quiet', 'home'], image: 'assets/gaechwi/product_metal.svg' }
+        { id: 'p01', name: '실버 라인 북마크', price: 9800, tags: ['metal', 'minimal', 'quiet'], image: 'images/product_metal.svg' },
+        { id: 'p02', name: '리넨 포근 파우치', price: 14000, tags: ['soft', 'everyday', 'warm'], image: 'images/product_fabric.svg' },
+        { id: 'p03', name: '아크릴 카드 스탠드', price: 18000, tags: ['light', 'fun', 'desk'], image: 'images/product_acrylic.svg' },
+        { id: 'p04', name: '월넛 소형 트레이', price: 28000, tags: ['wood', 'home', 'everyday'], image: 'images/product_wood.svg' },
+        { id: 'p05', name: '실버 체인 키링', price: 32000, tags: ['metal', 'minimal', 'outdoor'], image: 'images/product_metal.svg' },
+        { id: 'p06', name: '패브릭 쿠션 커버', price: 45000, tags: ['soft', 'home', 'warm', 'round'], image: 'images/product_fabric.svg' },
+        { id: 'p07', name: '우드 탁상 시계', price: 58000, tags: ['wood', 'quiet', 'desk', 'minimal'], image: 'images/product_wood.svg' },
+        { id: 'p08', name: '투명 아크릴 캔들홀더', price: 67000, tags: ['light', 'home', 'minimal', 'scent'], image: 'images/product_acrylic.svg' },
+        { id: 'p09', name: '블렌드 울 머플러', price: 85000, tags: ['soft', 'warm', 'outdoor', 'round'], image: 'images/product_fabric.svg' },
+        { id: 'p10', name: '실버 디퓨저 세트', price: 125000, tags: ['metal', 'scent', 'quiet', 'home'], image: 'images/product_metal.svg' }
     ]
 };
