@@ -19,7 +19,7 @@ mkdirSync(dist);
 ['css', 'js', 'images'].forEach((name) => {
     cpSync(join(root, name), join(dist, name), {
         recursive: true,
-        filter: (source) => !source.endsWith('icon.png') || source.endsWith('favicon.png')   // icon.png 는 쓰지 않는 원본
+        filter: (source) => !/[\\/](icon|favicon2)\.png$/.test(source)   // 쓰지 않는 큰 원본은 뺍니다.
     });
 });
 

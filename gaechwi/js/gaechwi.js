@@ -312,7 +312,7 @@
                 '<img class="hero__image" src="images/hero_photo.png" width="684" height="684" alt="은빛 트레이, 푸른 초승달 오브제, 나무 구슬, 테라코타 접시, 아이보리 리본이 햇살 아래 놓인 사진">' +
                 '<p class="eyebrow">A GIFT, AS YOU ARE.</p>' +
                 '<h1 class="title">선물 뭐 사줄지 고민될 때,<br>링크 하나로 알아보세요</h1>' +
-                '<p class="lead">심리테스트 링크를 보내면, 취향에 꼭 맞는 선물을 찾아드려요</p>' +
+                '<p class="lead">심리테스트 링크를 보내면, 그 사람 취향에 꼭 맞는 선물을 찾아드려요</p>' +
                 '<div class="landing-actions">' +
                     '<a class="button button--arrow" href="#/create">취향 선물 링크 만들기' + ICONS.arrow + '</a>' +
                 '</div>' +
