@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
-const DEFAULT_ORIGIN = 'https://claudecjs.vercel.app';
+const DEFAULT_ORIGIN = 'https://gaechwi.vercel.app';
 const host = process.env.VERCEL_PROJECT_PRODUCTION_URL;
 
 if (process.env.VERCEL && !host) {
