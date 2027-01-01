@@ -175,7 +175,7 @@ a:focus-visible {
     color: #FFFFFF;
 }
 
-.button--navy:active .icon {
+.button--navy:not(.actions .button):active .icon {
     transform: translateX(2px);
 }
 
@@ -202,15 +202,29 @@ a:focus-visible {
     background: rgba(33, 41, 61, 0.24);
 }
 
+/* 결과 화면의 다시하기: 은은한 유리 캡슐 */
 .retry-button {
+    position: relative;
     display: flex;
     align-items: center;
+    align-self: center;
     gap: 6px;
-    min-height: 44px;
-    padding: 0 16px;
-    background: none;
-    font-size: 14px;
+    margin-top: 14px;
+    padding: 8px 18px;
+    border: 1px solid rgba(20, 30, 56, 0.12);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.5);
+    color: var(--muted);
+    font-size: 13.5px;
     font-weight: 600;
+    transition: background-color 220ms var(--ease);
+}
+
+/* 누르는 영역을 위아래로 넓혀 44px 이상으로 둡니다. */
+.retry-button::after {
+    content: "";
+    position: absolute;
+    inset: -5px 0;
 }
 
 /* ---------- 화면 1: 인트로 ---------- */
@@ -1091,8 +1105,9 @@ a:focus-visible {
 }
 
 .view--result .footer {
-    margin-top: auto;
+    margin-top: 22px;
     padding-top: 18px;
+    border-top: 1px solid rgba(20, 30, 56, 0.08);
 }
 
 /* 결과에 처음 도착했을 때만(.is-revealing) 라벨 → 제목 → 그림 → 설명과 나머지 순서로 0.12초씩 늦게 떠오릅니다. */
@@ -1306,33 +1321,116 @@ a:focus-visible {
     pointer-events: none;
 }
 
-.reel__tag {
+.reel__profile {
     position: absolute;
-    bottom: 20px;
+    top: 10px;
     left: 12px;
-    color: rgba(255, 255, 255, 0.96);
-    font-size: 12px;
-    font-weight: 500;
-    line-height: 1.5;
-    letter-spacing: -0.01em;
-    text-shadow: 0 1px 4px rgba(24, 28, 46, 0.35);
+    z-index: 1;   /* 카드의 사선 빛(.id-card::after)이 글자를 흐리지 않게 위에 둡니다. */
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #181C2E;
 }
 
+/* 위쪽이 어두운 그림에서는 유형명을 흰색으로 씁니다. */
+.reel__profile--light {
+    color: #FFFFFF;
+}
+
+.reel__avatar {
+    flex: none;
+    width: 36px;
+    height: 36px;
+    overflow: hidden;
+    border: 1.5px solid #FFFFFF;
+    border-radius: 50%;
+    background: #FFFFFF;
+}
+
+/* 원본은 여백이 넓어 조금 확대해서 보여줍니다. */
+.reel__avatar-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    transform: scale(1.25);
+}
+
+.reel__names {
+    text-align: left;
+    white-space: nowrap;
+}
+
+.reel__name {
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.03em;
+}
+
+/* 유형명 아래 가상의 음원 */
+.reel__track {
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: -0.03em;
+    opacity: 0.8;
+}
+
+/* 오른쪽 아이콘과 겹치지 않게 오른쪽을 비워 둡니다. */
+.reel__tags {
+    position: absolute;
+    right: 44px;
+    bottom: 22px;
+    left: 12px;
+    display: flex;
+    gap: 4px;
+}
+
+.reel__tag {
+    flex: none;
+    padding: 2px 7px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 999px;
+    background: rgba(24, 28, 46, 0.42);
+    color: #FFFFFF;
+    font-size: 10.5px;
+    font-weight: 600;
+    line-height: 1.5;
+    letter-spacing: -0.03em;
+    white-space: nowrap;
+}
+
+.reel__more {
+    position: absolute;
+    top: 18px;
+    right: 12px;
+    z-index: 1;
+    color: #181C2E;
+}
+
+.reel__more--light {
+    color: #FFFFFF;
+}
+
+.reel__more .icon {
+    color: inherit;
+    display: block;
+    width: 20px;
+    height: 20px;
+    stroke-width: 3.5;
+}
+
+/* 좋아요·저장·음악: 크기를 같게 하고 한 세로줄에 가운데로 맞춥니다. */
 .reel__icons {
     position: absolute;
     right: 12px;
-    bottom: 20px;
+    bottom: 24px;
     display: grid;
     gap: 10px;
-    justify-items: end;
+    justify-items: center;
 }
 
-.reel__row {
-    display: flex;
-    gap: 10px;
-}
-
-.reel__row .icon {
+.reel__icons .icon {
     width: 20px;
     height: 20px;
     color: rgba(255, 255, 255, 0.96);
@@ -1340,30 +1438,54 @@ a:focus-visible {
     filter: drop-shadow(0 1px 4px rgba(24, 28, 46, 0.42));
 }
 
-.reel__row:last-child .icon {
-    width: 18px;
-    height: 18px;
-}
-
+/* 재생 줄: 흰 줄과 동그라미가 45%에서 시작해 40초에 한 바퀴씩 천천히 나아갑니다. (지연 -18s = 40s의 45%)
+ * 움직임 줄이기 설정에서는 45% 자리에 멈춰 있습니다. */
 .reel__line {
     position: absolute;
     right: 16px;
     bottom: 15px;
     left: 16px;
     height: 1px;
-    background: linear-gradient(90deg, #FFFFFF 62%, rgba(255, 255, 255, 0.5) 62%);
+    background: rgba(255, 255, 255, 0.5);
 }
 
-.reel__line::after {
+.reel__line::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #FFFFFF;
+    transform: scaleX(0.45);
+    transform-origin: left;
+    animation: reel-fill 40s linear -18s infinite;
+}
+
+/* 줄과 같은 폭의 틀을 옮겨 왼쪽 끝의 동그라미를 움직입니다. */
+.reel__dot {
+    position: absolute;
+    inset: 0;
+    transform: translateX(45%);
+    animation: reel-dot 40s linear -18s infinite;
+}
+
+.reel__dot::after {
     content: "";
     position: absolute;
     top: -3px;
-    left: 62%;
+    left: -3.5px;
     width: 7px;
     height: 7px;
-    margin-left: -3px;
     border-radius: 50%;
     background: #FFFFFF;
+}
+
+@keyframes reel-fill {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+}
+
+@keyframes reel-dot {
+    from { transform: translateX(0); }
+    to { transform: translateX(100%); }
 }
 
 .id-card__type {
@@ -1385,7 +1507,7 @@ a:focus-visible {
     text-align: center;
 }
 
-/* 설명 세 줄: 제목보다 작고 은은한 유리 캡슐 */
+/* 설명 두 줄: 제목보다 작고 은은한 유리 캡슐 */
 .id-card__descs {
     display: flex;
     flex-direction: column;
@@ -1498,25 +1620,36 @@ a:focus-visible {
 }
 
 .one-pick__text {
+    display: flex;
     min-width: 0;
-    overflow: hidden;
+    gap: 4px;
     line-height: 44px;
+}
+
+.one-pick__label {
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+/* 긴 상품명만 말줄임합니다. */
+.one-pick__name {
+    min-width: 0;
+    max-width: 165px;
+    overflow: hidden;
+    color: #3E455E;
+    font-weight: 400;
     text-overflow: ellipsis;
     white-space: nowrap;
 }
 
-.one-pick__text strong {
-    color: #3E455E;
-    font-weight: 600;
-}
-
 .one-pick__change {
     position: relative;
-    flex: none;
+    flex-shrink: 0;
+    white-space: nowrap;
     min-height: 44px;
     padding: 0 10px 0 19px;
     background: none;
-    font-weight: 600;
+    font-weight: 400;
 }
 
 .one-pick__change::before {
@@ -1528,6 +1661,79 @@ a:focus-visible {
     height: 11px;
     margin-top: -5px;
     background: rgba(33, 41, 61, 0.24);
+}
+
+/* 전달 방식 안내 (공유받은 결과에서 원픽 바로 위) */
+.delivery-guide {
+    margin-top: 16px;
+    padding: 10px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.45);
+    color: #4A5169;
+    font-size: 12.5px;
+    line-height: 1.5;
+    letter-spacing: -0.02em;
+    text-align: center;
+    word-break: keep-all;
+}
+
+/* 결과가 보낸 사람에게 전달됐는지 알려주는 배지 (세션 링크) */
+.save-status {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 40px;
+    margin-top: 14px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    color: #3B4260;
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    text-align: center;
+}
+
+.save-status[data-status="saving"] {
+    color: var(--muted);
+}
+
+.save-status__retry {
+    min-height: 44px;
+    margin: -10px 0;
+    padding: 0 4px;
+    background: none;
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.report-link {
+    margin-top: 18px;
+}
+
+/* 불러오는 중 · 열 수 없는 링크 */
+.message {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    padding: 30px 22px;
+    border-radius: 24px;
+    text-align: center;
+}
+
+.message__title {
+    color: var(--ink);
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+}
+
+.message__text {
+    color: var(--muted);
+    font-size: 14px;
 }
 
 /* 대가성 고지와 판매처 링크 (고지가 버튼 바로 위) */
@@ -1547,7 +1753,7 @@ a:focus-visible {
     word-break: keep-all;
 }
 
-/* 결과 아래에서 선물 링크 만들기로 이어지는 배너 */
+/* 선물 링크 만들기로 이어지는 배너 (지금은 결과 화면에 노출하지 않음) */
 .make-link {
     display: flex;
     align-items: center;
@@ -1588,14 +1794,29 @@ a:focus-visible {
     height: 48px;
     padding: 0 6px;
     font-size: 14px;
+    transition: transform 220ms var(--ease), opacity 220ms var(--ease), box-shadow 220ms var(--ease);
 }
 
 @media (hover: hover) {
-    .button--navy:hover .icon {
+    .button--navy:not(.actions .button):hover .icon {
         transform: translateX(2px);
     }
 
-    .option:not(.is-selected):hover {
+    /* 저장·공유 버튼은 아이콘 대신 버튼 전체가 살짝 떠오릅니다. */
+    .actions .button:hover:not(:active) {
+        transform: translateY(-2px);
+    }
+
+    .actions .button--light:hover {
+        box-shadow: 0 10px 24px rgba(33, 41, 61, 0.12);
+    }
+
+    .actions .button--navy:hover {
+        box-shadow: 0 14px 28px rgba(25, 29, 51, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    }
+
+    .option:not(.is-selected):hover,
+    .retry-button:hover {
         background: rgba(255, 255, 255, 0.7);
     }
 }
@@ -1669,6 +1890,10 @@ a:focus-visible {
     .app {
         max-width: 412px;
         box-shadow: 0 0 60px rgba(33, 41, 61, 0.1);
+    }
+
+    .one-pick__name {
+        max-width: 200px;
     }
 }
 

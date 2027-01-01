@@ -6,7 +6,9 @@
  * - title의 \n 은 화면에서 그대로 줄바꿈됩니다.
  * - weights: 유형별 점수. 화면 순서와 상관없이 이 값으로만 채점합니다.
  * - q9의 moodTag: 고른 무드. 진행 상태(state.moodTag)에 저장하고 선물 추천 점수에도 씁니다.
- * - types: displayName은 케미·공유 문구에, hashtag는 결과 그림 왼쪽 아래에 나옵니다. shares(구성비)는 유형마다 정해진 값이며 합이 100입니다.
+ * - types: displayName은 결과 그림 왼쪽 위·케미·공유 문구에, tags는 결과 그림 왼쪽 아래에 나옵니다. (공백 없는 단어 2개, 합쳐서 10자 이내, displayName에 있는 단어는 쓰지 않음)
+ *   track은 유형명 아래에 나오는 가상의 음원 제목입니다. (실제 곡명은 쓰지 않음, 320px에서 한 줄에 들어가게 12자 안팎)
+ *   icon은 유형명 앞 동그라미에 넣는 캐릭터 그림, darkImage는 그림 위쪽이 어두워 유형명과 더보기 아이콘을 흰색으로 쓰는 유형입니다. shares(구성비)는 유형마다 정해진 값이며 합이 100입니다.
  *   image는 결과 카드의 피드 그림(1:1 비율, 원본은 originals/), bestChemistry·worstChemistry는
  *   케미 유형의 키이며 화면에는 그 유형의 displayName이 나옵니다.
  * - 추천 선물은 gaechwi_test_products.js 에 있습니다.
@@ -117,143 +119,154 @@ window.GAECHWI_TEST_DATA = {
     types: {
         food: {
             displayName: '홈카페 미식가',
-            hashtag: '#홈카페미식가',
+            track: '밥 배 디저트 배 따로',
+            tags: ['#커피타임', '#디저트'],
             title: '맛있는 한 입이 최고의 쉼표',
             descriptions: [
                 '카페 투어·레시피 릴스 보면 저장부터 누름',
-                '맛있는 걸 먹을 때 비로소 진짜 휴식이 시작됨',
-                '혼자 먹어도 예쁜 잔에 제대로 차려 먹는 편'
+                '맛있는 걸 먹을 때 비로소 진짜 휴식이 시작됨'
             ],
             shares: [{ label: '미식', percent: 46 }, { label: '감성', percent: 32 }, { label: '힐링', percent: 22 }],
             bestChemistry: 'bar',
             worstChemistry: 'voucher',
-            image: 'images/results/food.webp'
+            image: 'images/results/food.webp',
+            icon: 'images/results/icons/food.png'
         },
         bar: {
             displayName: '홈바 큐레이터',
-            hashtag: '#홈바큐레이터',
+            track: '어른의 작은 낭만',
+            tags: ['#와인한잔', '#페어링'],
+            darkImage: true,
             title: '하루의 마침표는 기분 좋은 한 잔',
             descriptions: [
                 '예쁜 글라스와 페어링 안주 고르는 재미에 진심',
-                '지친 하루 끝, 나만의 홈바에서 마시는 한 모금',
-                '시끌벅적한 술자리보다 아늑한 한 잔이 좋음'
+                '지친 하루 끝, 나만의 홈바에서 마시는 한 모금'
             ],
             shares: [{ label: '홈바', percent: 45 }, { label: '감성', percent: 33 }, { label: '힐링', percent: 22 }],
             bestChemistry: 'food',
             worstChemistry: 'desk',
-            image: 'images/results/bar.webp'
+            image: 'images/results/bar.webp',
+            icon: 'images/results/icons/bar.png'
         },
         scent: {
             displayName: '잔향 수집가',
-            hashtag: '#잔향수집가',
+            track: '스쳐간 자리의 향',
+            tags: ['#향수', '#시그니처'],
             title: '스쳐 지나가는 잔향까지 내 취향',
             descriptions: [
                 '공간의 공기와 살결의 잔향이 하루 기분을 좌우함',
-                '뻔한 향보다 나만 알고 싶은 시그니처 향 선호',
-                '작아도 확실한 만족을 주는 스몰 럭셔리에 진심'
+                '뻔한 향보다 나만 알고 싶은 시그니처 향 선호'
             ],
             shares: [{ label: '향기', percent: 48 }, { label: '감성', percent: 30 }, { label: '힐링', percent: 22 }],
             bestChemistry: 'beauty',
             worstChemistry: 'wellness',
-            image: 'images/results/scent.webp'
+            image: 'images/results/scent.webp',
+            icon: 'images/results/icons/scent.png'
         },
         beauty: {
             displayName: '파우치 에디터',
-            hashtag: '#파우치에디터',
+            track: '거울 앞의 작은 의식',
+            tags: ['#뷰티루틴', '#셀프케어'],
             title: '오늘의 나를 챙기는 가장 예쁜 루틴',
             descriptions: [
                 '겉치장보다 피부결·머릿결 같은 디테일에 예민',
-                '바쁜 일상 속에서도 나를 가꾸는 시간만큼은 진심',
-                '매일 쓰는 데일리템일수록 좋은 걸 쓰고 싶은 편'
+                '바쁜 일상 속에서도 나를 가꾸는 시간만큼은 진심'
             ],
             shares: [{ label: '뷰티', percent: 44 }, { label: '감성', percent: 36 }, { label: '디테일', percent: 20 }],
             bestChemistry: 'scent',
             worstChemistry: 'voucher',
-            image: 'images/results/beauty.webp'
+            image: 'images/results/beauty.webp',
+            icon: 'images/results/icons/beauty.png'
         },
         mood: {
             displayName: '홈 무드메이커',
-            hashtag: '#홈무드메이커',
+            track: '빛이 머무는 공간',
+            tags: ['#조명', '#방꾸미기'],
             title: '조명 하나에 달라지는 방의 온도',
             descriptions: [
                 '조명, 머그, 작은 트레이 하나도 고심해서 고름',
-                '방 안의 조도와 색감, 사소한 무드에 꽤 예민함',
-                '밖보다 잘 꾸며둔 내 방이 세상에서 제일 좋음'
+                '방 안의 조도와 색감, 사소한 무드에 꽤 예민함'
             ],
             shares: [{ label: '감성', percent: 47 }, { label: '힐링', percent: 31 }, { label: '디테일', percent: 22 }],
             bestChemistry: 'sleep',
             worstChemistry: 'wellness',
-            image: 'images/results/mood.webp'
+            image: 'images/results/mood.webp',
+            icon: 'images/results/icons/mood.png'
         },
         fashion: {
             displayName: '포인트 센스쟁이',
-            hashtag: '#포인트센스쟁이',
+            track: '이거 어디 거야?',
+            tags: ['#소품', '#데일리룩'],
             title: '가방 속 작은 소품까지 완벽한 무드',
             descriptions: [
                 '"이거 어디 거야?" 소리 들을 때 속으로 제일 뿌듯',
-                '카드지갑·키링·파우치 같은 매일 드는 소품에 진심',
-                '과하지 않으면서 은근히 시선을 끄는 한 끗 선호'
+                '카드지갑·키링·파우치 같은 매일 드는 소품에 진심'
             ],
             shares: [{ label: '스타일', percent: 45 }, { label: '감성', percent: 35 }, { label: '실속', percent: 20 }],
             bestChemistry: 'desk',
             worstChemistry: 'sleep',
-            image: 'images/results/fashion.webp'
+            image: 'images/results/fashion.webp',
+            icon: 'images/results/icons/fashion.png'
         },
         desk: {
             displayName: '데스크 디테일러',
-            hashtag: '#데스크디테일러',
+            track: '키보드 타건 ASMR',
+            tags: ['#셋업', '#장비덕후'],
             title: '효율과 감성, 둘 다 잡는 데스크',
             descriptions: [
                 '데스크테리어와 작업 효율을 동시에 챙기는 편',
-                '손에 닿는 장비와 책상 위 도구의 마감에 진심',
-                '깔끔하게 각 잡힌 내 책상을 보면 마음의 평화'
+                '손에 닿는 장비와 책상 위 도구의 마감에 진심'
             ],
             shares: [{ label: '테크', percent: 46 }, { label: '디테일', percent: 34 }, { label: '실속', percent: 20 }],
             bestChemistry: 'fashion',
             worstChemistry: 'bar',
-            image: 'images/results/desk.webp'
+            image: 'images/results/desk.webp',
+            icon: 'images/results/icons/desk.png'
         },
         sleep: {
             displayName: '집콕 힐링러',
-            hashtag: '#집콕힐링러',
+            track: '알람 끄고 5분 더',
+            tags: ['#꿀잠', '#이불속'],
             title: '이불 밖은 위험해, 여기가 천국',
             descriptions: [
                 '"일단 좀 쉬자"가 내 무의식 속 부동의 1순위',
-                '피부에 닿는 파자마·타월·침구 촉감에 엄청 진심',
-                '약속 없는 주말, 뽀송한 이불 속이 제일 행복함'
+                '피부에 닿는 파자마·타월·침구 촉감에 엄청 진심'
             ],
             shares: [{ label: '힐링', percent: 48 }, { label: '감성', percent: 32 }, { label: '디테일', percent: 20 }],
             bestChemistry: 'mood',
             worstChemistry: 'fashion',
-            image: 'images/results/sleep.webp'
+            image: 'images/results/sleep.webp',
+            icon: 'images/results/icons/sleep.png'
         },
         wellness: {
             displayName: '활력 충전러',
-            hashtag: '#활력충전러',
+            track: '배터리 100%',
+            tags: ['#건강루틴', '#컨디션'],
             title: '내 몸은 소중해, 챙길 건 챙기는 편',
             descriptions: [
                 '"요즘 뭐 챙겨 먹어?" 물어보면 술술 나오는 편',
-                '지치기 쉬운 일상, 체력과 컨디션 관리가 최우선',
-                '몸이 편해야 마음도 여유롭다는 걸 잘 아는 편'
+                '지치기 쉬운 일상, 체력과 컨디션 관리가 최우선'
             ],
             shares: [{ label: '힐링', percent: 45 }, { label: '실속', percent: 33 }, { label: '디테일', percent: 22 }],
             bestChemistry: 'food',
             worstChemistry: 'mood',
-            image: 'images/results/wellness.webp'
+            image: 'images/results/wellness.webp',
+            icon: 'images/results/icons/wellness.png'
         },
         voucher: {
             displayName: '합리적 큐레이터',
-            hashtag: '#합리적큐레이터',
+            track: '장바구니 3일째',
+            tags: ['#실용템', '#실패제로'],
             title: '실패 확률 0%, 가장 똑똑한 취향',
             descriptions: [
                 '예쁜 쓰레기 감별사, 실패 없는 실용성이 1순위',
-                '"사두고 안 쓰는 게 세상에서 제일 아까워"',
-                '필요할 때 내가 원하는 걸 고르는 자유가 최고'
+                '"사두고 안 쓰는 게 세상에서 제일 아까워"'
             ],
             shares: [{ label: '실속', percent: 50 }, { label: '합리', percent: 30 }, { label: '감성', percent: 20 }],
             bestChemistry: 'fashion',
             worstChemistry: 'beauty',
-            image: 'images/results/voucher.webp'
+            image: 'images/results/voucher.webp',
+            icon: 'images/results/icons/voucher.png?v=2'
         }
     }
 };

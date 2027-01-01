@@ -19,20 +19,21 @@ mkdirSync(dist);
 ['css', 'js', 'images'].forEach((name) => {
     cpSync(join(root, name), join(dist, name), {
         recursive: true,
-        filter: (source) => !/[\\/](icon|favicon2|favicon3)\.png$/.test(source)   // 쓰지 않는 큰 원본은 뺍니다.
+        filter: (source) => !/[\\/](icon|favicon2|favicon3|hero_photo)\.png$|[\\/]MINI_ICON$|[\\/]results[\\/][^\\/]+\.html$/.test(source)   // 쓰지 않는 원본은 뺍니다.
     });
 });
 
-// 배포된 사이트에서는 테스트 주소를 /test 로 만듭니다. (PC에서 열 때는 파일 이름을 그대로 씁니다. 연결은 vercel.json)
-const linkScript = join(dist, 'js', 'gaechwi.js');
+// 배포된 사이트에서는 첫 화면을 /, 테스트를 /test, 리포트를 /report 로 엽니다. (PC에서 열 때는 파일 이름을 그대로 씁니다. 연결은 vercel.json)
+const linkScript = join(dist, 'js', 'gaechwi_session.js');
 const linkCode = readFileSync(linkScript, 'utf8');
-if (!linkCode.includes("new URL('gaechwi_test.html'")) {
-    throw new Error('js/gaechwi.js 에서 테스트 주소를 만드는 부분을 찾지 못했습니다.');
+const pages = "{ home: 'gaechwi.html', test: 'gaechwi_test.html', report: 'gaechwi_report.html' }";
+if (!linkCode.includes(pages)) {
+    throw new Error('js/gaechwi_session.js 에서 페이지 주소(PAGES)를 찾지 못했습니다.');
 }
-writeFileSync(linkScript, linkCode.replace("new URL('gaechwi_test.html'", "new URL('test'"));
+writeFileSync(linkScript, linkCode.replace(pages, "{ home: './', test: 'test', report: 'report' }"));
 
 const missing = [];
-['gaechwi.html', 'gaechwi_test.html'].forEach((name) => {
+['gaechwi.html', 'gaechwi_test.html', 'gaechwi_report.html'].forEach((name) => {
     const html = readFileSync(join(root, name), 'utf8').replaceAll(DEFAULT_ORIGIN, origin);
     const links = [...html.matchAll(/(?:href|src|content)="([^"]+)"/g)].map((match) => match[1].replace(origin + '/', ''));
     links.filter((link) => /^(css|js|images)\//.test(link)).forEach((link) => {

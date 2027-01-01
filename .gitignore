@@ -1,2 +1,9 @@
 .claude/settings.local.json
 node_modules/
+
+# 개취존중 원본 이미지 (용량이 커서 PC에만 보관)
+gaechwi/originals/
+
+# 로컬 환경 변수 (Redis 토큰 등)
+.env*.local
+.env

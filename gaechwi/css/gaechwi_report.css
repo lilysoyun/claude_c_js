@@ -1,0 +1,334 @@
+/* 선물 취향 리포트 · 스타일
+ * 색·유리·버튼·고지 문구는 gaechwi_test.css 를 함께 쓰고, 여기에는 리포트에만 있는 것을 둡니다.
+ */
+
+.view--report {
+    gap: 14px;
+    padding-right: 16px;
+    padding-left: 16px;
+}
+
+.report-header__brand {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-top: -12px;
+    color: var(--muted);
+    font-size: 11.5px;
+}
+
+.report-header__title {
+    margin-top: 6px;
+    color: var(--ink);
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: -0.04em;
+    text-wrap: balance;
+}
+
+.report-card {
+    padding: 20px 18px;
+    border-radius: 26px;
+}
+
+.report-card__title {
+    color: var(--ink);
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: -0.03em;
+}
+
+.report-card__label {
+    color: var(--muted);
+    font-size: 12.5px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+}
+
+/* ---------- 원픽 ---------- */
+
+.pick__photo {
+    display: block;
+    margin-top: 14px;
+    overflow: hidden;
+    aspect-ratio: 1;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.6);
+}
+
+.report-photo {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.report-photo.is-broken {
+    visibility: hidden;
+}
+
+.pick__brand {
+    margin-top: 16px;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.pick__name {
+    margin-top: 2px;
+    color: var(--ink);
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.45;
+    letter-spacing: -0.03em;
+}
+
+.pick__price {
+    margin-top: 8px;
+    color: var(--ink);
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+}
+
+.pick__price-label {
+    color: var(--muted);
+    font-size: 12.5px;
+    font-weight: 500;
+}
+
+.pick__note {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(75, 84, 144, 0.1);
+    color: #3B4260;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.pick__caution {
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.report-card .shop-link__notice {
+    margin-top: 18px;
+}
+
+/* ---------- 취향 알고리즘 ---------- */
+
+.taste {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 12px;
+}
+
+.taste__avatar {
+    flex: none;
+    width: 64px;
+    height: 64px;
+    overflow: hidden;
+    border: 2px solid #FFFFFF;
+    border-radius: 50%;
+    background: #FFFFFF;
+}
+
+/* 원본은 여백이 넓어 조금 확대해서 보여줍니다. */
+.taste__icon {
+    display: block;
+    width: 100%;
+    height: 100%;
+    transform: scale(1.25);
+}
+
+.taste__name {
+    color: var(--ink);
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+}
+
+.taste__track {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.taste__summary {
+    margin-top: 14px;
+    color: #3E455E;
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+}
+
+.taste__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+}
+
+.taste__tag {
+    padding: 3px 10px;
+    border: 1px solid rgba(20, 30, 56, 0.1);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.5);
+    color: #4A5169;
+    font-size: 12.5px;
+    font-weight: 600;
+}
+
+/* ---------- 다른 가격대 ---------- */
+
+.alternatives {
+    padding-top: 6px;
+    padding-bottom: 6px;
+}
+
+.alternatives[open] {
+    padding-bottom: 14px;
+}
+
+.alternatives__summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 48px;
+    color: var(--ink);
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    list-style: none;
+    cursor: pointer;
+}
+
+.alternatives__summary::-webkit-details-marker {
+    display: none;
+}
+
+.alternatives__summary::after {
+    content: "";
+    width: 8px;
+    height: 8px;
+    margin: -4px 4px 0 0;
+    border-right: 1.8px solid var(--muted);
+    border-bottom: 1.8px solid var(--muted);
+    transform: rotate(45deg);
+    transition: transform 220ms var(--ease);
+}
+
+.alternatives[open] .alternatives__summary::after {
+    margin-top: 4px;
+    transform: rotate(225deg);
+}
+
+.alternatives__summary:focus-visible {
+    outline: 2px solid #4B5490;
+    outline-offset: 3px;
+    border-radius: 12px;
+}
+
+.alternatives .shop-link__notice {
+    margin-top: 4px;
+}
+
+.alternative {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+    color: var(--muted);
+}
+
+.alternatives__list li + li {
+    border-top: 1px solid rgba(33, 41, 61, 0.09);
+}
+
+.alternative__photo {
+    flex: none;
+    width: 72px;
+    height: 72px;
+    overflow: hidden;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.6);
+}
+
+.alternative__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.alternative__brand,
+.alternative__note {
+    font-size: 12px;
+}
+
+.alternative__name {
+    overflow: hidden;
+    color: var(--ink);
+    font-size: 14px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.alternative__price {
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+/* ---------- 대기 중 ---------- */
+
+.report-card--pending {
+    padding: 32px 20px 20px;
+    text-align: center;
+}
+
+.pending__mark {
+    font-size: 30px;
+    line-height: 1.2;
+}
+
+.report-card--pending .report-card__title {
+    margin-top: 10px;
+}
+
+.pending__text {
+    margin: 8px 0 20px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.report-card--pending .button + .button {
+    margin-top: 10px;
+}
+
+.report-card .button:disabled {
+    opacity: 0.55;
+}
+
+.view--report .footer {
+    margin-top: 8px;
+}
+
+/* 마지막 단어만 다음 줄로 떨어지지 않게 합니다. */
+.view--report :is(.delivery-guide, .shop-link__notice) {
+    text-wrap: balance;
+}
+
+/* 이름이 길어도 구매 버튼을 한 줄로 둡니다. */
+@media (max-width: 359px) {
+    .report-card .button {
+        padding: 0 6px;
+        font-size: 14px;
+        white-space: nowrap;
+    }
+}

@@ -3,9 +3,10 @@
     'use strict';
 
     var DATA = window.GAECHWI_TEST_DATA;
-    var BASE = window.GAECHWI_DATA;          // 조건(예산·성별·순간)
+    var BASE = window.GAECHWI_DATA;          // 조건(예산·전달 방식·순간)
     var SHOP = window.GAECHWI_PRODUCTS;      // 추천 상품과 추천 함수
     var ART = window.GAECHWI_TEST_ART;
+    var SESSION = window.GAECHWI_SESSION;    // 보낸 사람의 조건을 불러오고 결과를 저장하는 API
     var QUESTIONS = DATA.questions;
     var TOTAL = QUESTIONS.length;
     var TYPE_KEYS = Object.keys(DATA.types);
@@ -14,7 +15,7 @@
     var SHARE_COLORS = ['#A9A3DB', '#EDB995', '#8FC3BD'];   // 구성비 바의 색 (비율이 큰 순서)
     var LIVE_TEXT = 'LIVE • 알고리즘 해독 완료';
     var TYPE_LABEL = '나의 알고리즘';   // 결과 제목 위 문구 (모든 유형 공통)
-    var REEL_ICONS = [['heart'], ['bookmark'], ['wave', 'note']];   // 한 묶음이 한 줄
+    var REEL_ICONS = ['heart', 'bookmark', 'note'];   // 위에서 아래 순서
 
     var TEST_NAME = '내 무의식 알고리즘 해독기';
     var STORAGE_PREFIX = 'gaechwi:decoder:';
@@ -37,6 +38,7 @@
     var saving = false;
     var memory = {};         // 저장소를 쓸 수 없을 때의 임시 보관
     var revealed = '';       // REVEAL_KEY 의 값 (저장소를 쓸 수 없을 때도 씁니다)
+    var giver = null;        // 열려 있는 세션 { id, session }. session 의 예산은 추천에만 쓰고 화면에 표시하지 않습니다.
     var current = null;      // 지금 보고 있는 선택·결과 { answers, result, gifts, selectedGiftId: 고른 선물 id (없으면 '') }
 
     function icon(path) {
@@ -99,21 +101,27 @@
      * #/q1 ~ #/q9   질문
      * #/pick        결과 직전 선물 고르기
      * #/result      결과 (a 값이 있으면 공유받은 결과)
-     * 뒤에 붙는 t·b·g·o 는 gaechwi.html 의 링크 만들기에서 넘어온 값입니다.
+     * #/g/{id}      세션 링크의 인트로. 질문부터 결과까지 #/g/{id}/q1 처럼 뒤에 붙습니다.
+     * 뒤에 붙는 t·b·d·o 는 gaechwi.html 의 링크 만들기에서 넘어온 값입니다. (이전 링크의 g 는 읽지 않습니다)
+     * 이전 링크에 남아 있는 to(이름)도 읽지 않습니다.
      */
 
     function parseRoute() {
         var raw = window.location.hash.replace(/^#/, '') || '/';
         var idx = raw.indexOf('?');
+        var path = idx === -1 ? raw : raw.slice(0, idx);
+        var match = /^\/g\/([^/]*)(\/.*)?$/.exec(path);
         return {
-            path: idx === -1 ? raw : raw.slice(0, idx),
+            path: match ? match[2] || '/' : path,
+            sessionId: match ? match[1] : '',
             query: idx === -1 ? '' : raw.slice(idx),
             params: new URLSearchParams(idx === -1 ? '' : raw.slice(idx + 1))
         };
     }
 
     function go(path, replace) {
-        var hash = '#' + path + parseRoute().query;
+        var here = parseRoute();
+        var hash = '#' + (here.sessionId ? '/g/' + here.sessionId + (path === '/' ? '' : path) : path) + here.query;
         if (hash === window.location.hash) {
             route();
         } else if (replace) {
@@ -123,20 +131,32 @@
         }
     }
 
+    // 보낸 사람이 정한 값 (세션 링크는 서버에서, 이전 링크는 주소에서 읽습니다)
+    // 받는 사람 이름(to)은 선물 테스트라는 것이 드러나므로 이 페이지에서 쓰지 않습니다.
+    function conditions() {
+        var here = parseRoute();
+        if (here.sessionId) {
+            return giver && giver.id === here.sessionId ? giver.session : {};
+        }
+        return { budget: here.params.get('b'), delivery: here.params.get('d'), occasion: here.params.get('o') };
+    }
+
     // 조건 값은 있는 것만 씁니다. 잘못된 값은 없는 것으로 봅니다.
-    function readConfig(params) {
+    function readConfig() {
+        var values = conditions();
         return {
-            budget: findById(BASE.budgets, params.get('b')),
-            gender: findById(BASE.genders, params.get('g')),
-            occasion: findById(BASE.occasions, params.get('o'))
+            budget: findById(BASE.budgets, values.budget),
+            delivery: findById(BASE.deliveries, values.delivery),
+            occasion: findById(BASE.occasions, values.occasion)
         };
     }
 
     /* ---------- 진행 상태 (탭을 닫기 전까지 유지) ---------- */
 
     function storageKey() {
-        var id = parseRoute().params.get('t');
-        return STORAGE_PREFIX + (/^[a-z0-9]{6,16}$/.test(id || '') ? id : 'direct');
+        var here = parseRoute();
+        var id = here.sessionId || here.params.get('t');
+        return STORAGE_PREFIX + (/^[A-Za-z0-9]{6,16}$/.test(id || '') ? id : 'direct');
     }
 
     // 문항별 선택지 순서는 시작할 때 한 번만 섞어 저장합니다.
@@ -230,14 +250,16 @@
     }
 
     /* ---------- 결과 공유 링크 ----------
-     * 답변 번호(a)와 고른 선물(s)만 담습니다. 예산 등 보낸 사람이 정한 조건은 넣지 않습니다.
+     * 답변 번호(a), 고른 선물(s), 전달 방식(d)을 담습니다. d 는 있을 때만 넣습니다. 예산 등 나머지 조건은 넣지 않습니다.
      */
 
     function resultLink() {
         var answers = QUESTIONS.map(function (question) {
             return current.answers[question.id].slice(-1);
         }).join('');
-        return window.location.href.split('#')[0] + '#/result?a=' + answers + '&s=' + current.selectedGiftId;
+        var delivery = readConfig().delivery;
+        return window.location.href.split('#')[0] + '#/result?a=' + answers + '&s=' + current.selectedGiftId +
+            (delivery && delivery.id !== 'any' ? '&d=' + delivery.id : '');
     }
 
     function readSharedResult(params) {
@@ -367,7 +389,7 @@
         setView(
             '<section class="view view--intro">' +
                 '<div class="intro__head">' +
-                '<p class="intro__badge glass">' + lineIcon('sparkle') + TEST_NAME + '</p>' +
+                '<p class="intro__badge glass">' + lineIcon('sparkle') + '<span>' + TEST_NAME + '</span></p>' +
                 '<h1 class="intro__title">이 릴스는 왜<br>나에게 떴을까?</h1>' +
                 '<p class="intro__lead">무심코 한 9개의 선택으로 내 무의식 해독하기</p>' +
                 '<p class="intro__time">' + lineIcon('bolt') + '9문항 • 약 2분 소요</p>' +
@@ -528,7 +550,9 @@
             '</section>',
             '.pick-title'
         );
-        new Image().src = DATA.types[current.result.type].image;   // 결과 그림을 미리 받아 둡니다.
+        // 결과 그림과 캐릭터를 미리 받아 둡니다.
+        new Image().src = DATA.types[current.result.type].image;
+        new Image().src = DATA.types[current.result.type].icon;
         updatePick();
     }
 
@@ -603,9 +627,17 @@
         return '<div class="reel">' +
             '<img class="reel__image" src="' + type.image + '" alt="" width="1200" height="1200">' +
             '<span class="reel__scrim" aria-hidden="true"></span>' +
-            '<div class="reel__icons" aria-hidden="true">' + REEL_ICONS.map(function (row) { return '<span class="reel__row">' + row.map(lineIcon).join('') + '</span>'; }).join('') + '</div>' +
-            '<p class="reel__tag">' + esc(type.hashtag) + '</p>' +
-            '<div class="reel__line" aria-hidden="true"></div>' +
+            '<div class="reel__icons" aria-hidden="true">' + REEL_ICONS.map(lineIcon).join('') + '</div>' +
+            '<div class="reel__profile' + (type.darkImage ? ' reel__profile--light' : '') + '">' +
+                '<span class="reel__avatar"><img class="reel__avatar-image" src="' + type.icon + '" alt="" width="36" height="36"></span>' +
+                '<div class="reel__names">' +
+                    '<p class="reel__name">' + esc(type.displayName) + '</p>' +
+                    '<p class="reel__track"><span aria-hidden="true">♫</span> ' + esc(type.track) + '</p>' +
+                '</div>' +
+            '</div>' +
+            '<span class="reel__more' + (type.darkImage ? ' reel__more--light' : '') + '" aria-hidden="true">' + lineIcon('more') + '</span>' +
+            '<ul class="reel__tags">' + type.tags.map(function (tag) { return '<li class="reel__tag">' + esc(tag) + '</li>'; }).join('') + '</ul>' +
+            '<div class="reel__line" aria-hidden="true"><span class="reel__dot"></span></div>' +
         '</div>';
     }
 
@@ -615,10 +647,18 @@
         if (!gift) {
             return '';
         }
-        return '<div class="one-pick">' +
-            '<p class="one-pick__text">알고리즘 추천 원픽: <strong>' + esc(gift.brand + ' ' + gift.name) + '</strong></p>' +
-            (shared ? '' : '<button type="button" class="one-pick__change" data-action="repick" aria-label="원픽 변경">변경</button>') +
+        return (shared ? deliveryGuide() : '') + '<div class="one-pick">' +
+            '<p class="one-pick__text"><span class="one-pick__label">알고리즘 추천 원픽:</span> <span class="one-pick__name">' + esc(gift.brand + ' ' + gift.name) + '</span></p>' +
+            (shared || parseRoute().sessionId ? '' : '<button type="button" class="one-pick__change" data-action="repick" aria-label="원픽 변경">변경</button>') +
         '</div>' + (shared ? shopLink(gift) : '');
+    }
+
+    // 선물할 사람에게만 보이는 한 줄 안내. 전달 방식을 정하지 않은 링크에서는 보여주지 않습니다.
+    function deliveryGuide() {
+        var delivery = readConfig().delivery;
+        return delivery && delivery.guide
+            ? '<p class="delivery-guide">' + esc(delivery.guide) + '</p>'
+            : '';
     }
 
     // 판매처에는 가격이 나오므로 공유받은 결과(선물할 사람이 보는 화면)에서만 보여줍니다.
@@ -651,8 +691,104 @@
         return last !== id;
     }
 
+    // 선물 링크 만들기 배너. 지금은 결과 화면에 노출하지 않으며, 다시 쓸 때 renderResult 에 넣습니다.
+    function makeLinkBanner() {
+        return '<a class="make-link glass" href="gaechwi.html#/create"><span>실패 없는 센스 있는 선물,<br><strong>선물 취향 링크 만들기</strong></span>' + ICONS.arrow + '</a>';
+    }
+
+    /* ---------- 세션: 보낸 사람의 조건 불러오기와 결과 자동 저장 ---------- */
+
+    // 불러오는 중이거나 열 수 없을 때의 화면. button 이 있으면 다시 시도할 수 있습니다.
+    function renderMessage(title, text, canReload) {
+        setView(
+            '<section class="view view--loading">' +
+                '<div class="message glass">' +
+                    '<h1 class="message__title">' + esc(title) + '</h1>' +
+                    (text ? '<p class="message__text">' + esc(text) + '</p>' : waveform()) +
+                    (canReload ? '<button type="button" class="button button--navy" data-action="reload">다시 불러오기</button>' : '') +
+                '</div>' +
+            '</section>',
+            '.message__title'
+        );
+    }
+
+    function renderBrokenLink() {
+        renderMessage('링크를 열 수 없어요', '주소가 잘못되었거나 30일이 지나 사라진 링크예요. 보내주신 분께 링크를 다시 받아 주세요.');
+    }
+
+    function loadGiver(id) {
+        renderMessage('테스트를 불러오고 있어요');
+        SESSION.get(id).then(function (session) {
+            if (parseRoute().sessionId === id) {
+                giver = { id: id, session: session };
+                route();
+            }
+        }).catch(function (error) {
+            if (parseRoute().sessionId !== id) {
+                return;
+            }
+            if (error.status === 404) {
+                renderBrokenLink();
+            } else {
+                renderMessage('테스트를 불러오지 못했어요', '연결 상태를 확인하고 다시 시도해 주세요.', true);
+            }
+        });
+    }
+
+    // 이미 저장된 친구의 결과. 지금 문항·유형과 맞지 않으면 null
+    function readSavedResult(saved) {
+        var answers = saved && DATA.types[saved.typeKey] ? SESSION.fromNumbers(QUESTIONS, saved.answers) : null;
+        if (!answers) {
+            return null;
+        }
+        var result = scoreAnswers(answers);
+        result.type = saved.typeKey;
+        return { answers: answers, result: result, gifts: [], selectedGiftId: saved.pickedProductId };
+    }
+
+    function renderSaveStatus(status) {
+        var box = app.querySelector('.save-status');
+        if (!box) {
+            return;
+        }
+        box.setAttribute('data-status', status);
+        box.innerHTML = {
+            saving: '취향 리포트를 전달하고 있어요',
+            saved: '✓ 선물 보낸 분에게 나의 취향 리포트가 자동 전달되었어요',
+            failed: '<span>리포트를 전달하지 못했어요</span><button type="button" class="save-status__retry" data-action="resend">다시 보내기</button>'
+        }[status];
+    }
+
+    // 다른 기기에서 먼저 끝낸 결과를 덮어쓰지 않도록, 저장하기 직전에 상태를 한 번 더 확인합니다.
+    function sendResult() {
+        var target = giver;
+        var payload = {
+            typeKey: current.result.type,
+            pickedProductId: current.selectedGiftId,
+            answers: SESSION.toNumbers(QUESTIONS, current.answers)
+        };
+        renderSaveStatus('saving');
+        SESSION.get(target.id).then(function (session) {
+            return session.status === 'completed' ? session : SESSION.complete(target.id, payload);
+        }).then(function (session) {
+            var saved = session.friendResult;
+            var mine = saved.typeKey === payload.typeKey && saved.pickedProductId === payload.pickedProductId &&
+                String(saved.answers) === String(payload.answers);
+            target.session = session;
+            if (mine) {
+                renderSaveStatus('saved');
+            } else if (giver === target && parseRoute().sessionId === target.id) {
+                route();   // 먼저 저장된 결과를 보여줍니다.
+            }
+        }).catch(function () {
+            renderSaveStatus('failed');
+        });
+    }
+
     function renderResult(shared) {
         var type = DATA.types[current.result.type];
+        var inSession = !shared && Boolean(parseRoute().sessionId);
+        var completed = inSession && giver.session.status === 'completed';
         setView(
             '<section class="view view--result' + (isFirstReveal(shared) ? ' is-revealing' : '') + '">' +
                 '<header class="result-header">' +
@@ -660,6 +796,7 @@
                     '<h1 class="result-header__title">내 무의식 알고리즘 해독 결과</h1>' +
                     '<button type="button" class="icon-button" data-action="share" aria-label="결과 공유하기">' + ICONS.share + '</button>' +
                 '</header>' +
+                (inSession && !completed ? '<div class="save-status glass" role="status"></div>' : '') +
                 '<article class="phone">' +
                     '<span class="phone__key phone__key--mute" aria-hidden="true"></span>' +
                     '<span class="phone__key phone__key--up" aria-hidden="true"></span>' +
@@ -682,13 +819,16 @@
                     '<button type="button" class="button button--light" data-action="share">' + ICONS.chat + '카톡으로 결과 공유</button>' +
                 '</div>' +
                 onePick(shared) +
-                '<a class="make-link glass" href="gaechwi.html#/create"><span>실패 없는 센스 있는 선물,<br><strong>선물 취향 링크 만들기</strong></span>' + ICONS.arrow + '</a>' +
-                '<footer class="footer">' + footerText() +
-                    (shared ? '' : '<button type="button" class="retry-button" data-action="retry">테스트 다시하기' + lineIcon('refresh') + '</button>') +
-                '</footer>' +
+                (completed ? '<a class="button button--light report-link" href="' + esc(SESSION.reportUrl(giver.id)) + '">🎁 선물 보낸 분 전용 리포트 열기 →</a>' : '') +
+                // 전달한 결과는 바꿀 수 없으므로 세션 링크에서는 다시하기와 원픽 변경을 보여주지 않습니다.
+                (shared || inSession ? '' : '<button type="button" class="retry-button" data-action="retry">테스트 다시하기' + lineIcon('refresh') + '</button>') +
+                '<footer class="footer">' + footerText() + '</footer>' +
             '</section>',
             '.id-card__title'
         );
+        if (inSession && !completed) {
+            sendResult();
+        }
     }
 
     function handleRetry() {
@@ -804,7 +944,7 @@
         });
     }
 
-    function drawCard(result, art) {
+    function drawCard(result, art, avatar) {
         var type = DATA.types[result.type];
         var canvas = document.createElement('canvas');
         var ctx = canvas.getContext('2d');
@@ -941,7 +1081,7 @@
         ctx.fillRect(-1, -1, 2, 2);
         ctx.restore();
         // 아이콘 [이름, 오른쪽 끝에서 중심까지, 아래 끝에서 중심까지, 크기]
-        [['heart', 40, 158, 36], ['bookmark', 40, 104, 36], ['wave', 88, 52, 32], ['note', 38, 52, 32]].forEach(function (item) {
+        [['heart', 40, 169, 36], ['bookmark', 40, 115, 36], ['note', 40, 61, 36]].forEach(function (item) {
             var shape = new Path2D(ART.icons[item[0]].join(' '));
             ctx.save();
             ctx.shadowColor = 'rgba(24, 28, 46, 0.42)';
@@ -958,15 +1098,45 @@
         });
         var lineTop = reelTop + reelHeight - 26;
         fill(left + 28, lineTop, inner - 56, 2, 1, 'rgba(255, 255, 255, 0.55)');
-        fill(left + 28, lineTop, (inner - 56) * 0.62, 2, 1, '#FFFFFF');
-        dot(left + 28 + (inner - 56) * 0.62, lineTop + 1, 6, '#FFFFFF');
+        fill(left + 28, lineTop, (inner - 56) * 0.45, 2, 1, '#FFFFFF');
+        dot(left + 28 + (inner - 56) * 0.45, lineTop + 1, 6, '#FFFFFF');
 
-        ctx.save();
-        ctx.shadowColor = 'rgba(24, 28, 46, 0.35)';
-        ctx.shadowBlur = 14;   // 그림자는 캔버스 배율(2배)의 영향을 받지 않습니다.
-        ctx.shadowOffsetY = 4;
-        text(type.hashtag, left + 22, lineTop - 28, '500 22px', 'rgba(255, 255, 255, 0.96)', 'left', inner - 120);
-        ctx.restore();
+        // 왼쪽 위 프로필: 캐릭터 그림(화면처럼 1.25배 확대) + 유형명 + 음원
+        var topColor = type.darkImage ? '#FFFFFF' : '#181C2E';
+        var avatarX = left + 54;
+        var avatarY = reelTop + 50;
+        dot(avatarX, avatarY, 32, '#FFFFFF');
+        if (avatar) {
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(avatarX, avatarY, 29.5, 0, Math.PI * 2);
+            ctx.clip();
+            ctx.imageSmoothingQuality = 'high';
+            ctx.drawImage(avatar, avatarX - 37, avatarY - 37, 74, 74);
+            ctx.restore();
+        }
+        text(type.displayName, left + 98, avatarY - 12, '600 26px', topColor, 'left');
+        ctx.globalAlpha = 0.8;
+        text('♫ ' + type.track, left + 98, avatarY + 18, '500 19px', topColor, 'left');
+        ctx.globalAlpha = 1;
+
+        // 오른쪽 위 더보기: 아래 아이콘들과 같은 세로줄에 맞춥니다.
+        [-12.5, 0, 12.5].forEach(function (gap) {
+            dot(left + inner - 40 + gap, avatarY, 2.7, topColor);
+        });
+
+        // 왼쪽 아래 해시태그
+        var tagLeft = left + 20;
+        type.tags.forEach(function (tag) {
+            ctx.font = '600 19px ' + FONT;
+            var tagWidth = ctx.measureText(tag).width + 24;
+            fill(tagLeft, lineTop - 46, tagWidth, 34, 17, 'rgba(24, 28, 46, 0.46)');
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.34)';
+            ctx.lineWidth = 1.5;
+            ctx.stroke();
+            text(tag, tagLeft + 12, lineTop - 28, '600 19px', '#FFFFFF', 'left');
+            tagLeft += tagWidth + 7;
+        });
 
         text(TYPE_LABEL, center, typeTop, '500 23px', '#6D7185', 'center', inner);
         text(type.title, center, typeTop + 44, '700 41px', '#181C2E', 'center', inner);
@@ -1030,8 +1200,10 @@
         var fonts = document.fonts ? Promise.all(['500', '600', '700', '800'].map(function (weight) {
             return document.fonts.load(weight + ' 20px "Pretendard Variable"', text);
         })).catch(function () {}) : Promise.resolve();
-        return Promise.all([loadImage(type.image).catch(function () { return null; }), fonts]).then(function (loaded) {
-            var canvas = drawCard(result, loaded[0]);
+        return Promise.all([type.image, type.icon].map(function (src) {
+            return loadImage(src).catch(function () { return null; });
+        }).concat(fonts)).then(function (loaded) {
+            var canvas = drawCard(result, loaded[0], loaded[1]);
             return new Promise(function (resolve, reject) {
                 canvas.toBlob(function (blob) {
                     if (blob) {
@@ -1086,6 +1258,25 @@
         }
 
         var here = parseRoute();
+        if (here.sessionId) {
+            if (!SESSION.isId(here.sessionId)) {
+                renderBrokenLink();
+                return;
+            }
+            if (!giver || giver.id !== here.sessionId) {
+                loadGiver(here.sessionId);
+                return;
+            }
+            if (giver.session.status === 'completed') {
+                current = readSavedResult(giver.session.friendResult);
+                if (current) {
+                    renderResult(false);
+                } else {
+                    renderMessage('결과를 불러올 수 없어요', '테스트가 바뀌어 이전 결과를 보여드릴 수 없어요.');
+                }
+                return;
+            }
+        }
         var state = loadState();
         var index = questionIndex();
 
@@ -1113,7 +1304,7 @@
                 return;
             }
             var result = scoreAnswers(state.answers);
-            var gifts = pickGifts(result, readConfig(here.params));
+            var gifts = pickGifts(result, readConfig());
             current = {
                 answers: state.answers,
                 result: result,
@@ -1172,6 +1363,12 @@
                 break;
             case 'repick':
                 go('/pick');
+                break;
+            case 'reload':
+                route();
+                break;
+            case 'resend':
+                sendResult();
                 break;
             case 'save':
                 handleSave();

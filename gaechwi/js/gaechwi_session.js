@@ -1,0 +1,105 @@
+/*
+ * 세션 (선물 조건과 친구의 결과) · 세 페이지 공용
+ *
+ * - 서버의 /api/sessions 를 부르고, 내가 만든 세션을 이 브라우저에 최근 5개까지 기억합니다.
+ * - 세션에는 예산이 들어 있습니다. 받는 사람 화면에서는 추천에만 쓰고 표시하지 않습니다.
+ */
+(function () {
+    'use strict';
+
+    // 배포할 때 scripts/build.mjs 가 './' · 'test' · 'report' 로 바꿉니다.
+    var PAGES = { home: 'gaechwi.html', test: 'gaechwi_test.html', report: 'gaechwi_report.html' };
+
+    var API = '/api/sessions';
+    var TIMEOUT_MS = 12000;
+    var MINE_KEY = 'gaechwi_my_sessions';
+    var MINE_MAX = 5;
+
+    function isId(id) {
+        return typeof id === 'string' && /^[A-Za-z0-9]{6}$/.test(id);
+    }
+
+    function pageUrl(name) {
+        return new URL(PAGES[name], window.location.href.split(/[?#]/)[0]).href;
+    }
+
+    // 실패하면 status(응답이 없으면 0)를 담은 오류로 거절합니다.
+    function request(path, method, body) {
+        var controller = new AbortController();
+        var timer = setTimeout(function () { controller.abort(); }, TIMEOUT_MS);
+        var options = { method: method, signal: controller.signal };
+        if (body) {
+            options.headers = { 'Content-Type': 'application/json' };
+            options.body = JSON.stringify(body);
+        }
+        return window.fetch(API + path, options).then(function (response) {
+            if (!response.ok) {
+                var error = new Error('세션 API 오류 ' + response.status);
+                error.status = response.status;
+                throw error;
+            }
+            return response.json();
+        }).finally(function () {
+            clearTimeout(timer);
+        });
+    }
+
+    /* ---------- 내가 만든 세션 (최신 순) ---------- */
+
+    function readMine() {
+        try {
+            var list = JSON.parse(window.localStorage.getItem(MINE_KEY));
+            return Array.isArray(list) ? list.filter(function (item) { return item && isId(item.id); }) : [];
+        } catch (error) {
+            return [];
+        }
+    }
+
+    function writeMine(list) {
+        try {
+            window.localStorage.setItem(MINE_KEY, JSON.stringify(list));
+        } catch (error) {
+            // 기억하지 못해도 보낸 링크를 다시 누르면 결과를 볼 수 있습니다.
+        }
+    }
+
+    function withoutId(id) {
+        return readMine().filter(function (item) { return item.id !== id; });
+    }
+
+    /* ---------- 답변 변환: { q1: 'q1-2', ... } ↔ [2, ...] ---------- */
+
+    function toNumbers(questions, answers) {
+        return questions.map(function (question) { return Number(answers[question.id].split('-')[1]); });
+    }
+
+    // 문항과 맞지 않으면 null
+    function fromNumbers(questions, numbers) {
+        if (!Array.isArray(numbers) || numbers.length !== questions.length) {
+            return null;
+        }
+        var answers = {};
+        var valid = questions.every(function (question, index) {
+            var id = question.id + '-' + numbers[index];
+            answers[question.id] = id;
+            return question.options.some(function (option) { return option.id === id; });
+        });
+        return valid ? answers : null;
+    }
+
+    window.GAECHWI_SESSION = {
+        isId: isId,
+        pageUrl: pageUrl,
+        // 테스트 페이지 주소로 보내야 카톡 미리보기에 테스트 그림이 나옵니다. (첫 화면의 #/g/{id} 도 gaechwi.js 가 이 주소로 넘깁니다)
+        shareUrl: function (id) { return pageUrl('test') + '#/g/' + id; },
+        reportUrl: function (id) { return pageUrl('report') + '#/report/' + id; },
+        create: function (values) { return request('', 'POST', values); },
+        get: function (id) { return request('/' + id, 'GET'); },
+        complete: function (id, result) { return request('/' + id, 'PATCH', result); },
+        remember: function (item) { writeMine([item].concat(withoutId(item.id)).slice(0, MINE_MAX)); },
+        forget: function (id) { writeMine(withoutId(id)); },
+        latest: function () { return readMine()[0] || null; },
+        toNumbers: toNumbers,
+        fromNumbers: fromNumbers
+    };
+})();

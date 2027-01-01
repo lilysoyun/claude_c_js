@@ -1,11 +1,14 @@
 {
     "name": "c-js",
     "private": true,
-    "scripts": {
-        "fetch-gifts": "node scripts/fetchDemoGifts.ts"
-    },
     "devDependencies": {
         "playwright": "^1.66.1"
     },
-    "type": "module"
+    "type": "module",
+    "dependencies": {
+        "@upstash/redis": "^1.41.1"
+    },
+    "scripts": {
+        "test": "node --test \"tests/**/*.test.js\""
+    }
 }

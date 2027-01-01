@@ -2,6 +2,7 @@
     'use strict';
 
     var DATA = window.GAECHWI_DATA;
+    var SESSION = window.GAECHWI_SESSION;
     var STORAGE_PREFIX = 'gaechwi:test:';
     var TRANSITION_MS = 280;     // 답변을 고른 뒤 선택 표시를 보여주는 시간
     var TOAST_MS = 2000;
@@ -13,6 +14,7 @@
 
     // 조건 설정 항목 (폼 생성과 설정값 검증에 함께 사용)
     var FIELDS = [
+        { key: 'occasion', label: '어떤 날의 선물인가요?', list: DATA.occasions, columns: 3 },
         {
             key: 'budget',
             label: '어느 정도 가격대가 좋을까요?',
@@ -20,8 +22,7 @@
             columns: 2,
             help: '평소 판매가 기준으로 행사나 쿠폰에 따라 달라질 수 있어요'
         },
-        { key: 'gender', label: '받는 분의 성별', list: DATA.genders, columns: 3 },
-        { key: 'occasion', label: '선물하는 순간', list: DATA.occasions, columns: 3 }
+        { key: 'delivery', label: '어떻게 전달할 예정인가요?', list: DATA.deliveries, columns: 3, initial: 'any' }
     ];
 
     function icon(name, path) {
@@ -33,7 +34,8 @@
         close: icon('close', 'M6 6l12 12M18 6L6 18'),
         next: icon('next', 'M9 5l7 7-7 7'),
         arrow: icon('arrow', 'M7 17L17 7M8 7h9v9'),
-        lock: icon('lock', 'M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3'),
+        chat: icon('chat', 'M12 4C6.5 4 2 7.4 2 11.7c0 2.7 1.8 5 4.5 6.4L5.7 21.5l4.1-2.5c.7.1 1.5.2 2.2.2 5.5 0 10-3.3 10-7.5S17.5 4 12 4z'),   // gaechwi_test.js 와 같은 모양
+        lock: icon('lock', 'M6 10.5h12v9H6zM8.5 10.5v-3a3.5 3.5 0 0 1 7 0v3'),
         heart: icon('heart', 'M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z')
     };
 
@@ -41,8 +43,7 @@
     var CREATE_HINTS = [
         '링크를 만들기 전까지는 언제든 다시 고를 수 있어요',
         '마지막 선택지만 골라주시면 바로 링크가 만들어져요',
-        '남은 두 가지만 골라주시면 바로 링크가 만들어져요',
-        '세 가지만 골라주시면 바로 링크가 만들어져요'
+        '남은 두 가지만 골라주시면 바로 링크가 만들어져요'
     ];
 
     // DOM 선택은 CSS 선택자로만 합니다.
@@ -105,17 +106,13 @@
                 params.set(key, values[key]);
             }
         });
-        return params.toString();
+        return params.toString().replace(/\+/g, '%20');   // 띄어쓰기가 + 로 남지 않게 합니다. (encodeURIComponent 와 같은 표기)
     }
 
-    function baseUrl() {
-        // 접속 주소에 붙은 ? 값이 공유 링크에 섞이지 않도록 주소만 남깁니다.
-        return window.location.href.split(/[?#]/)[0];
-    }
-
-    // 받는 분이 진행하는 테스트 페이지 주소. 이전에 보낸 #/test 링크는 이 파일에서 그대로 열립니다.
+    // 세션 없이 조건을 주소에 담은 테스트 페이지 주소. 결과가 저장되지 않아 미리보기에 씁니다.
+    // 이전에 보낸 #/test 링크는 이 파일에서 그대로 열립니다.
     function recipientUrl(config, testId) {
-        return new URL('gaechwi_test.html', baseUrl()).href + '#/?' + linkQuery(config, testId, false);
+        return SESSION.pageUrl('test') + '#/?' + linkQuery(config, testId, false);
     }
 
     /* ---------- 주소(해시) 라우팅 ---------- */
@@ -128,14 +125,17 @@
         return { path: path.replace(/\/+$/, '') || '/', params: params };
     }
 
-    // 조건 객체 { budget, gender, occasion } 를 주소에서 읽습니다. 하나라도 잘못되면 null
+    // 조건 객체 { to, budget, delivery, occasion } 를 주소에서 읽습니다. 예산이나 순간이 잘못되면 null
+    // 받는 사람 이름(to)은 없으면 빈 문자열입니다.
+    // 전달 방식(d)은 없거나 잘못되어도 'any' 로 봅니다. 이전 링크에 남아 있는 성별(g)은 읽지 않습니다.
     function readConfig(params) {
         var config = {
+            to: DATA.cleanName(params.get('to')),
             budget: findById(DATA.budgets, params.get('b')),
-            gender: findById(DATA.genders, params.get('g')),
+            delivery: findById(DATA.deliveries, params.get('d')) || findById(DATA.deliveries, 'any'),
             occasion: findById(DATA.occasions, params.get('o'))
         };
-        if (!config.budget || !config.gender || !config.occasion) {
+        if (!config.budget || !config.occasion) {
             return null;
         }
         return config;
@@ -146,9 +146,10 @@
         return buildQuery({
             t: testId,
             b: config.budget.id,
-            g: config.gender.id,
+            d: config.delivery.id === 'any' ? null : config.delivery.id,
             o: config.occasion.id,
             v: DATA.version,
+            to: config.to || null,
             p: preview ? '1' : null
         });
     }
@@ -309,8 +310,7 @@
         setView(
             '<section class="view view--landing">' +
                 siteHeader() +
-                '<img class="hero__image" src="images/hero_photo.png" width="684" height="684" alt="은빛 트레이, 푸른 초승달 오브제, 나무 구슬, 테라코타 접시, 아이보리 리본이 햇살 아래 놓인 사진">' +
-                '<p class="eyebrow">A GIFT, AS YOU ARE.</p>' +
+                '<div class="hero"><img class="hero__image" src="images/hero_photo.webp" width="684" height="684" alt="은빛 트레이, 푸른 초승달 오브제, 나무 구슬, 테라코타 접시, 아이보리 리본이 햇살 아래 놓인 사진"></div>' +
                 '<h1 class="title">선물 뭐 사줄지 고민될 때,<br>링크 하나로 알아보세요</h1>' +
                 '<p class="lead">심리테스트 링크를 보내면, 그 사람 취향에 꼭 맞는 선물을 찾아드려요</p>' +
                 '<div class="landing-actions">' +
@@ -319,6 +319,35 @@
             '</section>',
             '.title'
         );
+        showReturnBanner();
+    }
+
+    // 가장 최근에 보낸 링크의 상태를 사진 위에 띄웁니다. 조회하지 못하면 아무것도 보여주지 않습니다.
+    function showReturnBanner() {
+        var mine = SESSION.latest();
+        var hero = app.querySelector('.hero');
+        if (!mine) {
+            return;
+        }
+        SESSION.get(mine.id).then(function (session) {
+            if (!hero.isConnected) {
+                return;
+            }
+            var name = DATA.cleanName(session.to);
+            var done = session.status === 'completed';
+            hero.insertAdjacentHTML('beforeend',
+                '<a class="return-banner" href="' + esc(SESSION.reportUrl(mine.id)) + '">' +
+                    '<span class="return-banner__mark" aria-hidden="true">' + (done ? '✦' : '⏳') + '</span>' +
+                    '<span class="return-banner__text">' + (done
+                        ? esc(name ? name + '님' : '친구') + '의 선물 취향 리포트가 도착했어요'
+                        : esc(name ? name + '님이' : '친구가') + ' 아직 테스트를 풀고 있어요') + '</span>' +
+                    '<span class="return-banner__action">' + (done ? '열기 →' : '확인') + '</span>' +
+                '</a>');
+        }).catch(function (error) {
+            if (error.status === 404) {
+                SESSION.forget(mine.id);   // 30일이 지나 사라진 세션
+            }
+        });
     }
 
     /* ---------- 조건 설정 (/create) ---------- */
@@ -326,7 +355,7 @@
     function simpleRadioGroup(field) {
         var items = field.list.map(function (item) {
             return '<label class="choice choice--chip">' +
-                '<input class="choice__input" type="radio" name="' + field.key + '" value="' + esc(item.id) + '">' +
+                '<input class="choice__input" type="radio" name="' + field.key + '" value="' + esc(item.id) + '"' + (item.id === field.initial ? ' checked' : '') + '>' +
                 '<span class="choice__body">' + esc(item.label) + '</span>' +
             '</label>';
         }).join('');
@@ -341,7 +370,11 @@
         setView(
             '<section class="view view--create">' +
                 stepHeader(backLink()) +
-                '<h1 class="page-title">당신의 따스한 마음에,<br>몇 가지 기준만 더해주세요</h1>' +
+                '<h1 class="page-title"><label class="to-line">' +
+                    '<span class="to-line__to" lang="en">To.</span>' +
+                    '<span class="to-line__box"><input class="to-line__input" type="text" maxlength="' + DATA.nameMax + '" placeholder="이름/닉네임" aria-label="받는 사람 이름 또는 닉네임 (선택)" enterkeyhint="done" autocomplete="off"></span>' +
+                    '<span class="to-line__suffix">에게</span>' +
+                '</label></h1>' +
                 '<form class="create-form" novalidate>' +
                     FIELDS.map(simpleRadioGroup).join('') +
                     '<p class="form-hint" aria-live="polite"></p>' +
@@ -353,9 +386,9 @@
         updateCreateState();
     }
 
-    // 세 항목을 모두 골라야 CTA가 켜집니다.
+    // 예산과 순간을 골라야 CTA가 켜집니다. (전달 방식은 처음부터 골라져 있습니다)
     function readFormConfig(form) {
-        var config = {};
+        var config = { to: DATA.cleanName(app.querySelector('.to-line__input').value) };
         for (var i = 0; i < FIELDS.length; i += 1) {
             var field = FIELDS[i];
             var checked = form.querySelector('input[name="' + field.key + '"]:checked');
@@ -404,8 +437,35 @@
             updateCreateState();
             return;
         }
-        var testId = createTestId();
-        window.location.hash = '#/created?' + linkQuery(config, testId, false);
+        if (busy) {
+            return;
+        }
+        busy = true;
+        var button = form.querySelector('button[type="submit"]');
+        button.classList.add('is-loading');
+        button.setAttribute('aria-busy', 'true');
+        SESSION.create({
+            to: config.to,
+            budget: config.budget.id,
+            delivery: config.delivery.id,
+            occasion: config.occasion.id
+        }).then(function (created) {
+            SESSION.remember({ id: created.id, to: config.to, budget: config.budget.id, createdAt: Date.now() });
+            // 기다리는 동안 다른 화면으로 갔으면 끌고 오지 않습니다.
+            if (form.isConnected && parseRoute().path === '/create') {
+                window.location.hash = '#/created?' + linkQuery(config, createTestId(), false) + '&s=' + created.id;
+            }
+        }).catch(function () {
+            if (form.isConnected) {
+                showToast('링크를 만들지 못했어요. 잠시 후 다시 시도해 주세요', 3500);
+            }
+        }).then(function () {
+            if (form.isConnected) {
+                busy = false;
+                button.classList.remove('is-loading');
+                button.removeAttribute('aria-busy');
+            }
+        });
     }
 
     /* ---------- 링크 생성 완료 (/created) ---------- */
@@ -425,7 +485,12 @@
         if (!config || !isValidTestId(testId)) {
             return renderBrokenLink();
         }
-        shareLink = recipientUrl(config, testId);
+        // 미리보기로 테스트해도 친구의 결과로 저장되지 않게, 미리보기는 세션이 없는 주소로 엽니다.
+        // 세션 id(s)가 없는 이전 완료 화면 주소에서는 그 주소를 그대로 보냅니다.
+        var previewLink = recipientUrl(config, testId);
+        var sessionId = params.get('s');
+        var hasSession = SESSION.isId(sessionId);
+        shareLink = hasSession ? SESSION.shareUrl(sessionId) : previewLink;
 
         var confetti = celebratedId === testId ? '' : paperConfetti();
         celebratedId = testId;
@@ -435,14 +500,14 @@
                 confetti +
                 siteHeader(true) +
                 '<h1 class="page-title">링크가 준비됐어요<br>이제 보내볼까요?</h1>' +
-                '<p class="lead">아래 링크를 받는 분께 편하게 보내주세요<br>아홉 가지 질문에 답하면 취향에 맞는 선물을 추천해 드려요</p>' +
+                '<p class="lead">취향 테스트로 추천받은 선물 중<br>' + (config.to ? esc(config.to) + '님이' : '친구가') + ' 직접 마음에 드는 하나를 골라요</p>' +
                 '<div class="ticket">' +
                     '<div class="ticket__top">' +
                         '<img class="ticket__image" src="images/gift_box.jpg" width="1080" height="720" alt="노끈과 나뭇잎으로 장식한 크림색 선물 상자">' +
                         '<p class="ticket__caption" lang="en">A SOFT WAY TO SAY I KNOW YOU</p>' +
                         '<dl class="ticket__chips">' +
-                            '<div class="ticket__chip"><dt>받는 분 :</dt><dd>' + esc(config.gender.label) + '</dd></div>' +
                             '<div class="ticket__chip"><dt>선물하는 순간 :</dt><dd>' + esc(config.occasion.label) + '</dd></div>' +
+                            '<div class="ticket__chip"><dt>전달 방식 :</dt><dd>' + esc(config.delivery.label) + '</dd></div>' +
                         '</dl>' +
                     '</div>' +
                     '<div class="ticket__bottom">' +
@@ -451,11 +516,12 @@
                     '</div>' +
                 '</div>' +
                 '<div class="share-actions">' +
-                    '<button type="button" class="button" data-action="kakao">카톡으로 보내기</button>' +
+                    '<button type="button" class="button" data-action="kakao">' + ICONS.chat + '카톡으로 보내기</button>' +
                     '<button type="button" class="button button--soft" data-action="copy-link">링크만 복사하기</button>' +
                 '</div>' +
+                (hasSession ? '<p class="auto-save-note">친구가 테스트를 마치면 결과가 자동 저장돼요. 보낸 카톡 링크를 다시 누르거나 개취존중 홈에 다시 들어오면 바로 확인할 수 있어요.</p>' : '') +
                 '<div class="sub-links">' +
-                    '<a class="text-link" href="' + esc(shareLink) + '">링크 미리보기' + ICONS.arrow + '</a>' +
+                    '<a class="text-link" href="' + esc(previewLink) + '">링크 미리보기' + ICONS.arrow + '</a>' +
                     '<a class="text-link" href="#/create">다른 친구 링크 만들기' + ICONS.arrow + '</a>' +
                 '</div>' +
             '</section>',
@@ -856,7 +922,20 @@
 
     /* ---------- 라우터 ---------- */
 
+    // #/g/{id}(친구 테스트)와 #/report/{id}(선물 리포트)는 각각의 페이지로 넘깁니다.
+    function leaveForSession() {
+        var match = /^\/(g|report)\/[^/]/.exec(parseRoute().path);
+        if (!match) {
+            return false;
+        }
+        window.location.replace(SESSION.pageUrl(match[1] === 'g' ? 'test' : 'report') + window.location.hash);
+        return true;
+    }
+
     function route() {
+        if (leaveForSession()) {
+            return;
+        }
         window.clearTimeout(transitionTimer);
         busy = false;
         activeTest = null;
@@ -897,6 +976,14 @@
         }
         if (target.matches('.question input[name="answer"]')) {
             handleAnswer(target);
+        }
+    });
+
+    // 이름 입력 중 완료(Enter)를 누르면 키보드를 닫습니다.
+    app.addEventListener('keydown', function (event) {
+        if (event.key === 'Enter' && event.target.matches('.to-line__input')) {
+            event.preventDefault();
+            event.target.blur();
         }
     });
 

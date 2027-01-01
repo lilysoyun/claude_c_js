@@ -18,6 +18,9 @@
     --color-terracotta: #C67A68;
     --color-yellow: #E8DDB0;
     --color-wood: #A68B72;
+    --color-sage: #6B786A;         /* 선택된 칩 */
+    --color-chip: #F6F4F0;         /* 기본 칩 */
+    --color-cta: #252422;          /* 하단 버튼 */
     --color-yellow-soft: #F4EDD9;
     --radius: 12px;
     --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
@@ -494,15 +497,22 @@ button {
     display: flex;
     align-items: center;
     justify-content: center;
-    border: 1px solid var(--color-charcoal);
+    border: 1px solid var(--color-cta);
     border-radius: var(--radius);
-    background: var(--color-charcoal);
+    background: var(--color-cta);
     color: var(--color-ivory);
     font-size: 15px;
     font-weight: 600;
     text-align: center;
     text-decoration: none;
     cursor: pointer;
+}
+
+/* 카톡 아이콘: 버튼 글자와 같은 색 */
+.icon--chat {
+    margin-right: 8px;
+    fill: currentColor;
+    stroke: none;
 }
 
 .button--arrow {
@@ -537,6 +547,11 @@ button {
 
 .button--ghost:hover {
     background: var(--color-paper);
+}
+
+.button.is-loading {
+    opacity: 0.6;
+    cursor: progress;
 }
 
 .button:disabled {
@@ -582,6 +597,44 @@ button {
     gap: 16px;
 }
 
+/* 다시 들어온 보낸 사람에게 최근 링크의 상태를 알려주는 유리 배너 (사진 위에 겹쳐 레이아웃을 밀지 않습니다) */
+.hero {
+    position: relative;
+}
+
+.return-banner {
+    position: absolute;
+    top: 28px;
+    right: 12px;
+    left: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 8px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.78);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.72);
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+    color: var(--color-ink);
+    font-size: 13.5px;
+    line-height: 20px;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+    animation: view-in 420ms var(--ease-editorial);
+}
+
+.return-banner__text {
+    flex: 1;
+    min-width: 0;
+}
+
+.return-banner__action {
+    flex: none;
+    font-weight: 700;
+}
+
 /* 시안의 묶음별 간격: 제목 묶음은 좁게, 묶음 사이는 넓게 */
 .view--landing,
 .view--create {
@@ -592,12 +645,8 @@ button {
     margin-top: 16px;
 }
 
-.view--landing .eyebrow {
-    margin-top: 24px;
-}
-
 .view--landing .title {
-    margin-top: 8px;
+    margin-top: 24px;
 }
 
 .view--create .page-title {
@@ -750,24 +799,21 @@ button {
 .choice--chip {
     min-height: 48px;
     padding: 8px;
-    background-color: rgba(107, 135, 163, 0);
+    background-color: var(--color-chip);
     text-align: center;
 }
 
-.field--occasion .choice--chip {
-    background-color: rgba(198, 122, 104, 0);
+.field--delivery .choice--chip {
+    padding: 8px 4px;   /* 320px 폭에서도 한 줄로 */
 }
 
-/* 테두리는 배경과 같은 색으로 맞춰 보이지 않게 합니다. */
+/* 테두리는 배경과 같은 색으로 맞춰 보이지 않게 합니다.
+ * 흰 글자의 대비가 4.5를 넘도록 세이지 그린(#788777)을 조금 어둡게 쓴 색입니다. */
 .choice--chip:has(.choice__input:checked) {
-    background-color: var(--color-blue);
-    border-color: var(--color-blue);
+    background-color: var(--color-sage);
+    border-color: var(--color-sage);
     color: #FFFFFF;
-}
-
-.field--occasion .choice--chip:has(.choice__input:checked) {
-    background-color: var(--color-terracotta);
-    border-color: var(--color-terracotta);
+    font-weight: 600;
 }
 
 /* 질문: 고른 카드가 번호 타일과 같은 계열의 옅은 색으로 물듭니다. 테두리도 같은 색이라 보이지 않습니다. */
@@ -821,6 +867,88 @@ button {
 }
 
 /* ---------- 조건 설정 (/create) ---------- */
+
+/* To. [이름/닉네임] 에게: 한 줄. 줄 어디를 눌러도 입력칸이 열립니다. */
+.to-line {
+    width: fit-content;
+    display: flex;
+    cursor: text;
+    align-items: center;
+    gap: 8px;
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    white-space: nowrap;
+}
+
+.to-line__to {
+    font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+    font-size: 25px;
+    font-weight: 500;
+    letter-spacing: 0;
+    color: #141E38;
+    transform: translateY(-1.5px);   /* 세리프 글꼴의 위아래 여백 차이를 보정해 입력칸과 가운데를 맞춥니다. */
+}
+
+.to-line__box {
+    position: relative;
+    display: flex;
+}
+
+/* 비어 있는 동안 깜빡이는 커서로 적는 칸임을 알립니다. 네 번 깜빡인 뒤에는 켜진 채로 멈춥니다. */
+.to-line__box:has(.to-line__input:placeholder-shown:not(:focus))::before {
+    content: "";
+    position: absolute;
+    top: 13px;
+    left: calc(50% - 41px);
+    width: 1.5px;
+    height: 18px;
+    background: var(--color-sage);
+    pointer-events: none;
+    animation: caret-blink 1100ms step-end 600ms 4;
+}
+
+@keyframes caret-blink {
+    50% { opacity: 0; }
+}
+
+/* 글자가 16px보다 작으면 iOS 사파리가 화면을 확대합니다. */
+.to-line__input {
+    width: clamp(96px, 28vw, 128px);
+    height: 44px;
+    padding: 0 8px;
+    border: 1px solid var(--color-sage);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.85);
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    text-align: center;
+    color: #141E38;
+    -webkit-appearance: none;
+    appearance: none;
+    transition: background-color 200ms ease-out, border-color 200ms ease-out, box-shadow 200ms ease-out;
+}
+
+.to-line__input::placeholder {
+    font-weight: 500;
+    color: var(--color-muted);
+    opacity: 1;
+}
+
+/* 이름을 적고 나면 아래 칩과 같은 모습으로 가라앉습니다. */
+.to-line__input:not(:placeholder-shown):not(:focus) {
+    border-color: var(--color-line);
+    background: var(--color-chip);
+}
+
+.to-line__input:focus {
+    outline: none;
+    border-color: rgba(20, 30, 56, 0.45);
+    background: rgba(255, 255, 255, 0.92);
+    box-shadow: 0 0 0 3px rgba(95, 111, 98, 0.12);
+}
 
 .create-form {
     display: flex;
@@ -951,14 +1079,14 @@ button {
     align-items: center;
     gap: 4px;
     font-size: 12px;
-    line-height: 16px;
+    line-height: 24px;   /* 예산 글자와 같은 줄 높이 */
     letter-spacing: -0.02em;
     color: var(--color-muted);
 }
 
 .ticket__private .icon {
-    width: 14px;
-    height: 14px;
+    width: 16px;
+    height: 16px;
 }
 
 /* 간격: 구분선 40 · 제목 16 · 본문 32 · 티켓 24 · 버튼 32 · 하단 링크 */
@@ -971,7 +1099,8 @@ button {
 .view--created .lead {
     margin-top: -8px;
     font-size: 14px;
-    letter-spacing: -0.02em;   /* 360px 폭에서도 두 줄로 */
+    letter-spacing: -0.02em;
+    word-break: keep-all;
 }
 
 .view--created .ticket {
@@ -988,6 +1117,15 @@ button {
     gap: 8px;
 }
 
+.auto-save-note {
+    color: var(--color-muted);
+    font-size: 13px;
+    line-height: 20px;
+    letter-spacing: -0.02em;
+    text-align: center;
+    text-wrap: pretty;
+}
+
 .sub-links {
     padding-top: 8px;
     display: flex;
@@ -1000,13 +1138,12 @@ button {
     gap: 2px;
     padding: 0;
     font-size: 13px;
-    text-decoration-color: var(--color-line-strong);
+    text-decoration: none;
     white-space: nowrap;
 }
 
 .sub-links .text-link:hover {
     color: var(--color-charcoal);
-    text-decoration-color: currentColor;
 }
 
 .sub-links .icon {

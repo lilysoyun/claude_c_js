@@ -26,10 +26,20 @@ window.GAECHWI_DATA = {
         { id: 'b6', label: '10만 원 이상', min: 100000, max: Infinity }
     ],
 
-    genders: [
-        { id: 'f', label: '여성' },
-        { id: 'm', label: '남성' },
-        { id: 'n', label: '무관' }
+    // 받는 사람 이름(선택 입력). 앞뒤 공백과 끝의 '님'을 떼고 nameMax 글자까지만 씁니다. 없으면 빈 문자열입니다.
+    nameMax: 5,
+    cleanName: function (value) {
+        var name = String(value || '').replace(/\s+/g, ' ').trim();
+        name = name.replace(/(.)\s*님$/, '$1');   // '민지님'이라고 적어도 '민지님님'이 되지 않게 합니다.
+        return Array.from(name).slice(0, this.nameMax).join('').trim();
+    },
+
+    // 선물 전달 방식. 'any' 는 기본값이며 링크에 담지 않습니다.
+    // guide: 선물할 사람이 공유받은 결과에서 보는 안내 (없으면 표시하지 않음)
+    deliveries: [
+        { id: 'shipping', label: '택배', guide: '부피·무게 걱정 없이 집 앞으로 바로 보내기 좋은 선물이에요.' },
+        { id: 'hand', label: '직접 만나서', guide: '직접 건네기 좋은 선물이에요. 짧은 손편지를 곁들이면 감동이 배가 돼요.' },
+        { id: 'any', label: '아직 고민 중' }
     ],
 
     occasions: [
@@ -41,7 +51,7 @@ window.GAECHWI_DATA = {
         { id: 'just', label: '그냥, 마음' }
     ],
 
-    // 선물하는 순간에 따른 가벼운 가산 태그 (성별은 점수에 쓰지 않습니다)
+    // 선물하는 순간에 따른 가벼운 가산 태그
     occasionTags: {
         birthday: ['bright', 'fun'],
         thanks: ['warm', 'round'],

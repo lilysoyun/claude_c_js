@@ -3,7 +3,7 @@
  *
  * - id는 결과 공유 링크에 쓰입니다. 'oh-' 뒤는 오늘의집 상품 번호이며, 상품을 바꾸면 id도 새로 붙입니다.
  * - affiliateUrl은 수수료가 집계되는 정식 링크입니다. 끝의 ?af를 지우지 않습니다.
- * - 가격은 넣지 않습니다. 받는 사람에게 예산과 가격이 드러나지 않게 시트에서만 관리합니다.
+ * - 가격은 넣지 않습니다. 받는 사람에게 예산과 가격이 드러나지 않게 gaechwi_report_prices.js 에 따로 둡니다.
  *
  * @typedef {'light'|'standard'|'premium'|'luxury'} BudgetTier
  * @typedef {'ohouse'|'kakao'|'naver'} Platform
@@ -36,7 +36,7 @@
     var PLATFORM_LABELS = { ohouse: '오늘의집', kakao: '카카오톡 선물하기', naver: '네이버' };
 
     // 제휴 링크 버튼이 있는 화면에서만, 버튼 바로 위에 보여줍니다.
-    var AFFILIATE_DISCLOSURE = '제휴 링크가 포함되어 있으며, 이 링크로 구매하면 개취존중이 판매처로부터 일정액의 수수료를 제공받습니다.';
+    var AFFILIATE_DISCLOSURE = '본 링크를 통해 주문 발생 시 일정액의 수수료를 제공받습니다.';
 
     /** @type {Product[]} */
     var PRODUCTS = [

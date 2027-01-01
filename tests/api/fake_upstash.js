@@ -1,0 +1,59 @@
+// 테스트용 Upstash REST 서버. 실제 @upstash/redis 클라이언트가 보내는 HTTP 요청을 메모리로 처리합니다.
+import { createServer } from 'node:http';
+
+export async function startFakeUpstash(token) {
+    const store = new Map();   // key → { value, ex }
+    const state = { failing: false, commands: [] };
+
+    function run([name, key, value, ...options]) {
+        state.commands.push([name.toLowerCase(), key]);
+        if (name.toLowerCase() === 'get') {
+            return store.has(key) ? store.get(key).value : null;
+        }
+        if (name.toLowerCase() === 'set') {
+            const flags = options.map((option) => String(option).toLowerCase());
+            if ((flags.includes('nx') && store.has(key)) || (flags.includes('xx') && !store.has(key))) {
+                return null;
+            }
+            const exAt = flags.indexOf('ex');
+            store.set(key, { value, ex: exAt === -1 ? null : Number(options[exAt + 1]) });
+            return 'OK';
+        }
+        throw new Error('지원하지 않는 명령: ' + name);
+    }
+
+    const server = createServer(async (req, res) => {
+        let raw = '';
+        for await (const chunk of req) {
+            raw += chunk;
+        }
+        const reply = (status, body) => {
+            res.writeHead(status, { 'Content-Type': 'application/json' });
+            res.end(JSON.stringify(body));
+        };
+        if (req.headers.authorization !== 'Bearer ' + token) {
+            return reply(401, { error: 'Unauthorized' });
+        }
+        if (state.failing) {
+            return reply(500, { error: 'ERR fake failure' });
+        }
+        const encode = (result) => ({
+            result: typeof result === 'string' && result !== 'OK' && req.headers['upstash-encoding'] === 'base64'
+                ? Buffer.from(result).toString('base64')
+                : result
+        });
+        const body = JSON.parse(raw);
+        return reply(200, req.url.endsWith('/pipeline') ? body.map((command) => encode(run(command))) : encode(run(body)));
+    });
+    await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+
+    return {
+        url: 'http://127.0.0.1:' + server.address().port,
+        store,
+        state,
+        close: () => {
+            server.closeAllConnections();
+            return new Promise((resolve) => server.close(resolve));
+        }
+    };
+}

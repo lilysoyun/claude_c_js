@@ -1,13 +1,15 @@
 {
     "$schema": "https://openapi.vercel.sh/vercel.json",
     "framework": null,
-    "installCommand": "",
+    "installCommand": "npm install --omit=dev",
     "buildCommand": "node gaechwi/scripts/build.mjs",
     "outputDirectory": "gaechwi/dist",
     "redirects": [
-        { "source": "/gaechwi_test.html", "destination": "/test", "permanent": false }
+        { "source": "/gaechwi_test.html", "destination": "/test", "permanent": false },
+        { "source": "/gaechwi_report.html", "destination": "/report", "permanent": false }
     ],
     "rewrites": [
-        { "source": "/test", "destination": "/gaechwi_test.html" }
+        { "source": "/test", "destination": "/gaechwi_test.html" },
+        { "source": "/report", "destination": "/gaechwi_report.html" }
     ]
 }
