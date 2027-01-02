@@ -615,6 +615,49 @@
     height: 14px;
 }
 
+/* ---------- 불러오는 중 ---------- */
+
+.report-loading__dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    padding-top: 12px;
+}
+
+.report-loading__dots i {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #7F84B5;
+    animation: report-dot 750ms ease-in-out infinite;
+}
+
+.report-loading__dots i:nth-child(2) {
+    animation-delay: 120ms;
+}
+
+.report-loading__dots i:nth-child(3) {
+    animation-delay: 240ms;
+}
+
+@keyframes report-dot {
+    0%,
+    60%,
+    100% {
+        transform: none;
+    }
+
+    30% {
+        transform: translateY(-11px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .report-loading__dots i {
+        animation: none;
+    }
+}
+
 /* ---------- 대기 중 ---------- */
 
 .report-card {

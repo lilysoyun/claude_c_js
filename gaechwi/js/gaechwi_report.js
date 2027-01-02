@@ -21,6 +21,8 @@
     var COPY = '<svg class="copy-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5.5 15A2.5 2.5 0 0 1 3 12.5v-7A2.5 2.5 0 0 1 5.5 3h7A2.5 2.5 0 0 1 15 5.5"/></svg>';
     var WON = new Intl.NumberFormat('ko-KR');
 
+    var LOADING_MS = 1500;    // 서버가 빨리 답해도 불러오는 화면을 보여 주는 시간. 점이 두 번 튑니다(CSS report-dot).
+
     var app = document.querySelector('#app');
     var toast = document.querySelector('.toast');
     var toastTimer = null;
@@ -106,6 +108,18 @@
                     '<h1 class="message__title">' + esc(title) + '</h1>' +
                     (text ? '<p class="message__text">' + esc(text) + '</p>' : '') +
                     (actions || '') +
+                '</div>' +
+            '</section>'
+        );
+    }
+
+    function renderLoading() {
+        setView(
+            '<section class="view view--loading">' +
+                '<div class="message glass report-loading">' +
+                    '<div class="report-loading__dots" aria-hidden="true"><i></i><i></i><i></i></div>' +
+                    '<h1 class="message__title">선물 취향 리포트를<br>불러오고 있어요</h1>' +
+                    '<p class="message__text">잠시만 기다려 주세요</p>' +
                 '</div>' +
             '</section>'
         );
@@ -296,12 +310,19 @@
             renderLocked();
             return;
         }
-        renderMessage('리포트를 불러오고 있어요');
+        renderLoading();
+        var shown = new Promise(function (resolve) { window.setTimeout(resolve, LOADING_MS); });
         SESSION.getReport(here.id, here.key).then(function (session) {
             // 리포트를 연 브라우저도 만든 사람으로 기억합니다. 여기서 테스트 링크를 눌러도 리포트가 열립니다.
             if (!SESSION.findKey(here.id)) {
                 SESSION.remember({ id: here.id, reportKey: here.key, to: session.to, budget: session.budget, createdAt: session.createdAt });
             }
+            return session;
+        }).then(function (session) {
+            return shown.then(function () { return session; });
+        }, function (error) {
+            return shown.then(function () { throw error; });
+        }).then(function (session) {
             if (isCurrent(here)) {
                 renderReport(session);
             }
