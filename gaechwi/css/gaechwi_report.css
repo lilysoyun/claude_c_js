@@ -631,27 +631,68 @@
 }
 
 .report-card--pending {
-    padding: 32px 20px 20px;
+    padding: 48px 24px 28px;
     text-align: center;
 }
 
 .pending__mark {
-    font-size: 30px;
-    line-height: 1.2;
+    display: block;
+    width: 32px;
+    height: 32px;
+    margin: 0 auto;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.button--refresh {
+    gap: 6px;
+}
+
+.button--refresh.is-refreshing .refresh-icon {
+    animation: refresh-spin 800ms ease-in-out infinite;
+}
+
+@keyframes refresh-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .button--refresh.is-refreshing .refresh-icon {
+        animation: none;
+    }
 }
 
 .report-card--pending .report-card__title {
-    margin-top: 10px;
+    margin-top: 20px;
 }
 
 .pending__text {
-    margin: 8px 0 20px;
+    margin: 12px 0 36px;
     color: var(--muted);
     font-size: 14px;
+    line-height: 1.7;
 }
 
 .report-card--pending .button + .button {
     margin-top: 10px;
+}
+
+/* 토스트가 떠도 카드나 링크를 가리지 않는 자리 */
+.pending-toast {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 76px;
+    pointer-events: none;
+}
+
+.pending-toast + .next-links {
+    margin-top: 0;
 }
 
 .report-card .button:disabled {

@@ -19,7 +19,7 @@
 | 유형별 카톡 미리보기 그림 | `scripts/og_results.mjs`, `scripts/og_results.css` → `images/og/result_<유형>.jpg` |
 | 질문·채점·10유형 문구 | `js/gaechwi_test_data.js` |
 | 라인 아이콘 | `js/gaechwi_test_art.js` |
-| 추천 상품 238개(유형 10 × 예산 6 × 4개, 패션 b1·b2는 3개)·추천 함수·대가성 고지 문구 | `js/gaechwi_test_products.js` |
+| 추천 상품 244개(유형 10 × 예산 6 × 4개 이상)·추천 함수·대가성 고지 문구 | `js/gaechwi_test_products.js` |
 | 예산·전달 방식·순간 (두 페이지 공용) | `js/gaechwi_data.js` |
 | 결과 이미지 | `images/results/<유형>.webp` |
 | 결과 그림 왼쪽 위 캐릭터 | `images/results/icons/<유형>.png` |

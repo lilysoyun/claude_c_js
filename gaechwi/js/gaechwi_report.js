@@ -15,6 +15,8 @@
     var IMAGE_FITS = ['cover', 'contain'];
     var IMAGE_POSITIONS = ['center', 'top', 'bottom', 'left', 'right'];
     var ARROW = '<svg class="report-arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 11 11 1M2.5 1H11v8.5"/></svg>';
+    var HOURGLASS = '<svg class="pending__mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12M6 21h12M7.5 3v3.6c0 .8.3 1.5.9 2L12 12l3.6-3.4c.6-.5.9-1.2.9-2V3M7.5 21v-3.6c0-.8.3-1.5.9-2L12 12l3.6 3.4c.6.5.9 1.2.9 2V21"/></svg>';
+    var REFRESH = '<svg class="refresh-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 4.5V10h-5.5M20.5 15a9 9 0 1 1-2.1-9.4L22 10"/></svg>';
     var WON = new Intl.NumberFormat('ko-KR');
 
     var app = document.querySelector('#app');
@@ -31,11 +33,13 @@
         return list.filter(function (item) { return item.id === id; })[0] || null;
     }
 
+    // 대기 화면에서는 카드 바로 아래의 빈자리에 띄웁니다.
     function showToast(message) {
+        var target = app.querySelector('.pending-toast .toast') || toast;
         window.clearTimeout(toastTimer);
-        toast.textContent = message;
-        toast.classList.add('is-visible');
-        toastTimer = window.setTimeout(function () { toast.classList.remove('is-visible'); }, TOAST_MS);
+        target.textContent = message;
+        target.classList.add('is-visible');
+        toastTimer = window.setTimeout(function () { target.classList.remove('is-visible'); }, TOAST_MS);
     }
 
     // 주소의 세션 id 와 비밀키. 형식이 다르면 빈 문자열
@@ -116,15 +120,22 @@
         );
     }
 
-    function renderPending(name) {
+    // 미리보기로 테스트해도 친구의 결과로 저장되지 않게, 세션 없이 예산만 담은 주소로 엽니다.
+    function previewUrl(session) {
+        return SESSION.pageUrl('test') + '#/?' + new URLSearchParams({ t: 'p' + session.id, b: session.budget });
+    }
+
+    function renderPending(name, session) {
         page(name,
             '<article class="report-card report-card--pending glass">' +
-                '<p class="pending__mark" aria-hidden="true">⏳</p>' +
-                '<h2 class="report-card__title">' + esc(name ? name + '님이' : '친구가') + ' 아직 테스트를 풀고 있어요</h2>' +
-                '<p class="pending__text">테스트를 마치고 선물을 고르면<br>이 화면에서 바로 확인할 수 있어요</p>' +
-                '<button type="button" class="button button--navy" data-action="refresh">새로고침하여 확인</button>' +
+                HOURGLASS +
+                '<h2 class="report-card__title">' + esc(callName(name)) + ' 결과를 기다리고 있어요</h2>' +
+                '<p class="pending__text">테스트를 마치면<br>이 화면에서 바로 확인할 수 있어요.</p>' +
+                '<button type="button" class="button button--navy button--refresh" data-action="refresh">' + REFRESH + '결과 새로고침</button>' +
                 '<button type="button" class="button button--light" data-action="copy">테스트 링크 다시 복사</button>' +
             '</article>' +
+            '<div class="pending-toast" role="status"><p class="toast"></p></div>' +
+            nextLinks('링크 미리보기', previewUrl(session)) +
             '<footer class="footer"><p class="footer__text"><span>개취존중</span><span class="footer__bar" aria-hidden="true"></span><span>© GAECHWI</span></p></footer>'
         );
     }
@@ -226,10 +237,11 @@
         '</section>';
     }
 
-    function nextLinks() {
+    // 왼쪽 링크는 화면마다 다르고, 오른쪽은 항상 새 링크 만들기입니다.
+    function nextLinks(label, url) {
         var arrow = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>';
         return '<nav class="next-links" aria-label="다음으로 할 일">' +
-            '<a class="next-link" href="' + esc(SESSION.pageUrl('test') + '#/?from=report') + '">나도 취향 테스트해보기' + arrow + '</a>' +
+            '<a class="next-link" href="' + esc(url) + '">' + esc(label) + arrow + '</a>' +
             '<a class="next-link" href="' + esc(SESSION.pageUrl('home') + '#/create') + '">다른 친구 링크 만들기' + arrow + '</a>' +
         '</nav>';
     }
@@ -237,7 +249,7 @@
     function renderReport(session) {
         var name = BASE.cleanName(session.to);
         if (session.status !== 'completed') {
-            renderPending(name);
+            renderPending(name, session);
             return;
         }
         var saved = session.friendResult;
@@ -252,7 +264,7 @@
                     budget: session.budget,
                     limit: ALTERNATIVE_MAX
                 }), picked) +
-                nextLinks()
+                nextLinks('나도 취향 테스트해보기', SESSION.pageUrl('test') + '#/?from=report')
         );
     }
 
@@ -297,10 +309,24 @@
         });
     }
 
+    // 돌던 아이콘은 한 바퀴를 마저 돈 뒤 멈추고, 그때 버튼을 다시 켭니다.
+    function stopSpin(button) {
+        var stop = function () {
+            button.classList.remove('is-refreshing');
+            button.disabled = false;
+        };
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            stop();
+            return;
+        }
+        button.querySelector('.refresh-icon').addEventListener('animationiteration', stop, { once: true });
+    }
+
     // 대기 화면을 그대로 둔 채 상태만 확인합니다.
     function refresh(button) {
         var here = parseRoute();
         button.disabled = true;
+        button.classList.add('is-refreshing');
         SESSION.getReport(here.id, here.key).then(function (session) {
             if (!isCurrent(here)) {
                 return;
@@ -308,12 +334,12 @@
             if (session.status === 'completed') {
                 renderReport(session);
             } else {
-                showToast('아직 테스트가 끝나지 않았어요');
+                showToast('아직 도착한 결과가 없어요');
             }
         }).catch(function () {
             showToast('확인하지 못했어요. 잠시 후 다시 시도해 주세요');
         }).then(function () {
-            button.disabled = false;
+            stopSpin(button);
         });
     }
 

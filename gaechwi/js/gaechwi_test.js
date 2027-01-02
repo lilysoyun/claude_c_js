@@ -402,7 +402,7 @@
                 '<div class="intro__head">' +
                 '<p class="intro__badge glass">' + lineIcon('sparkle') + '<span>' + TEST_NAME + '</span></p>' +
                 '<h1 class="intro__title">이 릴스는 왜<br>나에게 떴을까?</h1>' +
-                '<p class="intro__lead">무심코 한 9개의 선택으로 내 무의식 해독하기</p>' +
+                '<p class="intro__lead">무심코 고른 답으로 내 무의식 해독하기</p>' +
                 '<p class="intro__time">' + lineIcon('bolt') + '9문항 • 약 2분 소요</p>' +
                 '</div>' +
                 heroGraphic() +

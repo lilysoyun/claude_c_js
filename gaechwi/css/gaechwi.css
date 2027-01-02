@@ -630,12 +630,10 @@ button {
     gap: 8px;
     min-height: 48px;
     padding: 8px 14px;
-    border: 1px solid rgba(255, 255, 255, 0.78);
     border-radius: 14px;
-    background: rgba(255, 255, 255, 0.72);
-    -webkit-backdrop-filter: blur(18px);
-    backdrop-filter: blur(18px);
-    color: var(--color-ink);
+    background: rgba(35, 33, 30, 0.94);
+    box-shadow: 0 8px 20px rgba(35, 33, 30, 0.2);
+    color: #FAF8F5;
     font-size: 13.5px;
     line-height: 20px;
     letter-spacing: -0.02em;
@@ -648,9 +646,31 @@ button {
     min-width: 0;
 }
 
+.return-banner__part {
+    display: inline-block;
+}
+
+.return-banner__mark {
+    margin-right: 6px;
+}
+
 .return-banner__action {
     flex: none;
     font-weight: 700;
+}
+
+/* 화살표 글자는 한글보다 조금 낮게 그려져 1px 올립니다. */
+.return-banner__arrow {
+    position: relative;
+    top: -1px;
+}
+
+@media (max-width: 359px) {
+    .return-banner {
+        gap: 6px;
+        padding: 8px 12px;
+        font-size: 13px;
+    }
 }
 
 /* 시안의 묶음별 간격: 제목 묶음은 좁게, 묶음 사이는 넓게 */
@@ -712,32 +732,33 @@ button {
     color: var(--color-charcoal);
 }
 
-/* 항목을 하나라도 고르면 자리가 천천히 열린 뒤 안내 문구가 서서히 나타납니다. */
-.field__help {
-    margin-top: -8px;
-    display: grid;
-    grid-template-rows: 0fr;
-    visibility: hidden;
-    font-size: 12px;
-    line-height: 16px;
-    color: var(--color-muted);
-    transition: grid-template-rows 600ms ease, margin-top 600ms ease;
+/* 항목을 하나라도 고르면 다음 항목과의 빈 공간에 안내 문구가 서서히 나타납니다. 아래 항목은 움직이지 않습니다. */
+.field--budget {
+    position: relative;
 }
 
-.field__help-text {
-    min-height: 0;
-    overflow: hidden;
+.field__help {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    visibility: hidden;
     opacity: 0;
-    transition: opacity 1000ms ease 300ms;
+    color: var(--color-muted);
+    font-size: 12px;
+    line-height: 16px;
+    white-space: nowrap;
+    transition: opacity 600ms ease;
+}
+
+@media (max-width: 359px) {
+    .field__help {
+        font-size: 11px;
+        letter-spacing: -0.03em;
+    }
 }
 
 .field:has(.choice__input:checked) .field__help {
-    margin-top: 0;
-    grid-template-rows: 1fr;
     visibility: visible;
-}
-
-.field:has(.choice__input:checked) .field__help-text {
     opacity: 1;
 }
 

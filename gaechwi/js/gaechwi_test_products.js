@@ -1,7 +1,7 @@
 /*
  * 추천 상품 데이터 (큐레이션 시트)와 추천 함수
  *
- * - 유형 10개 × 예산 6개마다 4개씩입니다. (패션 b1·b2 는 사이즈를 골라야 하는 룸슈즈를 빼서 3개) 상품을 뺄 때는 지우지 말고 retired: true 를 붙입니다.
+ * - 유형 10개 × 예산 6개마다 4개 이상입니다. 4개보다 많으면 무드가 맞는 상품이 먼저 나옵니다. 상품을 뺄 때는 지우지 말고 retired: true 를 붙입니다.
  * - id는 결과 공유 링크에 쓰입니다. 오늘의집 'oh-상품번호', 카카오 선물하기 'kk-상품번호', 네이버 'nv-제휴 링크의 끝부분'이며, 상품을 바꾸면 id도 새로 붙입니다.
  * - affiliateUrl은 수수료가 집계되는 정식 링크입니다. 오늘의집 링크 끝의 ?af를 지우지 않습니다. 카카오 선물하기는 수수료가 없는 일반 상품 주소입니다.
  * - 가격은 넣지 않습니다. 상품권은 이름과 사진에도 금액이 보이지 않아야 해서, 금액이 찍힌 사진 대신 images/vouchers 의 그림을 씁니다. 받는 사람에게 예산과 가격이 드러나지 않게 gaechwi_report_prices.js 에 따로 둡니다.
@@ -1087,6 +1087,20 @@
             reviewCount: 56
         },
         {
+            id: 'nv-5o0UFa6C',
+            type: 'fashion',
+            budgetTier: 'b1',
+            moods: ['kitsch', 'cozy'],
+            platform: 'naver',
+            brand: '꽃중년',
+            name: '꽃무늬 누빔 김장조끼',
+            rawName: '김장조끼 할머니 할매 촌캉스룩 누빔 꽃무늬 융털 세트 레트로 어른 성인 수면 뽀글이 꽃조끼',
+            imageUrl: 'https://dthumb-phinf.pstatic.net/?src=%22https%3A%2F%2Fshop-phinf.pstatic.net%2F20251028_89%2F1761612461637HJmxR_JPEG%2F95745332769340932_1361782628.jpg%22&type=brandconnect_f500_500_product',
+            affiliateUrl: 'https://naver.me/5o0UFa6C',
+            rating: 4.79,
+            reviewCount: 4591
+        },
+        {
             id: 'oh-2666199',
             type: 'fashion',
             budgetTier: 'b2',
@@ -1127,6 +1141,62 @@
             affiliateUrl: 'https://ozip.me/e4fGNRN?af',
             rating: 4.9,
             reviewCount: 116
+        },
+        {
+            id: 'nv-x2YB49EB',
+            type: 'fashion',
+            budgetTier: 'b2',
+            moods: ['modern', 'pure'],
+            platform: 'naver',
+            brand: '베이직하우스',
+            name: '뉴스탠다드 무지 반팔티 3팩',
+            rawName: '베이직하우스 면 30수 뉴스탠다드 레귤러핏 무지 라운드 반팔 티셔츠 3팩',
+            imageUrl: 'https://dthumb-phinf.pstatic.net/?src=%22https%3A%2F%2Fshop-phinf.pstatic.net%2F20260410_120%2F1775797571092p56OW_JPEG%2F29392483231031312_1027536424.jpg%22&type=brandconnect_f500_500_product',
+            affiliateUrl: 'https://naver.me/x2YB49EB',
+            rating: 4.8,
+            reviewCount: 7529
+        },
+        {
+            id: 'nv-5DZvUMr7',
+            type: 'fashion',
+            budgetTier: 'b2',
+            moods: ['modern', 'pure'],
+            platform: 'naver',
+            brand: '로엠',
+            name: '올데이 텐셀 하이넥 반팔 티셔츠',
+            rawName: '[N배송] 로엠 올데이 텐셀 하이넥 반팔 티셔츠 RMLWG49A12',
+            imageUrl: 'https://dthumb-phinf.pstatic.net/?src=%22https%3A%2F%2Fshop-phinf.pstatic.net%2F20261214_170%2F1797215284588XSjFk_JPEG%2F59678743736038798_1486336114.jpg%22&type=brandconnect_f500_500_product',
+            affiliateUrl: 'https://naver.me/5DZvUMr7',
+            rating: 4.88,
+            reviewCount: 260
+        },
+        {
+            id: 'nv-G4d1AJb1',
+            type: 'fashion',
+            budgetTier: 'b2',
+            moods: ['cozy', 'kitsch'],
+            platform: 'naver',
+            brand: '스파오',
+            name: '우디 덤블 베스트',
+            rawName: '(우디) 스파오 덤블 베스트 SPFZG4VG60',
+            imageUrl: 'https://dthumb-phinf.pstatic.net/?src=%22https%3A%2F%2Fshop-phinf.pstatic.net%2F20261008_92%2F1791446162051sT4Dh_JPEG%2F5129589534338670_316925618.jpg%22&type=brandconnect_f500_500_product',
+            affiliateUrl: 'https://naver.me/G4d1AJb1',
+            rating: 4.83,
+            reviewCount: 41
+        },
+        {
+            id: 'nv-xvCbHJ2f',
+            type: 'fashion',
+            budgetTier: 'b2',
+            moods: ['modern', 'cozy'],
+            platform: 'naver',
+            brand: '스파오',
+            name: '코튼스판 골지 긴팔티',
+            rawName: '[코튼스판] 스파오 골지 긴팔티 SPLWG49G01',
+            imageUrl: 'https://dthumb-phinf.pstatic.net/?src=%22https%3A%2F%2Fshop-phinf.pstatic.net%2F20260910_238%2F1789021627542HWgy1_JPEG%2F8491027517036047_264090858.jpg%22&type=brandconnect_f500_500_product',
+            affiliateUrl: 'https://naver.me/xvCbHJ2f',
+            rating: 4.82,
+            reviewCount: 748
         },
         {
             id: 'oh-3473568',
@@ -1295,6 +1365,20 @@
             affiliateUrl: 'https://ozip.me/rB3rnGT?af',
             rating: 4.8,
             reviewCount: 154
+        },
+        {
+            id: 'nv-GsBGqEyu',
+            type: 'fashion',
+            budgetTier: 'b5',
+            moods: ['cozy', 'pure'],
+            platform: 'naver',
+            brand: '로엠',
+            name: '양털 후드 자켓',
+            rawName: '[N배송] 로엠 양털 후드 자켓 RMJLG4VRTB',
+            imageUrl: 'https://dthumb-phinf.pstatic.net/?src=%22https%3A%2F%2Fshop-phinf.pstatic.net%2F20261016_50%2F1792137088714CIo5R_JPEG%2F75947987613661941_236311330.jpg%22&type=brandconnect_f500_500_product',
+            affiliateUrl: 'https://naver.me/GsBGqEyu',
+            rating: 4.85,
+            reviewCount: 47
         },
         {
             id: 'oh-4071378',

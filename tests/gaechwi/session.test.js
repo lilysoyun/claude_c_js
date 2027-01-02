@@ -169,15 +169,15 @@ test('모든 유형에 두 문장의 취향 해설과 키워드 3개가 있고, 
     });
 });
 
-test('유형과 예산마다 추천 상품이 4개씩(패션 b1·b2는 3개) 있고, 뺀 상품은 추천하지 않는다', () => {
+test('유형과 예산마다 추천 상품이 4개 이상 있고, 뺀 상품은 추천하지 않는다', () => {
     const { PRODUCTS, getRecommendedProducts } = window.GAECHWI_PRODUCTS;
     Object.keys(window.GAECHWI_TEST_DATA.types).forEach((type) => window.GAECHWI_DATA.budgets.forEach((budget) => {
         const cell = PRODUCTS.filter((product) => !product.retired && product.type === type && product.budgetTier === budget.id);
-        assert.equal(cell.length, type === 'fashion' && ['b1', 'b2'].includes(budget.id) ? 3 : 4, type + ' ' + budget.id);
+        assert.ok(cell.length >= 4, type + ' ' + budget.id);
         const list = plain(getRecommendedProducts({ resultType: type, budgetTier: budget.id, scores: {} }));
         assert.equal(list.length, 4);
         assert.ok(list.every((product) => !product.retired));
-        assert.deepEqual(list.slice(0, cell.length).map((product) => product.id).sort(), plain(cell.map((product) => product.id)).sort());
+        assert.ok(list.every((product) => cell.some((item) => item.id === product.id)));
     }));
 });
 

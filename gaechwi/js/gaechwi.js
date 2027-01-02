@@ -22,7 +22,7 @@
             columns: 2,
             help: '평소 판매가 기준으로 행사나 쿠폰에 따라 달라질 수 있어요'
         },
-        { key: 'delivery', label: '어떻게 전달할 예정인가요?', list: DATA.deliveries, columns: 3, initial: 'any' }
+        { key: 'delivery', label: '어떻게 전달할 예정인가요?', list: DATA.deliveries, columns: 3 }
     ];
 
     function icon(name, path) {
@@ -43,7 +43,8 @@
     var CREATE_HINTS = [
         '링크를 만들기 전까지는 언제든 다시 고를 수 있어요',
         '마지막 선택지만 골라주시면 바로 링크가 만들어져요',
-        '남은 두 가지만 골라주시면 바로 링크가 만들어져요'
+        '남은 두 가지만 골라주시면 바로 링크가 만들어져요',
+        '세 가지만 골라주시면 바로 링크가 만들어져요'
     ];
 
     // DOM 선택은 CSS 선택자로만 합니다.
@@ -338,11 +339,11 @@
             var done = session.status === 'completed';
             hero.insertAdjacentHTML('beforeend',
                 '<a class="return-banner" href="' + esc(SESSION.reportUrl(mine.id, mine.reportKey)) + '">' +
-                    '<span class="return-banner__mark" aria-hidden="true">' + (done ? '✦' : '⏳') + '</span>' +
-                    '<span class="return-banner__text">' + (done
-                        ? esc(name ? name + '님' : '친구') + '의 선물 취향 리포트가 도착했어요'
-                        : esc(name ? name + '님이' : '친구가') + ' 아직 테스트를 풀고 있어요') + '</span>' +
-                    '<span class="return-banner__action">' + (done ? '열기 →' : '확인') + '</span>' +
+                    // 한 줄에 안 들어가면 이름 뒤에서만 줄이 바뀌게 두 덩어리로 나눕니다. 이모지는 이름과 붙어 다닙니다.
+                    '<span class="return-banner__text"><span class="return-banner__part">' +
+                        '<span class="return-banner__mark" aria-hidden="true">' + (done ? '💌' : '⏳') + '</span>' + esc(name ? name + '님' : '친구') + '</span> ' +
+                        '<span class="return-banner__part">' + (done ? '취향 리포트가 도착했어요' : '결과를 기다리고 있어요') + '</span></span>' +
+                    '<span class="return-banner__action">' + (done ? '결과 보기 <span class="return-banner__arrow">→</span>' : '확인 >') + '</span>' +
                 '</a>');
         }).catch(function (error) {
             if (error.status === 404) {
@@ -356,14 +357,14 @@
     function simpleRadioGroup(field) {
         var items = field.list.map(function (item) {
             return '<label class="choice choice--chip">' +
-                '<input class="choice__input" type="radio" name="' + field.key + '" value="' + esc(item.id) + '"' + (item.id === field.initial ? ' checked' : '') + '>' +
+                '<input class="choice__input" type="radio" name="' + field.key + '" value="' + esc(item.id) + '">' +
                 '<span class="choice__body">' + esc(item.label) + '</span>' +
             '</label>';
         }).join('');
         return '<fieldset class="field field--' + field.key + '">' +
             '<legend class="field__legend">' + esc(field.label) + '</legend>' +
             '<div class="choice-list choice-list--cols-' + field.columns + '">' + items + '</div>' +
-            (field.help ? '<p class="field__help"><span class="field__help-text">' + esc(field.help) + '</span></p>' : '') +
+            (field.help ? '<p class="field__help">' + esc(field.help) + '</p>' : '') +
         '</fieldset>';
     }
 
@@ -388,7 +389,7 @@
         updateCreateState();
     }
 
-    // 예산과 순간을 골라야 CTA가 켜집니다. (전달 방식은 처음부터 골라져 있습니다)
+    // 세 항목을 모두 골라야 CTA가 켜집니다.
     function readFormConfig(form) {
         var config = { to: DATA.cleanName(app.querySelector('.to-line__input').value) };
         for (var i = 0; i < FIELDS.length; i += 1) {
