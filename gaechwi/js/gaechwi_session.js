@@ -7,10 +7,11 @@
 (function () {
     'use strict';
 
-    // 배포할 때 scripts/build.mjs 가 './' · 'test' · 'report' 로 바꿉니다.
-    var PAGES = { home: 'gaechwi.html', test: 'gaechwi_test.html', report: 'gaechwi_report.html' };
+    // 배포할 때 scripts/build.mjs 가 './' · 'test' · 'report' · 'r/_type_' 로 바꿉니다.
+    var PAGES = { home: 'gaechwi.html', test: 'gaechwi_test.html', report: 'gaechwi_report.html', result: 'gaechwi_test.html' };
 
     var API = '/api/sessions';
+    var STATS_API = '/api/stats';
     var TIMEOUT_MS = 12000;
     var MINE_KEY = 'gaechwi_my_sessions';
     var MINE_MAX = 5;
@@ -42,6 +43,16 @@
         }).finally(function () {
             clearTimeout(timer);
         });
+    }
+
+    // 선물 요청 없이 끝낸 테스트 1건을 셉니다. 기다리지 않으며, 실패해도 화면에 알리지 않습니다.
+    function countStandalone(result) {
+        window.fetch(STATS_API, {
+            method: 'POST',
+            keepalive: true,   // 바로 다른 페이지로 넘어가도 전송을 마칩니다.
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(result)
+        }).catch(function () {});
     }
 
     /* ---------- 내가 만든 세션 (최신 순) ---------- */
@@ -93,6 +104,9 @@
         // 테스트 페이지 주소로 보내야 카톡 미리보기에 테스트 그림이 나옵니다. (첫 화면의 #/g/{id} 도 gaechwi.js 가 이 주소로 넘깁니다)
         shareUrl: function (id) { return pageUrl('test') + '#/g/' + id; },
         reportUrl: function (id) { return pageUrl('report') + '#/report/' + id; },
+        // 결과 공유 주소. 유형마다 주소가 달라야 카톡 미리보기에 그 유형의 그림이 나옵니다. (PC에서 열 때는 테스트 페이지)
+        resultUrl: function (typeKey) { return pageUrl('result').replace('_type_', typeKey); },
+        countStandalone: countStandalone,
         create: function (values) { return request('', 'POST', values); },
         get: function (id) { return request('/' + id, 'GET'); },
         complete: function (id, result) { return request('/' + id, 'PATCH', result); },

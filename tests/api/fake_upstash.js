@@ -3,7 +3,8 @@ import { createServer } from 'node:http';
 
 export async function startFakeUpstash(token) {
     const store = new Map();   // key → { value, ex }
-    const state = { failing: false, commands: [] };
+    // failing: true 나 오류 문구면 실패, hanging: true 면 응답하지 않음. statsOnly: true 면 둘 다 집계(hincrby) 요청에만 적용
+    const state = { failing: false, hanging: false, statsOnly: false, commands: [] };
 
     function run([name, key, value, ...options]) {
         state.commands.push([name.toLowerCase(), key]);
@@ -18,6 +19,15 @@ export async function startFakeUpstash(token) {
             const exAt = flags.indexOf('ex');
             store.set(key, { value, ex: exAt === -1 ? null : Number(options[exAt + 1]) });
             return 'OK';
+        }
+        if (name.toLowerCase() === 'hincrby') {
+            const hash = store.get(key) ?? {};
+            hash[value] = (hash[value] ?? 0) + Number(options[0]);
+            store.set(key, hash);
+            return hash[value];
+        }
+        if (name.toLowerCase() === 'hgetall') {
+            return Object.entries(store.get(key) ?? {}).flat().map(String);
         }
         throw new Error('지원하지 않는 명령: ' + name);
     }
@@ -34,14 +44,17 @@ export async function startFakeUpstash(token) {
         if (req.headers.authorization !== 'Bearer ' + token) {
             return reply(401, { error: 'Unauthorized' });
         }
-        if (state.failing) {
-            return reply(500, { error: 'ERR fake failure' });
+        const affected = !state.statsOnly || /hincrby/i.test(raw);
+        if (state.hanging && affected) {
+            return undefined;
         }
-        const encode = (result) => ({
-            result: typeof result === 'string' && result !== 'OK' && req.headers['upstash-encoding'] === 'base64'
-                ? Buffer.from(result).toString('base64')
-                : result
-        });
+        if (state.failing && affected) {
+            return reply(500, { error: state.failing === true ? 'ERR fake failure' : state.failing });
+        }
+        const encodeValue = (value) => (typeof value === 'string' && value !== 'OK' && req.headers['upstash-encoding'] === 'base64'
+            ? Buffer.from(value).toString('base64')
+            : value);
+        const encode = (result) => ({ result: Array.isArray(result) ? result.map(encodeValue) : encodeValue(result) });
         const body = JSON.parse(raw);
         return reply(200, req.url.endsWith('/pipeline') ? body.map((command) => encode(run(command))) : encode(run(body)));
     });

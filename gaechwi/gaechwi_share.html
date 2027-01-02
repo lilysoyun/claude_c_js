@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <!-- 결과 공유 미리보기용 틀. scripts/build.mjs 가 {{ }} 를 채워 dist/r/유형.html 10개를 만듭니다. 열면 테스트 페이지로 넘어갑니다. -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>{{title}} · 개취존중</title>
+    <meta name="description" content="{{description}}">
+    <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#F4F2F7">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="개취존중">
+    <meta property="og:locale" content="ko_KR">
+    <meta property="og:title" content="{{title}}">
+    <meta property="og:description" content="{{description}}">
+    <meta property="og:url" content="https://gaechwi.vercel.app/r/{{type}}">
+    <meta property="og:image" content="https://gaechwi.vercel.app/images/og/result_{{type}}.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="{{title}}">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="/images/favicon.png?v=4">
+    <link rel="stylesheet" href="/css/gaechwi_share.css?v=1">
+</head>
+<body>
+    <a class="share-link" href="/test">결과 보러 가기</a>
+</body>
+<script src="/js/gaechwi_share.js?v=1"></script>
+</html>

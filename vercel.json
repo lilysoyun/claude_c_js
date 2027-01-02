@@ -10,6 +10,7 @@
     ],
     "rewrites": [
         { "source": "/test", "destination": "/gaechwi_test.html" },
-        { "source": "/report", "destination": "/gaechwi_report.html" }
+        { "source": "/report", "destination": "/gaechwi_report.html" },
+        { "source": "/r/:type", "destination": "/r/:type.html" }
     ]
 }

@@ -14,7 +14,8 @@
  * @property {string[]} moods         시트의 무드태그 (kitsch · modern · cozy · pure)
  * @property {Platform} platform
  * @property {string} brand
- * @property {string} name
+ * @property {string} name            화면에 보이는 상품명. 말머리([...])·'선물'·색상 수 같은 판매용 표기를 빼고 짧게 적습니다.
+ * @property {string} [rawName]       판매처의 원래 상품명. 정리한 상품에만 있으며 화면에 쓰지 않습니다.
  * @property {string} imageUrl        외부 CDN 주소. 불러오지 못하면 선물 아이콘을 보여줍니다.
  * @property {string} affiliateUrl
  * @property {string} [shippingNote]  배송에 관한 안내만 적습니다.
@@ -33,10 +34,9 @@
     // Q9의 '키치·러블리'는 lovely, 시트에서는 kitsch 로 적습니다.
     var MOOD_ALIAS = { lovely: 'kitsch' };
 
-    var PLATFORM_LABELS = { ohouse: '오늘의집', kakao: '카카오톡 선물하기', naver: '네이버' };
 
-    // 제휴 링크 버튼이 있는 화면에서만, 버튼 바로 위에 보여줍니다.
-    var AFFILIATE_DISCLOSURE = '본 링크를 통해 주문 발생 시 일정액의 수수료를 제공받습니다.';
+    // 제휴 링크가 있는 화면에서만, 링크 바로 옆에 보여줍니다.
+    var AFFILIATE_DISCLOSURE = '본 링크로 주문 발생 시 일정액의 수수료를 제공받습니다';
 
     /** @type {Product[]} */
     var PRODUCTS = [
@@ -47,7 +47,8 @@
             moods: ['modern'],
             platform: 'ohouse',
             brand: '504',
-            name: '오롯 - 실린더 미니 화병 한송이 오브제 쇠테리어',
+            name: '오롯 실린더 미니 화병',
+            rawName: '오롯 - 실린더 미니 화병 한송이 오브제 쇠테리어',
             imageUrl: 'https://prs.ohousecdn.com/apne2/any/uploads/productions/v1-515397865390208.jpg?w=1200',
             affiliateUrl: 'https://ozip.me/f7xqFYN?af',
             rating: 4.9,
@@ -60,7 +61,8 @@
             moods: ['modern', 'pure'],
             platform: 'ohouse',
             brand: '일광전구',
-            name: 'SNOWMAN8 Portable 7Colors',
+            name: 'SNOWMAN8 포터블 램프',
+            rawName: 'SNOWMAN8 Portable 7Colors',
             imageUrl: 'https://prs.ohousecdn.com/apne2/any/uploads/productions/images/v1-479413261406336.jpg?w=1200',
             affiliateUrl: 'https://ozip.me/gNM2Sk7?af',
             rating: 4.9,
@@ -73,7 +75,8 @@
             moods: ['modern', 'cozy'],
             platform: 'ohouse',
             brand: '리을 라이팅',
-            name: 'Myungju mini Lamp 명주 미니 포터블 램프',
+            name: '명주 미니 포터블 램프',
+            rawName: 'Myungju mini Lamp 명주 미니 포터블 램프',
             imageUrl: 'https://prs.ohousecdn.com/apne2/any/uploads/productions/v1-538924546736256.jpg?w=1200',
             affiliateUrl: 'https://ozip.me/KQInwes?af',
             rating: 4.9,
@@ -100,7 +103,8 @@
             moods: ['cozy'],
             platform: 'ohouse',
             brand: '옵타움',
-            name: '필로우 미스트 3종 선물세트',
+            name: '필로우 미스트 3종 세트',
+            rawName: '필로우 미스트 3종 선물세트',
             imageUrl: 'https://prs.ohousecdn.com/apne2/any/uploads/productions/images/v1-409975705305216.jpg?w=1200',
             affiliateUrl: 'https://ozip.me/DKBxDOG?af',
             rating: 5.0,
@@ -113,7 +117,8 @@
             moods: ['cozy'],
             platform: 'ohouse',
             brand: '디어리얼',
-            name: '페이스 타올 프리미엄 호텔수건 4P SET 숲숲수건(선물패키지)',
+            name: '숲숲 페이스 타올 4P 세트',
+            rawName: '페이스 타올 프리미엄 호텔수건 4P SET 숲숲수건(선물패키지)',
             imageUrl: 'https://prs.ohousecdn.com/apne2/any/uploads/productions/v1-308464298836032.jpg?w=1200',
             affiliateUrl: 'https://ozip.me/RXBQwVU?af',
             rating: 4.8,
@@ -126,7 +131,8 @@
             moods: ['cozy', 'modern'],
             platform: 'ohouse',
             brand: '이씨라메종',
-            name: '플루아블랭킷 니트 담요 2size 2colors',
+            name: '플루아블랭킷 니트 담요',
+            rawName: '플루아블랭킷 니트 담요 2size 2colors',
             imageUrl: 'https://prs.ohousecdn.com/apne2/any/uploads/productions/images/v1-414968877563904.jpg?w=1200',
             affiliateUrl: 'https://ozip.me/O4VDi0W?af',
             rating: 4.8,
@@ -139,7 +145,8 @@
             moods: ['pure', 'cozy'],
             platform: 'ohouse',
             brand: '더그란',
-            name: '클래식 스트라이프 로브 - 화이트',
+            name: '클래식 스트라이프 로브',
+            rawName: '클래식 스트라이프 로브 - 화이트',
             imageUrl: 'https://prs.ohousecdn.com/apne2/any/uploads/productions/v1-358301440364672.jpg?w=1200',
             affiliateUrl: 'https://ozip.me/DxVAFUJ?af',
             rating: 4.9,
@@ -152,7 +159,8 @@
             moods: ['modern', 'pure'],
             platform: 'ohouse',
             brand: '쇼트즈위젤',
-            name: '독일 글라스 퓨어 보르도 와인잔 2p 기프트세트',
+            name: '퓨어 보르도 와인잔 2P 세트',
+            rawName: '독일 글라스 퓨어 보르도 와인잔 2p 기프트세트',
             imageUrl: 'https://image.ohousecdn.com/i/bucketplace-v2-development/uploads/productions/images/162795103712720248.jpg?w=1200',
             affiliateUrl: 'https://ozip.me/DGrVFyc?af',
             rating: 4.7,
@@ -165,7 +173,8 @@
             moods: ['kitsch'],
             platform: 'ohouse',
             brand: '왈왈스튜디오',
-            name: '[선물포장] 드로잉 꽃 빅와인잔 2P세트',
+            name: '드로잉 꽃 빅 와인잔 2P 세트',
+            rawName: '[선물포장] 드로잉 꽃 빅와인잔 2P세트',
             imageUrl: 'https://prs.ohousecdn.com/apne2/any/uploads/productions/images/v1-229188343070720.jpg?w=1200',
             affiliateUrl: 'https://ozip.me/0msyVJZ?af',
             rating: 4.9,
@@ -178,7 +187,8 @@
             moods: ['modern'],
             platform: 'ohouse',
             brand: '센느파리',
-            name: '[선물 추천] 크리스탈 글라스 NO.3 고블렛잔 2P세트',
+            name: 'NO.3 크리스탈 고블렛잔 2P 세트',
+            rawName: '[선물 추천] 크리스탈 글라스 NO.3 고블렛잔 2P세트',
             imageUrl: 'https://prs.ohousecdn.com/apne2/any/uploads/productions/v1-536461904023680.jpg?w=1200',
             affiliateUrl: 'https://ozip.me/L9A9E2D?af',
             rating: 4.9,
@@ -191,7 +201,8 @@
             moods: ['modern', 'pure'],
             platform: 'ohouse',
             brand: '리델',
-            name: '비늄 VINUM 바웨어 싱글몰트 위스키 2본입 글라스 세트',
+            name: '비늄 싱글몰트 글라스 2P 세트',
+            rawName: '비늄 VINUM 바웨어 싱글몰트 위스키 2본입 글라스 세트',
             imageUrl: 'https://image.ohousecdn.com/i/bucketplace-v2-development/uploads/productions/168656080685364704.jpg?w=1200',
             affiliateUrl: 'https://ozip.me/AN4GtJC?af',
             rating: 5.0,
@@ -218,7 +229,8 @@
             moods: ['modern'],
             platform: 'ohouse',
             brand: '리카틸',
-            name: '샴페인 아이폰 맥세이프 거치대 오브제',
+            name: '샴페인 맥세이프 거치대',
+            rawName: '샴페인 아이폰 맥세이프 거치대 오브제',
             imageUrl: 'https://prs.ohousecdn.com/apne2/any/uploads/productions/v1-336752525447168.jpg?w=1200',
             affiliateUrl: 'https://ozip.me/8E6VlnS?af',
             shippingNote: '제주·도서산간 배송 불가',
@@ -232,7 +244,8 @@
             moods: ['cozy'],
             platform: 'ohouse',
             brand: '느루디자인스튜디오',
-            name: '자작나무 미니 책꽂이 북엔드',
+            name: '자작나무 미니 북엔드',
+            rawName: '자작나무 미니 책꽂이 북엔드',
             imageUrl: 'https://prs.ohousecdn.com/apne2/any/uploads/productions/images/v1-341343335747584.jpg?w=1200',
             affiliateUrl: 'https://ozip.me/f4ONGbT?af',
             rating: 4.8,
@@ -245,7 +258,8 @@
             moods: ['modern'],
             platform: 'ohouse',
             brand: '트우르',
-            name: 'Focus 포커스 GU10 데스크 조명 4colors',
+            name: '포커스 데스크 조명',
+            rawName: 'Focus 포커스 GU10 데스크 조명 4colors',
             imageUrl: 'https://prs.ohousecdn.com/apne2/any/uploads/productions/v1-411183023165568.png?w=1200',
             affiliateUrl: 'https://ozip.me/hie2mFb?af',
             rating: 4.7,
@@ -258,7 +272,8 @@
             moods: ['kitsch', 'cozy'],
             platform: 'ohouse',
             brand: '모리다인',
-            name: '다인의 정원 클래식 머그 2P 세트 (기프트박스 포함)',
+            name: '다인의 정원 머그 2P 세트',
+            rawName: '다인의 정원 클래식 머그 2P 세트 (기프트박스 포함)',
             imageUrl: 'https://prs.ohousecdn.com/apne2/any/uploads/productions/v1-517183201996928.jpg?w=1200',
             affiliateUrl: 'https://ozip.me/CNx1WmB?af',
             rating: 4.9,
@@ -271,7 +286,8 @@
             moods: ['pure', 'modern'],
             platform: 'ohouse',
             brand: '킨토',
-            name: '[공식] 유니티 원터치 티팟-460ml',
+            name: '유니티 원터치 티팟 460ml',
+            rawName: '[공식] 유니티 원터치 티팟-460ml',
             imageUrl: 'https://image.ohousecdn.com/i/bucketplace-v2-development/uploads/openapi/1927413/1774340926917.jpg?w=1200',
             affiliateUrl: 'https://ozip.me/WxJgAo0?af',
             shippingNote: '제주·도서산간 배송 불가',
@@ -285,7 +301,8 @@
             moods: ['kitsch', 'cozy'],
             platform: 'ohouse',
             brand: '트위그뉴욕',
-            name: '헤리티지 포겟미낫&데이지체인 커피잔 찻잔 2인세트 선물포장',
+            name: '헤리티지 커피잔 2인 세트',
+            rawName: '헤리티지 포겟미낫&데이지체인 커피잔 찻잔 2인세트 선물포장',
             imageUrl: 'https://image.ohousecdn.com/i/bucketplace-v2-development/uploads/productions/168110818124349745.jpg?w=1200',
             affiliateUrl: 'https://ozip.me/eqyPdTT?af',
             rating: 4.9,
@@ -298,7 +315,8 @@
             moods: ['pure', 'modern'],
             platform: 'ohouse',
             brand: '발뮤다',
-            name: 'NEW 더 팟 전기포트 KPT03KR',
+            name: '더 팟 전기포트',
+            rawName: 'NEW 더 팟 전기포트 KPT03KR',
             imageUrl: 'https://prs.ohousecdn.com/apne2/any/uploads/productions/images/v1-541371219734592.jpg?w=1200',
             affiliateUrl: 'https://ozip.me/Czb7tBV?af',
             rating: 4.7,
@@ -337,7 +355,8 @@
             moods: ['cozy', 'modern'],
             platform: 'ohouse',
             brand: '우딕',
-            name: '원목 인센스홀더 우드카빙',
+            name: '원목 우드카빙 인센스 홀더',
+            rawName: '원목 인센스홀더 우드카빙',
             imageUrl: 'https://image.ohousecdn.com/i/bucketplace-v2-development/uploads/productions/images/165103585716920816.jpg?w=1200',
             affiliateUrl: 'https://ozip.me/gn2EM9B?af',
             rating: 4.8,
@@ -350,7 +369,8 @@
             moods: ['pure', 'modern'],
             platform: 'ohouse',
             brand: '테일러센츠',
-            name: '테일러센츠×광주요 달항아리(대) 포푸리 디퓨저',
+            name: '광주요 달항아리 포푸리 디퓨저',
+            rawName: '테일러센츠×광주요 달항아리(대) 포푸리 디퓨저',
             imageUrl: 'https://prs.ohousecdn.com/apne2/any/uploads/productions/v1-397653523238976.jpg?w=1200',
             affiliateUrl: 'https://ozip.me/oC4zqPx?af',
             rating: 4.9,
@@ -363,7 +383,8 @@
             moods: ['kitsch'],
             platform: 'ohouse',
             brand: '부이',
-            name: '무선 미니 컬러 마사지건 저소음 경량 휴대용 마사지기',
+            name: '미니 무선 마사지건',
+            rawName: '무선 미니 컬러 마사지건 저소음 경량 휴대용 마사지기',
             imageUrl: 'https://prs.ohousecdn.com/apne2/any/uploads/productions/v1-203361023705088.jpg?w=1200',
             affiliateUrl: 'https://ozip.me/CQxciWK?af',
             rating: 4.9,
@@ -389,7 +410,8 @@
             moods: ['pure', 'modern'],
             platform: 'ohouse',
             brand: '휴그랩',
-            name: '눈마사지기 온열 무선 찜질기 눈안마기',
+            name: '무선 온열 눈마사지기',
+            rawName: '눈마사지기 온열 무선 찜질기 눈안마기',
             imageUrl: 'https://image.ohousecdn.com/i/bucketplace-v2-development/uploads/productions/166668052347670739.jpg?w=1200',
             affiliateUrl: 'https://ozip.me/E7llZTy?af',
             rating: 4.8,
@@ -402,7 +424,8 @@
             moods: ['pure', 'modern'],
             platform: 'ohouse',
             brand: '풀리오',
-            name: '무선 공기압 손 손목 온열 마사지',
+            name: '무선 온열 손 마사지기',
+            rawName: '무선 공기압 손 손목 온열 마사지',
             imageUrl: 'https://prs.ohousecdn.com/apne2/any/uploads/productions/images/v1-380617938149504.png?w=1200',
             affiliateUrl: 'https://ozip.me/9qpbKVe?af',
             rating: 4.7,
@@ -415,7 +438,8 @@
             moods: ['modern'],
             platform: 'ohouse',
             brand: '위칙',
-            name: '[오늘의집 단독] 위칙X코토나 런드리 선물세트',
+            name: '위칙×코토나 런드리 세트',
+            rawName: '[오늘의집 단독] 위칙X코토나 런드리 선물세트',
             imageUrl: 'https://prs.ohousecdn.com/apne2/any/uploads/productions/v1-569330249879680.jpg?w=1200',
             affiliateUrl: 'https://ozip.me/uRjaOxO?af',
             rating: 4.9,
@@ -428,7 +452,8 @@
             moods: ['kitsch'],
             platform: 'ohouse',
             brand: '넬리',
-            name: '저자극 소다세제, 선물세트',
+            name: '저자극 소다세제 세트',
+            rawName: '저자극 소다세제, 선물세트',
             imageUrl: 'https://image.ohousecdn.com/i/bucketplace-v2-development/uploads/productions/images/157656537680026697.jpg?w=1200',
             affiliateUrl: 'https://ozip.me/LTSJGxW?af',
             rating: 5.0,
@@ -441,7 +466,8 @@
             moods: ['kitsch', 'modern'],
             platform: 'ohouse',
             brand: '사브르',
-            name: '[공식] 사브르 비스트로 샤이니 샐러드 선물세트 3P 31종',
+            name: '비스트로 샤이니 샐러드 세트 3P',
+            rawName: '[공식] 사브르 비스트로 샤이니 샐러드 선물세트 3P 31종',
             imageUrl: 'https://image.ohousecdn.com/i/bucketplace-v2-development/uploads/openapi/4747783/1785205957533.jpg?w=1200',
             affiliateUrl: 'https://ozip.me/aE4JlKA?af',
             rating: 4.9,
@@ -454,7 +480,8 @@
             moods: ['cozy'],
             platform: 'ohouse',
             brand: '소소모소',
-            name: '너울 4인 식기 홈세트 18P (선물포장) 감성 그릇세트 국내생산',
+            name: '너울 4인 식기 세트 18P',
+            rawName: '너울 4인 식기 홈세트 18P (선물포장) 감성 그릇세트 국내생산',
             imageUrl: 'https://prs.ohousecdn.com/apne2/any/uploads/productions/images/v1-375357394329664.jpg?w=1200',
             affiliateUrl: 'https://ozip.me/QiNfFQE?af',
             rating: 4.8,
@@ -480,7 +507,8 @@
             moods: ['modern'],
             platform: 'ohouse',
             brand: '브랜든',
-            name: '폴더블 캐리올 토트백 - 5color (여행보조가방/세컨백)',
+            name: '폴더블 캐리올 토트백',
+            rawName: '폴더블 캐리올 토트백 - 5color (여행보조가방/세컨백)',
             imageUrl: 'https://prs.ohousecdn.com/apne2/any/uploads/productions/v1-546583334563968.jpg?w=1200',
             affiliateUrl: 'https://ozip.me/92t5ftm?af',
             shippingNote: '배송비 3,000원',
@@ -494,7 +522,8 @@
             moods: ['modern', 'kitsch'],
             platform: 'ohouse',
             brand: '짐샌더슨',
-            name: '롤앤고 쇼퍼백 롤링 토트백 2size 5colors',
+            name: '롤앤고 롤링 쇼퍼백',
+            rawName: '롤앤고 쇼퍼백 롤링 토트백 2size 5colors',
             imageUrl: 'https://image.ohousecdn.com/i/bucketplace-v2-development/uploads/openapi/20504978/1776308160718.jpg?w=1200',
             affiliateUrl: 'https://ozip.me/sFqabnD?af',
             rating: 4.8,
@@ -507,7 +536,8 @@
             moods: ['modern'],
             platform: 'ohouse',
             brand: '프리퀀터',
-            name: '리에베 저소음 초경량 기내용 여행용 캐리어 프론트오픈(20인치)',
+            name: '리에베 기내용 캐리어 20인치',
+            rawName: '리에베 저소음 초경량 기내용 여행용 캐리어 프론트오픈(20인치)',
             imageUrl: 'https://prs.ohousecdn.com/apne2/any/uploads/productions/v1-576306223210560.jpg?w=1200',
             affiliateUrl: 'https://ozip.me/249mJiB?af',
             rating: 4.9,
@@ -558,10 +588,24 @@
         }).slice(0, limit).map(function (item) { return item.product; });
     }
 
+    // 리포트의 대안 상품: 원픽이 품절이거나 이미 가진 물건일 때 대신 고를 수 있는 같은 유형의 상품
+    // 1순위는 선물하는 사람이 고른 예산대, 모자라면 가까운 예산대부터 채웁니다. (거리가 같으면 낮은 예산대 먼저)
+    // options: { typeKey, pickedProductId, budget(gaechwi_data.js 의 budgets id), limit }
+    function getAlternativeProducts(options) {
+        var picked = PRODUCTS.filter(function (product) { return product.id === options.pickedProductId; })[0];
+        var target = BUDGET_TIERS.indexOf(TIER_BY_BUDGET[options.budget] || (picked ? picked.budgetTier : DEFAULT_TIER));
+        var order = function (product) { return BUDGET_TIERS.indexOf(product.budgetTier); };
+        return PRODUCTS.filter(function (product) {
+            return product.type === options.typeKey && product.id !== options.pickedProductId;
+        }).sort(function (a, b) {
+            return Math.abs(order(a) - target) - Math.abs(order(b) - target) || order(a) - order(b);
+        }).slice(0, options.limit);
+    }
+
     window.GAECHWI_PRODUCTS = {
+        getAlternativeProducts: getAlternativeProducts,
         PRODUCTS: PRODUCTS,
         TIER_BY_BUDGET: TIER_BY_BUDGET,
-        PLATFORM_LABELS: PLATFORM_LABELS,
         AFFILIATE_DISCLOSURE: AFFILIATE_DISCLOSURE,
         getRecommendedProducts: getRecommendedProducts
     };

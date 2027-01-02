@@ -11,6 +11,7 @@
  *   icon은 유형명 앞 동그라미에 넣는 캐릭터 그림, darkImage는 그림 위쪽이 어두워 유형명과 더보기 아이콘을 흰색으로 쓰는 유형입니다. shares(구성비)는 유형마다 정해진 값이며 합이 100입니다.
  *   image는 결과 카드의 피드 그림(1:1 비율, 원본은 originals/), bestChemistry·worstChemistry는
  *   케미 유형의 키이며 화면에는 그 유형의 displayName이 나옵니다.
+ *   tasteNote·keywords는 선물 주는 사람의 리포트에만 나오는 취향 해설(두 문장, \n\n 으로 구분하고 문장 안의 \n 은 지정한 줄바꿈)과 키워드 3개입니다. 행동을 권하거나 선물을 언급하지 않습니다.
  * - 추천 선물은 gaechwi_test_products.js 에 있습니다.
  */
 window.GAECHWI_TEST_DATA = {
@@ -126,6 +127,8 @@ window.GAECHWI_TEST_DATA = {
                 '카페 투어·레시피 릴스 보면 저장부터 누름',
                 '맛있는 걸 먹을 때 비로소 진짜 휴식이 시작됨'
             ],
+            tasteNote: '일상 속 짧은 티타임이나 식사 한 끼도 대충 넘기지 않고 자기만의 리듬으로 차려내는 편입니다.\n\n입안에 남는 섬세한 풍미는 물론, 테이블 위에 놓인 잔과\n플레이트의 단정한 만듦새까지 함께 음미합니다.',
+            keywords: ['섬세한 풍미', '테이블 무드', '오후의 리추얼'],
             shares: [{ label: '미식', percent: 46 }, { label: '감성', percent: 32 }, { label: '힐링', percent: 22 }],
             bestChemistry: 'bar',
             worstChemistry: 'voucher',
@@ -142,6 +145,8 @@ window.GAECHWI_TEST_DATA = {
                 '예쁜 글라스와 페어링 안주 고르는 재미에 진심',
                 '지친 하루 끝, 나만의 홈바에서 마시는 한 모금'
             ],
+            tasteNote: '좋아하는 음악이나 한 잔의 음료로 평범한 저녁의 공기를\n기분 좋게 전환할 줄 아는 사람입니다.\n\n혼자만의 밤이나 가까운 이들과의 자리에 자연스럽게\n이야기를 더해줄 위트 있는 디테일을 즐깁니다.',
+            keywords: ['저녁의 바이브', '위트 있는 디테일', '기분 좋은 여운'],
             shares: [{ label: '홈바', percent: 45 }, { label: '감성', percent: 33 }, { label: '힐링', percent: 22 }],
             bestChemistry: 'food',
             worstChemistry: 'desk',
@@ -157,6 +162,8 @@ window.GAECHWI_TEST_DATA = {
                 '공간의 공기와 살결의 잔향이 하루 기분을 좌우함',
                 '뻔한 향보다 나만 알고 싶은 시그니처 향 선호'
             ],
+            tasteNote: '눈에 보이는 풍경만큼이나 공간과 옷깃에 머무는 잔향으로\n하루의 기분을 기억합니다.\n\n인위적이고 강한 첫 향보다는 시간이 지날수록 자연스럽게\n스며드는 차분한 여운을 선호합니다.',
+            keywords: ['은은한 잔향', '공기의 밀도', '감각의 환기'],
             shares: [{ label: '향기', percent: 48 }, { label: '감성', percent: 30 }, { label: '힐링', percent: 22 }],
             bestChemistry: 'beauty',
             worstChemistry: 'wellness',
@@ -172,11 +179,13 @@ window.GAECHWI_TEST_DATA = {
                 '겉치장보다 피부결·머릿결 같은 디테일에 예민',
                 '바쁜 일상 속에서도 나를 가꾸는 시간만큼은 진심'
             ],
+            tasteNote: '가방 속 작은 파우치 하나에도 자주 손이 가는 검증된 아이템만\n단정하게 추려 담습니다.\n\n패키지의 감각적인 디자인과 피부에 닿았을 때의\n산뜻한 제형, 은근한 향의 균형을 세심하게 고르는 편입니다.',
+            keywords: ['감각적인 패키지', '산뜻한 텍스처', '데일리 케어'],
             shares: [{ label: '뷰티', percent: 44 }, { label: '감성', percent: 36 }, { label: '디테일', percent: 20 }],
             bestChemistry: 'scent',
             worstChemistry: 'voucher',
             image: 'images/results/beauty.webp',
-            icon: 'images/results/icons/beauty.png'
+            icon: 'images/results/icons/beauty.png?v=2'
         },
         mood: {
             displayName: '홈 무드메이커',
@@ -187,6 +196,8 @@ window.GAECHWI_TEST_DATA = {
                 '조명, 머그, 작은 트레이 하나도 고심해서 고름',
                 '방 안의 조도와 색감, 사소한 무드에 꽤 예민함'
             ],
+            tasteNote: '공간의 분위기를 결정짓는 작은 빛의 각도나 오브제 하나의\n존재감을 기민하게 알아차립니다.\n\n실용성 너머 시선이 머무는 자리마다 자기만의 미감과\n계절의 결을 차분하게 쌓아가는 취향입니다.',
+            keywords: ['은은한 조도', '오브제의 결', '공간의 여백'],
             shares: [{ label: '감성', percent: 47 }, { label: '힐링', percent: 31 }, { label: '디테일', percent: 22 }],
             bestChemistry: 'sleep',
             worstChemistry: 'wellness',
@@ -202,11 +213,13 @@ window.GAECHWI_TEST_DATA = {
                 '"이거 어디 거야?" 소리 들을 때 속으로 제일 뿌듯',
                 '카드지갑·키링·파우치 같은 매일 드는 소품에 진심'
             ],
+            tasteNote: '옷차림의 마지막은 가방 안쪽이나 손끝에 놓이는\n작은 소품에서 완성된다고 여깁니다.\n\n자주 꺼내 드는 물건일수록 소재의 결과 색의 조합,\n손에 쥐었을 때의 크기까지 꼼꼼히 살피는 취향입니다.',
+            keywords: ['작은 포인트', '색의 조합', '매일의 소지품'],
             shares: [{ label: '스타일', percent: 45 }, { label: '감성', percent: 35 }, { label: '실속', percent: 20 }],
             bestChemistry: 'desk',
             worstChemistry: 'sleep',
             image: 'images/results/fashion.webp',
-            icon: 'images/results/icons/fashion.png'
+            icon: 'images/results/icons/fashion.png?v=3'
         },
         desk: {
             displayName: '데스크 디테일러',
@@ -217,6 +230,8 @@ window.GAECHWI_TEST_DATA = {
                 '데스크테리어와 작업 효율을 동시에 챙기는 편',
                 '손에 닿는 장비와 책상 위 도구의 마감에 진심'
             ],
+            tasteNote: '손끝에 닿는 도구가 정돈되어 있을 때\n비로소 편안하게 몰입하는 타입입니다.\n\n군더더기 없는 실루엣과 단단한 마감처럼, 책상 위에서 매일\n반복해 써도 질리지 않는 실용적인 디테일을 눈여겨봅니다.',
+            keywords: ['단정한 데스크', '정교한 마감', '몰입의 밀도'],
             shares: [{ label: '테크', percent: 46 }, { label: '디테일', percent: 34 }, { label: '실속', percent: 20 }],
             bestChemistry: 'fashion',
             worstChemistry: 'bar',
@@ -232,6 +247,8 @@ window.GAECHWI_TEST_DATA = {
                 '"일단 좀 쉬자"가 내 무의식 속 부동의 1순위',
                 '피부에 닿는 파자마·타월·침구 촉감에 엄청 진심'
             ],
+            tasteNote: '밖에서 에너지를 쓰기보다 가장 익숙한 내 공간에서\n조용히 충전하는 시간을 아낍니다.\n\n화려한 장식보다는 피부에 닿는 부드러운 패브릭의 촉감과\n방 안의 차분한 온도를 오래 두고 즐기는 취향입니다.',
+            keywords: ['포근한 촉감', '느린 아침', '온전한 휴식'],
             shares: [{ label: '힐링', percent: 48 }, { label: '감성', percent: 32 }, { label: '디테일', percent: 20 }],
             bestChemistry: 'mood',
             worstChemistry: 'fashion',
@@ -247,6 +264,8 @@ window.GAECHWI_TEST_DATA = {
                 '"요즘 뭐 챙겨 먹어?" 물어보면 술술 나오는 편',
                 '지치기 쉬운 일상, 체력과 컨디션 관리가 최우선'
             ],
+            tasteNote: '무리해서 속도를 내기보다 몸이 보내는 작은 신호를\n먼저 살피며 하루의 균형을 맞추는 편입니다.\n\n뭉친 어깨에 닿는 온기나 손바닥에 전해지는 묵직한 압력처럼,\n몸이 먼저 알아차리는 감각을 가까이 둡니다.',
+            keywords: ['꾸준한 컨디션', '가벼운 몸', '일정한 리듬'],
             shares: [{ label: '힐링', percent: 45 }, { label: '실속', percent: 33 }, { label: '디테일', percent: 22 }],
             bestChemistry: 'food',
             worstChemistry: 'mood',
@@ -255,18 +274,20 @@ window.GAECHWI_TEST_DATA = {
         },
         voucher: {
             displayName: '합리적 큐레이터',
-            track: '장바구니 3일째',
+            track: '결국 이것만 쓰게 돼',
             tags: ['#실용템', '#실패제로'],
             title: '실패 확률 0%, 가장 똑똑한 취향',
             descriptions: [
                 '예쁜 쓰레기 감별사, 실패 없는 실용성이 1순위',
                 '"사두고 안 쓰는 게 세상에서 제일 아까워"'
             ],
+            tasteNote: '순간의 유행이나 충동에 흔들리기보다, 내 일상에서\n실제로 얼마나 자주 쓰일지를 차분하게 따져보는 편입니다.\n\n자리만 차지하는 장식보다는 확실한 쓸모와\n검증된 완성도를 갖춘 실속 있는 물건에 기꺼이 마음을 엽니다.',
+            keywords: ['검증된 쓸모', '실패 없는 선택', '단단한 실용성'],
             shares: [{ label: '실속', percent: 50 }, { label: '합리', percent: 30 }, { label: '감성', percent: 20 }],
             bestChemistry: 'fashion',
             worstChemistry: 'beauty',
             image: 'images/results/voucher.webp',
-            icon: 'images/results/icons/voucher.png?v=2'
+            icon: 'images/results/icons/voucher.png?v=5'
         }
     }
 };

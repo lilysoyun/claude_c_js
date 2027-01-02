@@ -104,6 +104,7 @@
      * #/g/{id}      세션 링크의 인트로. 질문부터 결과까지 #/g/{id}/q1 처럼 뒤에 붙습니다.
      * 뒤에 붙는 t·b·d·o 는 gaechwi.html 의 링크 만들기에서 넘어온 값입니다. (이전 링크의 g 는 읽지 않습니다)
      * 이전 링크에 남아 있는 to(이름)도 읽지 않습니다.
+     * from 은 선물 요청 없이 들어온 경로(share · report)이며 통계에만 씁니다.
      */
 
     function parseRoute() {
@@ -139,6 +140,12 @@
             return giver && giver.id === here.sessionId ? giver.session : {};
         }
         return { budget: here.params.get('b'), delivery: here.params.get('d'), occasion: here.params.get('o') };
+    }
+
+    // 선물 요청 없이 들어온 단독 진행인지. 선물 조건이 붙은 이전 링크와 미리 보기는 단독이 아닙니다.
+    function isStandalone() {
+        var here = parseRoute();
+        return !here.sessionId && !['t', 'b', 'd', 'o', 'a'].some(function (key) { return here.params.has(key); });
     }
 
     // 조건 값은 있는 것만 씁니다. 잘못된 값은 없는 것으로 봅니다.
@@ -258,7 +265,7 @@
             return current.answers[question.id].slice(-1);
         }).join('');
         var delivery = readConfig().delivery;
-        return window.location.href.split('#')[0] + '#/result?a=' + answers + '&s=' + current.selectedGiftId +
+        return SESSION.resultUrl(current.result.type) + '#/result?a=' + answers + '&s=' + current.selectedGiftId +
             (delivery && delivery.id !== 'any' ? '&d=' + delivery.id : '');
     }
 
@@ -647,10 +654,16 @@
         if (!gift) {
             return '';
         }
+        var name = esc(gift.brand + ' ' + gift.name);
+        // 판매처에는 가격이 나오므로 선물 링크로 들어온 사람에게는 연결하지 않습니다.
+        var linked = shared || isStandalone();
         return (shared ? deliveryGuide() : '') + '<div class="one-pick">' +
-            '<p class="one-pick__text"><span class="one-pick__label">알고리즘 추천 원픽:</span> <span class="one-pick__name">' + esc(gift.brand + ' ' + gift.name) + '</span></p>' +
+            '<p class="one-pick__text"><span class="one-pick__label">알고리즘 추천 원픽:</span> ' +
+                (linked ? '<a class="one-pick__name one-pick__name--link" href="' + esc(gift.affiliateUrl) + '" target="_blank" rel="noopener sponsored">' + name + '</a>'
+                    : '<span class="one-pick__name">' + name + '</span>') +
+            '</p>' +
             (shared || parseRoute().sessionId ? '' : '<button type="button" class="one-pick__change" data-action="repick" aria-label="원픽 변경">변경</button>') +
-        '</div>' + (shared ? shopLink(gift) : '');
+        '</div>' + (linked ? '<p class="one-pick__notice">' + esc(SHOP.AFFILIATE_DISCLOSURE) + '</p>' : '');
     }
 
     // 선물할 사람에게만 보이는 한 줄 안내. 전달 방식을 정하지 않은 링크에서는 보여주지 않습니다.
@@ -659,14 +672,6 @@
         return delivery && delivery.guide
             ? '<p class="delivery-guide">' + esc(delivery.guide) + '</p>'
             : '';
-    }
-
-    // 판매처에는 가격이 나오므로 공유받은 결과(선물할 사람이 보는 화면)에서만 보여줍니다.
-    function shopLink(gift) {
-        return '<div class="shop-link">' +
-            '<p class="shop-link__notice">' + esc(SHOP.AFFILIATE_DISCLOSURE) + '</p>' +
-            '<a class="button button--light" href="' + esc(gift.affiliateUrl) + '" target="_blank" rel="noopener sponsored">' + esc(SHOP.PLATFORM_LABELS[gift.platform]) + '에서 원픽 보기' + ICONS.arrow + '</a>' +
-        '</div>';
     }
 
     function setRevealed(value) {
@@ -765,7 +770,8 @@
         var payload = {
             typeKey: current.result.type,
             pickedProductId: current.selectedGiftId,
-            answers: SESSION.toNumbers(QUESTIONS, current.answers)
+            answers: SESSION.toNumbers(QUESTIONS, current.answers),
+            shownProductIds: productIds(current.gifts)   // 통계에만 쓰고 세션에는 저장되지 않습니다.
         };
         renderSaveStatus('saving');
         SESSION.get(target.id).then(function (session) {
@@ -782,6 +788,27 @@
             }
         }).catch(function () {
             renderSaveStatus('failed');
+        });
+    }
+
+    function productIds(gifts) {
+        return gifts.map(function (gift) { return gift.id; });
+    }
+
+    // 단독 결과를 처음 볼 때 한 번만 셉니다. 새로고침하거나 원픽을 바꿔도 다시 세지 않고, 다시하기를 하면 새로 셉니다.
+    function countOnce() {
+        var state = loadState();
+        if (!state || state.counted) {
+            return;
+        }
+        state.counted = true;
+        saveState(state);
+        var from = parseRoute().params.get('from');
+        SESSION.countStandalone({
+            typeKey: current.result.type,
+            pickedProductId: current.selectedGiftId,
+            shownProductIds: productIds(current.gifts),
+            entry: from === 'share' || from === 'report' ? from : 'direct'
         });
     }
 
@@ -813,7 +840,7 @@
                     '<span class="id-card__home" aria-hidden="true"></span>' +
                     '</div>' +
                 '</article>' +
-                (shared ? '<button type="button" class="button button--navy try-button" data-action="retry">나도 테스트하기' + ICONS.arrow + '</button>' : '') +
+                (shared ? '<button type="button" class="button button--navy try-button" data-action="try">나도 테스트하기' + ICONS.arrow + '</button>' : '') +
                 '<div class="actions">' +
                     '<button type="button" class="button ' + (shared ? 'button--light' : 'button--navy') + '" data-action="save">' + ICONS.save + '결과 이미지 저장</button>' +
                     '<button type="button" class="button button--light" data-action="share">' + ICONS.chat + '카톡으로 결과 공유</button>' +
@@ -821,26 +848,31 @@
                 onePick(shared) +
                 (completed ? '<a class="button button--light report-link" href="' + esc(SESSION.reportUrl(giver.id)) + '">🎁 선물 보낸 분 전용 리포트 열기 →</a>' : '') +
                 // 전달한 결과는 바꿀 수 없으므로 세션 링크에서는 다시하기와 원픽 변경을 보여주지 않습니다.
-                (shared || inSession ? '' : '<button type="button" class="retry-button" data-action="retry">테스트 다시하기' + lineIcon('refresh') + '</button>') +
+                (inSession ? '' : '<button type="button" class="retry-button" data-action="retry">테스트 다시하기' + lineIcon('refresh') + '</button>') +
                 '<footer class="footer">' + footerText() + '</footer>' +
             '</section>',
             '.id-card__title'
         );
         if (inSession && !completed) {
             sendResult();
+        } else if (!shared && isStandalone()) {
+            countOnce();
         }
     }
 
+    // 공유받은 결과에서는 결과 값을 뗀 처음 화면으로 갑니다.
+    function handleTry() {
+        window.location.hash = '#/?from=share';
+    }
+
     function handleRetry() {
-        var shared = parseRoute().params.has('a');
-        if (shared) {
-            // 공유받은 결과에서는 결과 값을 뗀 처음 화면으로 갑니다.
-            window.location.hash = '#/';
-            return;
-        }
         saveState(newState());
         setRevealed('');
-        go('/');
+        if (parseRoute().params.has('a')) {
+            handleTry();
+        } else {
+            go('/');
+        }
     }
 
     /* ---------- 결과 공유 ---------- */
@@ -886,12 +918,9 @@
         });
     }
 
-    // 링크를 보내준 사람이 무엇을 골랐는지 알 수 있게 원픽도 함께 전합니다.
     function handleShare() {
-        var gift = findById(SHOP.PRODUCTS, current.selectedGiftId);
         shareOrCopy(
-            '내 무의식 알고리즘은 "' + DATA.types[current.result.type].displayName + '"! ' + DATA.types[current.result.type].title +
-                (gift ? '\n취향 원픽: ' + gift.brand + ' ' + gift.name : ''),
+            '내 무의식 알고리즘은 "' + DATA.types[current.result.type].displayName + '"! ' + DATA.types[current.result.type].title,
             resultLink(),
             '결과 링크를 복사했어요. 카톡에 붙여넣어 주세요'
         );
@@ -1372,6 +1401,9 @@
                 break;
             case 'save':
                 handleSave();
+                break;
+            case 'try':
+                handleTry();
                 break;
             case 'retry':
                 handleRetry();

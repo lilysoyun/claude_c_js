@@ -1642,6 +1642,23 @@ a:focus-visible {
     white-space: nowrap;
 }
 
+/* 판매처로 가는 상품명 (단독 진행과 공유받은 결과) */
+.one-pick__name--link {
+    text-decoration: underline;
+    text-decoration-color: rgba(33, 41, 61, 0.32);
+    text-underline-offset: 3px;
+}
+
+.one-pick__notice {
+    margin: -8px 0 6px;
+    color: #5B6178;
+    font-size: 11px;
+    line-height: 1.4;
+    letter-spacing: -0.02em;
+    text-align: center;
+    word-break: keep-all;
+}
+
 .one-pick__change {
     position: relative;
     flex-shrink: 0;
@@ -1737,22 +1754,6 @@ a:focus-visible {
 }
 
 /* 대가성 고지와 판매처 링크 (고지가 버튼 바로 위) */
-.shop-link .button {
-    height: 48px;
-    font-size: 14px;
-    text-decoration: none;
-}
-
-.shop-link__notice {
-    margin: 2px 0 8px;
-    color: #5B6178;
-    font-size: 12px;
-    line-height: 1.5;
-    letter-spacing: -0.02em;
-    text-align: center;
-    word-break: keep-all;
-}
-
 /* 선물 링크 만들기로 이어지는 배너 (지금은 결과 화면에 노출하지 않음) */
 .make-link {
     display: flex;

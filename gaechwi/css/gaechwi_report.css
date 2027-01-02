@@ -1,34 +1,572 @@
 /* 선물 취향 리포트 · 스타일
- * 색·유리·버튼·고지 문구는 gaechwi_test.css 를 함께 쓰고, 여기에는 리포트에만 있는 것을 둡니다.
+ * 배경·버튼·안내 화면은 gaechwi_test.css 를 함께 쓰고, 여기에는 리포트에만 있는 것을 둡니다.
+ * 원칙: 배경 위에 바로 놓고 여백으로 나눕니다. 면은 취향 해설에만 쓰고, 배지·태그 박스와 그림자는 쓰지 않으며 사진 위에 아무것도 올리지 않습니다.
  */
 
-.view--report {
-    gap: 14px;
-    padding-right: 16px;
-    padding-left: 16px;
+/* 배경. 유형 색 카드가 주인공이 되도록 웜 오프화이트 바탕에 라벤더 하나만 둡니다.
+ * 라벤더는 테스트 화면의 절반 농도(가장 진한 곳이 #E8EAF6 정도)이고, 넓게 펴서 여러 단계로 옅어지게 해 가장자리가 보이지 않습니다.
+ */
+.app {
+    background:
+        radial-gradient(140% 62% at 100% 16%, rgba(216, 220, 242, 0.6), rgba(216, 220, 242, 0.48) 25%, rgba(216, 220, 242, 0.25) 55%, rgba(216, 220, 242, 0.07) 80%, rgba(216, 220, 242, 0)),
+        linear-gradient(#F7F6F3, #F4F2ED);
 }
 
+.view--report {
+    --report-ink: #24252C;
+    --report-credit: #686977;
+    --report-sub: #777580;
+    --report-price: #45434D;
+    --report-line: #C8C8D2;
+    --report-radius: 2px;
+    --report-mono: "Roboto Mono Variable", "Roboto Mono", var(--font);   /* 한글은 Pretendard 로 나옵니다. */
+    padding: calc(1px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom));
+    color: var(--report-ink);
+}
+
+.view--report a:focus-visible {
+    border-radius: var(--report-radius);
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+/* ---------- 헤더 ---------- */
+
+.report-header__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    color: var(--report-credit);
+    font-size: 10px;
+}
+
+/* 1px보다 얇은 선. border 는 브라우저가 1px로 올림해서, 1px로 그린 뒤 절반으로 줄입니다. */
+.report-header__top::after,
+.next-links::before {
+    content: "";
+    position: absolute;
+    right: 0;
+    left: 0;
+    height: 1px;
+    background: var(--report-line);
+    transform: scaleY(0.5);
+}
+
+.report-header__top::after {
+    bottom: 0;
+    transform-origin: bottom;
+}
+
+.next-links::before {
+    top: 0;
+    transform-origin: top;
+}
+
+/* 일반 모니터는 1픽셀보다 얇게 그릴 수 없어 절반으로 줄이면 번집니다. 1픽셀로 두고 옅게 합니다. */
+@media (max-resolution: 1.99dppx) {
+    .report-header__top::after,
+    .next-links::before {
+        background: rgba(36, 37, 44, 0.11);
+        transform: none;
+    }
+}
+
+/* 글자는 작아도 누르는 영역은 44px로 둡니다. */
 .report-header__brand {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
-    margin-top: -12px;
-    color: var(--muted);
-    font-size: 11.5px;
 }
 
 .report-header__title {
-    margin-top: 6px;
-    color: var(--ink);
+    margin-top: 24px;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 30px;
+    letter-spacing: -0.01em;
+}
+
+/* ---------- 사진 ----------
+ * 어떤 상품이 와도 1:1 자리를 지킵니다. 맞춤 방식과 위치는 gaechwi_report_prices.js 에서 고릅니다.
+ */
+
+.pick__photo,
+.alternative__photo {
+    display: block;
+    overflow: hidden;
+    aspect-ratio: 1 / 1;
+    border-radius: var(--report-radius);
+    background: #ECEAF1;
+}
+
+.report-photo {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.report-photo--cover { object-fit: cover; }
+.report-photo--contain { object-fit: contain; }
+.report-photo--center { object-position: center; }
+.report-photo--top { object-position: top; }
+.report-photo--bottom { object-position: bottom; }
+.report-photo--left { object-position: left; }
+.report-photo--right { object-position: right; }
+
+.report-photo.is-broken {
+    visibility: hidden;
+}
+
+/* ---------- 원픽 ----------
+ * 왼쪽 정사각형 사진, 오른쪽 상품 정보. 상품명이 가장 크고 가격은 보조입니다.
+ */
+
+.pick {
+    padding-top: 28px;
+}
+
+.pick__missing {
+    color: var(--report-sub);
+    font-size: 14px;
+}
+
+/* 사진은 화면 폭에 따라 140~160px. 이름이 길면 정보 쪽 높이가 늘어납니다. */
+.pick__body {
+    display: grid;
+    grid-template-columns: clamp(140px, calc(100vw - 230px), 160px) minmax(0, 1fr);
+    column-gap: 16px;
+    align-items: start;
+    margin: 0;
+}
+
+.pick__info {
+    display: flex;
+    flex-direction: column;
+    align-self: stretch;
+}
+
+.pick__brand {
+    color: var(--report-credit);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 17px;
+}
+
+.pick__name {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    margin-top: 9px;
     font-size: 24px;
     font-weight: 700;
-    line-height: 1.35;
-    letter-spacing: -0.04em;
+    line-height: 29px;
+    letter-spacing: -0.8px;
+    white-space: pre-line;
     text-wrap: balance;
 }
 
+/* 두 줄로 나눈 이름이 다 들어가지 않는 폭에서는 줄바꿈을 공백으로 되돌려 세 줄이 되지 않게 합니다. */
+@media (max-width: 359px) {
+    .pick__name {
+        white-space: normal;
+    }
+}
+
+.pick__price-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 16px;
+    margin-top: auto;
+    padding-top: 8px;
+    color: var(--report-price);
+}
+
+.pick__price-label {
+    color: var(--report-sub);
+    font-size: 10px;
+}
+
+.pick__price,
+.alternative__price {
+    display: flex;
+    align-items: baseline;
+    white-space: nowrap;
+}
+
+.pick__price-number,
+.alternative__price-number {
+    font-family: var(--report-mono);
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+}
+
+.pick__price-number {
+    font-size: 18px;
+    line-height: 25px;
+}
+
+.pick__price-unit {
+    margin-left: 6px;
+    font-size: 11px;
+}
+
+.pick__caution {
+    margin-top: 7px;
+    color: #A09EA8;
+    font-size: 10px;
+    line-height: 14px;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+}
+
+/* 배송 제한처럼 사기 전에 꼭 봐야 하는 안내는 흐리게 하지 않습니다. */
+.pick__caution--note {
+    color: var(--report-sub);
+}
+
+.pick__caution + .pick__caution {
+    margin-top: 2px;
+}
+
+.pick__cta {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 55px;
+    margin-top: 24px;
+    padding: 8px 44px;
+    border-radius: var(--report-radius);
+    background: #272833;
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 20px;
+    letter-spacing: -0.02em;
+    text-align: center;
+    text-wrap: balance;
+    transition: background-color 240ms var(--ease), transform 240ms var(--ease);
+}
+
+/* 누르면 살짝 눌리고, 화살표가 오른쪽 위로 나갔다가 왼쪽 아래에서 다시 들어옵니다. */
+.pick__cta:active {
+    background: #3A3C4C;
+    transform: scale(0.98);
+}
+
+.pick__cta:is(:active, :focus-visible) .report-arrow {
+    animation: cta-arrow-pass 420ms var(--ease);
+}
+
+@media (hover: hover) {
+    .pick__cta:hover {
+        background: #3A3C4C;
+    }
+
+    .pick__cta:hover .report-arrow {
+        animation: cta-arrow-pass 420ms var(--ease);
+    }
+}
+
+/* 화면이 열리면 화살표가 두 번만 가볍게 움직여 누를 수 있다는 것을 알려줍니다. */
+.pick__cta .report-arrow path {
+    animation: cta-arrow-nudge 700ms ease-in-out 1000ms 2;
+}
+
+@keyframes cta-arrow-pass {
+    45% { opacity: 0; translate: 10px -10px; }
+    46% { opacity: 0; translate: -10px 10px; }
+}
+
+@keyframes cta-arrow-nudge {
+    50% { transform: translate(1.5px, -1.5px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pick__cta,
+    .pick__cta:active {
+        transition: none;
+        transform: none;
+    }
+
+    .pick__cta .report-arrow,
+    .pick__cta .report-arrow path {
+        animation: none !important;
+    }
+}
+
+.report-arrow {
+    flex: none;
+    width: 12px;
+    height: 12px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.4;
+    overflow: visible;
+}
+
+.pick__cta .report-arrow {
+    position: absolute;
+    top: 50%;
+    right: 18px;
+    transform: translateY(-50%);
+}
+
+.pick__notice {
+    margin-top: 17px;
+    color: var(--report-sub);
+    font-size: 10px;
+    line-height: 16px;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+}
+
+/* ---------- 취향 해설 ----------
+ * 카드 면은 유형 그림(images/results/icons)의 배경색입니다. 그림의 네모 경계가 사라져 면 위에 바로 그린 것처럼 보입니다.
+ * 그림을 바꾸면 아래 색도 그림 배경색과 똑같이 맞춥니다.
+ */
+
+.taste--food { background: #EAE6DE; }
+.taste--bar { background: #F5EEDD; }
+.taste--scent { background: #FBFAF7; }
+.taste--beauty { background: #EBC8C6; }
+.taste--mood { background: #BAC8D1; }
+.taste--fashion { background: #DCCFE6; }
+.taste--desk { background: #F0E6B8; }
+.taste--sleep { background: #AEC2BE; }
+.taste--wellness { background: #BCC4DB; }
+.taste--voucher { background: #EFD6C0; }
+
+.taste {
+    margin-top: 40px;
+    padding: 24px 20px;
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+.taste__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.taste__heading {
+    min-width: 0;
+}
+
+.taste__who,
+.taste__type {
+    display: block;
+}
+
+.taste__who {
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 20px;
+}
+
+.taste__type {
+    margin-top: 2px;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 30px;
+    letter-spacing: -0.02em;
+}
+
+.taste__track {
+    margin-top: 6px;
+    color: rgba(20, 30, 56, 0.66);
+    font-size: 11px;
+    line-height: 16px;
+}
+
+.taste__note-mark {
+    font-size: 10px;
+    opacity: 0.7;
+}
+
+/* 그림 둘레의 빈 배경만큼 카드 여백 쪽으로 밀어냅니다. */
+.taste__icon {
+    flex: none;
+    width: 136px;
+    height: 136px;
+    margin: -26px -20px -22px 0;
+}
+
+@media (max-width: 359px) {
+    .taste__icon {
+        width: 112px;
+        height: 112px;
+    }
+}
+
+.taste__note {
+    margin-top: 20px;
+    color: #1E2430;
+    font-size: 13px;   /* 지정한 줄 중 가장 긴 줄이 390px 화면에서 한 줄에 들어가는 크기 */
+    line-height: 1.68;
+    letter-spacing: -0.01em;
+    word-break: keep-all;
+}
+
+/* 문구에 적은 줄바꿈을 그대로 살립니다. 줄바꿈이 없는 글은 카드 폭을 채운 뒤 바꿉니다. */
+.taste__note p {
+    white-space: pre-line;
+    text-wrap: pretty;
+}
+
+.taste__note p + p {
+    margin-top: 8px;
+}
+
+@media (max-width: 389px) {
+    .taste {
+        padding-right: 16px;
+        padding-left: 16px;
+    }
+
+    .taste__icon {
+        margin-right: -16px;
+    }
+
+    .taste__note {
+        letter-spacing: -0.02em;
+    }
+}
+
+/* 지정한 줄이 다 들어가지 않는 좁은 화면에서는 줄바꿈을 이어 붙여 어색하게 두 번 꺾이지 않게 합니다. */
+@media (max-width: 374px) {
+    .taste__note p {
+        white-space: normal;
+    }
+}
+
+.taste__keywords {
+    margin-top: 18px;
+    color: rgba(20, 30, 56, 0.62);   /* 색이 있는 면 위에서도 읽히는 가장 옅은 정도 */
+    font-size: 12px;
+    line-height: 18px;
+    letter-spacing: 0.01em;
+}
+
+.taste__keyword {
+    white-space: nowrap;
+}
+
+/* ---------- 함께 고민할 후보 ---------- */
+
+.alternatives {
+    margin-top: 40px;
+}
+
+.alternatives__title {
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 26px;
+    letter-spacing: -0.015em;
+}
+
+.alternatives__list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 14px;
+    margin-top: 21px;
+}
+
+/* 사진·브랜드·이름·가격 줄을 두 상품이 함께 써서, 한쪽 이름만 길어도 가격 높이가 맞습니다. */
+.alternatives__list li,
+.alternative {
+    display: grid;
+    grid-row: span 4;
+    grid-template-rows: subgrid;
+    min-width: 0;
+}
+
+.alternative {
+    position: relative;
+}
+
+.alternative__brand {
+    margin-top: 14px;
+    color: var(--report-credit);
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 16px;
+}
+
+.alternative__name {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    margin-top: 5px;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 21px;
+    letter-spacing: -0.3px;
+}
+
+.alternative__price {
+    margin-top: 8px;
+    color: var(--report-price);
+}
+
+.alternative__price-number {
+    font-size: 14px;
+    line-height: 20px;
+}
+
+.alternative__price-unit {
+    margin-left: 5px;
+    font-size: 10px;
+}
+
+/* ---------- 다음으로 ----------
+ * 링크 생성 완료 화면(gaechwi.css 의 .sub-links)과 같은 모양입니다. 한쪽을 바꾸면 함께 고칩니다.
+ */
+
+.next-links {
+    display: flex;
+    justify-content: center;
+    gap: clamp(12px, 5vw, 24px);
+    margin-top: 24px;
+    padding-top: 8px;
+    position: relative;
+}
+
+.next-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    min-height: 48px;
+    color: var(--report-sub);
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.next-link:hover {
+    color: var(--report-ink);
+}
+
+.next-link .icon {
+    width: 14px;
+    height: 14px;
+}
+
+/* ---------- 대기 중 ---------- */
+
 .report-card {
-    padding: 20px 18px;
+    margin-top: 20px;
     border-radius: 26px;
 }
 
@@ -39,253 +577,6 @@
     line-height: 1.4;
     letter-spacing: -0.03em;
 }
-
-.report-card__label {
-    color: var(--muted);
-    font-size: 12.5px;
-    font-weight: 500;
-    letter-spacing: -0.02em;
-}
-
-/* ---------- 원픽 ---------- */
-
-.pick__photo {
-    display: block;
-    margin-top: 14px;
-    overflow: hidden;
-    aspect-ratio: 1;
-    border-radius: 20px;
-    background: rgba(255, 255, 255, 0.6);
-}
-
-.report-photo {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-.report-photo.is-broken {
-    visibility: hidden;
-}
-
-.pick__brand {
-    margin-top: 16px;
-    color: var(--muted);
-    font-size: 13px;
-    font-weight: 500;
-}
-
-.pick__name {
-    margin-top: 2px;
-    color: var(--ink);
-    font-size: 17px;
-    font-weight: 600;
-    line-height: 1.45;
-    letter-spacing: -0.03em;
-}
-
-.pick__price {
-    margin-top: 8px;
-    color: var(--ink);
-    font-size: 21px;
-    font-weight: 700;
-    letter-spacing: -0.03em;
-}
-
-.pick__price-label {
-    color: var(--muted);
-    font-size: 12.5px;
-    font-weight: 500;
-}
-
-.pick__note {
-    display: inline-block;
-    margin-top: 8px;
-    padding: 4px 10px;
-    border-radius: 999px;
-    background: rgba(75, 84, 144, 0.1);
-    color: #3B4260;
-    font-size: 12px;
-    font-weight: 600;
-}
-
-.pick__caution {
-    margin-top: 6px;
-    color: var(--muted);
-    font-size: 12px;
-}
-
-.report-card .shop-link__notice {
-    margin-top: 18px;
-}
-
-/* ---------- 취향 알고리즘 ---------- */
-
-.taste {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    margin-top: 12px;
-}
-
-.taste__avatar {
-    flex: none;
-    width: 64px;
-    height: 64px;
-    overflow: hidden;
-    border: 2px solid #FFFFFF;
-    border-radius: 50%;
-    background: #FFFFFF;
-}
-
-/* 원본은 여백이 넓어 조금 확대해서 보여줍니다. */
-.taste__icon {
-    display: block;
-    width: 100%;
-    height: 100%;
-    transform: scale(1.25);
-}
-
-.taste__name {
-    color: var(--ink);
-    font-size: 18px;
-    font-weight: 700;
-    letter-spacing: -0.03em;
-}
-
-.taste__track {
-    color: var(--muted);
-    font-size: 13px;
-}
-
-.taste__summary {
-    margin-top: 14px;
-    color: #3E455E;
-    font-size: 15px;
-    font-weight: 500;
-    letter-spacing: -0.02em;
-}
-
-.taste__tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-top: 10px;
-}
-
-.taste__tag {
-    padding: 3px 10px;
-    border: 1px solid rgba(20, 30, 56, 0.1);
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.5);
-    color: #4A5169;
-    font-size: 12.5px;
-    font-weight: 600;
-}
-
-/* ---------- 다른 가격대 ---------- */
-
-.alternatives {
-    padding-top: 6px;
-    padding-bottom: 6px;
-}
-
-.alternatives[open] {
-    padding-bottom: 14px;
-}
-
-.alternatives__summary {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    min-height: 48px;
-    color: var(--ink);
-    font-size: 15px;
-    font-weight: 600;
-    letter-spacing: -0.03em;
-    list-style: none;
-    cursor: pointer;
-}
-
-.alternatives__summary::-webkit-details-marker {
-    display: none;
-}
-
-.alternatives__summary::after {
-    content: "";
-    width: 8px;
-    height: 8px;
-    margin: -4px 4px 0 0;
-    border-right: 1.8px solid var(--muted);
-    border-bottom: 1.8px solid var(--muted);
-    transform: rotate(45deg);
-    transition: transform 220ms var(--ease);
-}
-
-.alternatives[open] .alternatives__summary::after {
-    margin-top: 4px;
-    transform: rotate(225deg);
-}
-
-.alternatives__summary:focus-visible {
-    outline: 2px solid #4B5490;
-    outline-offset: 3px;
-    border-radius: 12px;
-}
-
-.alternatives .shop-link__notice {
-    margin-top: 4px;
-}
-
-.alternative {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 10px 0;
-    color: var(--muted);
-}
-
-.alternatives__list li + li {
-    border-top: 1px solid rgba(33, 41, 61, 0.09);
-}
-
-.alternative__photo {
-    flex: none;
-    width: 72px;
-    height: 72px;
-    overflow: hidden;
-    border-radius: 14px;
-    background: rgba(255, 255, 255, 0.6);
-}
-
-.alternative__body {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    min-width: 0;
-}
-
-.alternative__brand,
-.alternative__note {
-    font-size: 12px;
-}
-
-.alternative__name {
-    overflow: hidden;
-    color: var(--ink);
-    font-size: 14px;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}
-
-.alternative__price {
-    color: var(--ink);
-    font-size: 14px;
-    font-weight: 700;
-}
-
-/* ---------- 대기 중 ---------- */
 
 .report-card--pending {
     padding: 32px 20px 20px;
@@ -313,22 +604,4 @@
 
 .report-card .button:disabled {
     opacity: 0.55;
-}
-
-.view--report .footer {
-    margin-top: 8px;
-}
-
-/* 마지막 단어만 다음 줄로 떨어지지 않게 합니다. */
-.view--report :is(.delivery-guide, .shop-link__notice) {
-    text-wrap: balance;
-}
-
-/* 이름이 길어도 구매 버튼을 한 줄로 둡니다. */
-@media (max-width: 359px) {
-    .report-card .button {
-        padding: 0 6px;
-        font-size: 14px;
-        white-space: nowrap;
-    }
 }

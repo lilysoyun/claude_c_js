@@ -1,0 +1,57 @@
+/* 유형별 카톡 미리보기 그림 (1200×630). 배경색은 gaechwi_report.css 의 .taste--유형 을 함께 불러 씁니다. */
+body {
+    margin: 0;
+}
+
+.og {
+    position: relative;
+    box-sizing: border-box;
+    width: 1200px;
+    height: 630px;
+    margin: 0;
+    padding: 0 0 0 90px;
+    overflow: hidden;
+    border-radius: 0;
+    color: #141E38;
+    font-family: "Pretendard Variable", Pretendard, sans-serif;
+}
+
+.og__body {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 100%;
+}
+
+.og__lead {
+    margin: 0;
+    font-size: 36px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+}
+
+.og__name {
+    margin: 14px 0 0;
+    font-size: 84px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+    white-space: nowrap;
+}
+
+.og__track {
+    margin: 26px 0 0;
+    color: rgba(20, 30, 56, 0.66);
+    font-size: 32px;
+    letter-spacing: -0.01em;
+}
+
+.og__icon {
+    position: absolute;
+    top: 15px;
+    right: -10px;
+    width: 600px;
+    height: 600px;
+}

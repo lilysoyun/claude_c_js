@@ -1,4 +1,5 @@
 // API 공용 요청·응답 처리
+import { RedisError } from './_redis.js';
 
 export class HttpError extends Error {
     constructor(status, code, message) {
@@ -24,7 +25,11 @@ export function createHandler(methods) {
                 res.status(error.status).json({ error: error.code, message: error.detail });
                 return;
             }
-            console.error(error);
+            if (error instanceof RedisError) {
+                console.error('[api] ' + req.method + ' ' + error.code + ': ' + error.message);
+            } else {
+                console.error(error);
+            }
             res.status(500).json({ error: 'INTERNAL_ERROR' });
         }
     };

@@ -1,6 +1,6 @@
 // 세션 저장소. Redis 의 session:{id} 키에 30일 동안 보관합니다.
 import { randomInt } from 'node:crypto';
-import { getRedis } from './_redis.js';
+import { withRedis } from './_redis.js';
 
 const TTL_SECONDS = 2592000;   // 30일
 const ID_LENGTH = 6;
@@ -15,11 +15,10 @@ function createId() {
 }
 
 export async function createSession(values, nextId = createId) {
-    const redis = getRedis();
     for (let i = 0; i < MAX_ID_TRIES; i += 1) {
         const session = { id: nextId(), ...values, status: 'pending', createdAt: Date.now() };
         // nx: 같은 id 가 이미 있으면 저장하지 않습니다.
-        if (await redis.set(keyOf(session.id), session, { ex: TTL_SECONDS, nx: true })) {
+        if (await withRedis((redis) => redis.set(keyOf(session.id), session, { ex: TTL_SECONDS, nx: true }))) {
             return session;
         }
     }
@@ -31,10 +30,10 @@ export async function findSession(id) {
     if (typeof id !== 'string' || !ID_PATTERN.test(id)) {
         return null;
     }
-    return getRedis().get(keyOf(id));
+    return withRedis((redis) => redis.get(keyOf(id)));
 }
 
-// 없으면 null
+// 없으면 null. isFirst: 이번에 처음 완료됐는지 (통계를 한 번만 세는 데 씁니다)
 export async function completeSession(id, friendResult) {
     const session = await findSession(id);
     if (!session) {
@@ -42,5 +41,6 @@ export async function completeSession(id, friendResult) {
     }
     const updated = { ...session, status: 'completed', completedAt: Date.now(), friendResult };
     // xx: 조회한 뒤에 만료된 세션을 되살리지 않습니다.
-    return (await getRedis().set(keyOf(id), updated, { ex: TTL_SECONDS, xx: true })) ? updated : null;
+    const saved = await withRedis((redis) => redis.set(keyOf(id), updated, { ex: TTL_SECONDS, xx: true }));
+    return saved ? { session: updated, isFirst: session.status !== 'completed' } : null;
 }

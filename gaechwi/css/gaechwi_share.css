@@ -1,0 +1,21 @@
+/* 테스트 페이지로 넘어가는 짧은 순간의 화면 */
+body {
+    display: grid;
+    min-height: 100vh;
+    margin: 0;
+    place-items: center;
+    background: #F4F2F7;
+}
+
+/* 자바스크립트가 꺼져 있을 때만 쓰입니다. 바로 넘어가는 동안 깜빡이지 않게 조금 늦게 나타납니다. */
+.share-link {
+    color: #181C2E;
+    font-family: "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    font-size: 15px;
+    animation: share-link-in 0s 1.5s both;
+}
+
+@keyframes share-link-in {
+    from { visibility: hidden; }
+    to { visibility: visible; }
+}
