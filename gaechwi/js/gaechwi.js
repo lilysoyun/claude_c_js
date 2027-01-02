@@ -6,6 +6,7 @@
     var STORAGE_PREFIX = 'gaechwi:test:';
     var TRANSITION_MS = 280;     // 답변을 고른 뒤 선택 표시를 보여주는 시간
     var TOAST_MS = 2000;
+    var COPIED_MS = 2200;    // 복사 버튼이 완료 문구를 보여주는 시간
     var HINT_SWAP_MS = 180;      // 안내 문구가 흐려지는 시간 (CSS .is-swapping 과 같은 값)
     var CONFETTI_COUNT = 18;     // CSS .confetti__piece 의 개수와 같은 값
     var LEAVE_MS = 130;          // 이전 화면이 페이드아웃하는 시간 (CSS .is-leaving 과 같은 값)
@@ -52,6 +53,7 @@
     var toast = document.querySelector('.toast');
     var toastTimer = null;
     var hintTimer = null;
+    var copiedTimers = {};   // 버튼(data-action)마다 따로 셉니다.
 
     var previewStore = {};   // 미리 보기 모드의 답변 (저장하지 않음, 메모리에만 유지)
     var activeTest = null;   // 현재 열려 있는 테스트 { config, testId, preview, stale, state }
@@ -537,12 +539,13 @@
                     '</div>' +
                 '</div>' +
                 '<div class="share-actions">' +
-                    '<button type="button" class="button" data-action="kakao">' + ICONS.chat + '친구에게 테스트 링크 보내기</button>' +
-                    (reportKey ? '<button type="button" class="button button--soft" data-action="copy-report">' + ICONS.lock + '내 결과 확인 링크 복사해 두기</button>' : '') +
+                    '<button type="button" class="button" data-action="kakao">' + copyLabel(ICONS.chat, '친구에게 테스트 링크 보내기', '✓ 링크 복사가 완료됐어요') + '</button>' +
+                    (reportKey ? '<button type="button" class="button button--soft" data-action="copy-report">' + copyLabel(ICONS.lock, '나만 보는 결과 링크 복사', '✓ 나와의 카톡방에 붙여넣어요') + '</button>' : '') +
+                    '<p class="copy-status sr-only" role="status"></p>' +
                 '</div>' +
-                (reportKey ? '<p class="auto-save-note">친구가 테스트를 마치면 결과가 자동 저장돼요.<br>창을 닫아도 다시 볼 수 있게 결과 확인 링크를 나에게 저장해 두세요.</p>' : '') +
+                (reportKey ? '<p class="auto-save-note">TIP. 결과 링크는 나와의 카톡방에 보내두고 확인!</p>' : '') +
                 '<div class="sub-links">' +
-                    '<a class="text-link" href="' + esc(previewLink) + '">링크 미리보기' + ICONS.arrow + '</a>' +
+                    '<a class="text-link" href="' + esc(previewLink + '&p=1') + '">링크 미리보기' + ICONS.arrow + '</a>' +
                     '<a class="text-link" href="#/create">다른 친구 링크 만들기' + ICONS.arrow + '</a>' +
                 '</div>' +
             '</section>',
@@ -591,10 +594,26 @@
         return copied;
     }
 
-    function copyAndNotify(text, link, message, duration) {
+    // 누른 버튼의 글자를 잠시 완료 문구로 바꿉니다. 연달아 누르면 시간이 처음부터 시작됩니다.
+    function showCopied(button) {
+        var action = button.getAttribute('data-action');
+        var status = app.querySelector('.copy-status');
+        window.clearTimeout(copiedTimers[action]);
+        button.classList.add('is-copied');
+        status.textContent = button.querySelector('.copy-label__done').textContent;
+        copiedTimers[action] = window.setTimeout(function () {
+            button.classList.remove('is-copied');
+            status.textContent = '';
+        }, COPIED_MS);
+    }
+
+    function copyFromButton(button, text, link) {
         copyText(text).then(function (copied) {
+            if (!button.isConnected) {
+                return;
+            }
             if (copied) {
-                showToast(message, duration);
+                showCopied(button);
                 return;
             }
             // 복사가 막힌 환경에서는 주소를 직접 복사할 수 있는 창을 띄웁니다.
@@ -602,14 +621,22 @@
         });
     }
 
+    // 원래 글자와 완료 문구를 같은 자리에 겹쳐 두어, 바뀌어도 버튼 크기가 그대로입니다.
+    function copyLabel(iconHtml, label, done) {
+        return '<span class="copy-label">' +
+            '<span class="copy-label__text">' + iconHtml + label + '</span>' +
+            '<span class="copy-label__done" aria-hidden="true">' + done + '</span>' +
+        '</span>';
+    }
+
     function shareMessage() {
         return SHARE_TEXT + '\n' + shareLink;
     }
 
     // 카카오 앱 키가 없으므로 휴대폰에서는 공유 창(카카오톡 선택 가능)을 열고, PC에서는 복사로 대신합니다.
-    function handleKakao() {
+    function handleKakao(button) {
         var copyInstead = function () {
-            copyAndNotify(shareMessage(), shareLink, '링크가 복사됐어요. 카톡에 붙여넣어 주세요', 3500);
+            copyFromButton(button, shareMessage(), shareLink);
         };
         if (!SESSION.canShare()) {
             copyInstead();
@@ -1036,10 +1063,10 @@
                 goNext();
                 break;
             case 'kakao':
-                handleKakao();
+                handleKakao(button);
                 break;
             case 'copy-report':
-                copyAndNotify(reportNote.text, reportNote.link, '✓ 복사 완료! 나와의 카톡방에 저장해 두세요', 3500);
+                copyFromButton(button, reportNote.text, reportNote.link);
                 break;
             case 'like':
                 handleLike(button);

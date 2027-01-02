@@ -659,8 +659,8 @@
             return '';
         }
         var name = esc(gift.brand + ' ' + gift.name);
-        // 판매처에는 가격이 나오므로 선물 링크로 들어온 사람에게는 연결하지 않습니다.
-        var linked = shared || isStandalone();
+        // 판매처에는 가격이 나오므로 선물 링크로 들어온 사람에게는 연결하지 않습니다. 보내는 사람의 '링크 미리보기'(p=1)에는 넣습니다.
+        var linked = shared || isStandalone() || (!parseRoute().sessionId && parseRoute().params.get('p') === '1');
         return (shared ? deliveryGuide() : '') + '<div class="one-pick">' +
             '<p class="one-pick__text"><span class="one-pick__label">알고리즘 추천 원픽:</span> ' +
                 (linked ? '<a class="one-pick__name one-pick__name--link" href="' + esc(gift.affiliateUrl) + '" target="_blank" rel="noopener' + (SHOP.isAffiliate(gift) ? ' sponsored' : '') + '">' + name + '</a>'

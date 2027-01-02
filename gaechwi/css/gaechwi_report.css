@@ -647,8 +647,12 @@
     stroke-linejoin: round;
 }
 
-.button--refresh {
+.button--refresh,
+.button--copy {
     gap: 6px;
+    height: 48px;
+    border-radius: 14px;
+    font-size: 14.5px;
 }
 
 .button--refresh.is-refreshing .refresh-icon {
@@ -667,8 +671,19 @@
     }
 }
 
+.pending__sand {
+    fill: currentColor;
+    stroke: none;
+}
+
 .report-card--pending .report-card__title {
     margin-top: 20px;
+    font-size: 20px;
+}
+
+/* 좁은 화면에서는 이름 뒤에서만 줄이 바뀝니다. */
+.pending__part {
+    display: inline-block;
 }
 
 .pending__text {
@@ -689,6 +704,15 @@
     justify-content: center;
     min-height: 76px;
     pointer-events: none;
+}
+
+/* 버튼처럼 보이지 않게 작고 둥글고 어둡게 */
+.pending-toast .toast {
+    padding: 7px 16px;
+    border-radius: 999px;
+    background: rgba(17, 17, 20, 0.94);
+    font-size: 12.5px;
+    line-height: 18px;
 }
 
 .pending-toast + .next-links {

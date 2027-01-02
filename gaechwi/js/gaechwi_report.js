@@ -15,8 +15,10 @@
     var IMAGE_FITS = ['cover', 'contain'];
     var IMAGE_POSITIONS = ['center', 'top', 'bottom', 'left', 'right'];
     var ARROW = '<svg class="report-arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 11 11 1M2.5 1H11v8.5"/></svg>';
-    var HOURGLASS = '<svg class="pending__mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12M6 21h12M7.5 3v3.6c0 .8.3 1.5.9 2L12 12l3.6-3.4c.6-.5.9-1.2.9-2V3M7.5 21v-3.6c0-.8.3-1.5.9-2L12 12l3.6 3.4c.6.5.9 1.2.9 2V21"/></svg>';
+    var HOURGLASS = '<svg class="pending__mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12M6 21h12M7.5 3v3.6c0 .8.3 1.5.9 2L12 12l3.6-3.4c.6-.5.9-1.2.9-2V3M7.5 21v-3.6c0-.8.3-1.5.9-2L12 12l3.6 3.4c.6.5.9 1.2.9 2V21"/>' +
+        '<path class="pending__sand" d="M8.9 5.4h6.2v1.2c0 .5-.2.9-.5 1.2L12 10.3 9.4 7.8c-.3-.3-.5-.7-.5-1.2zM9 19.6c.5-1.3 1.6-2 3-2s2.5.7 3 2z"/></svg>';   // 모래는 위에 많이, 아래에 조금
     var REFRESH = '<svg class="refresh-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 4.5V10h-5.5M20.5 15a9 9 0 1 1-2.1-9.4L22 10"/></svg>';
+    var COPY = '<svg class="copy-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5.5 15A2.5 2.5 0 0 1 3 12.5v-7A2.5 2.5 0 0 1 5.5 3h7A2.5 2.5 0 0 1 15 5.5"/></svg>';
     var WON = new Intl.NumberFormat('ko-KR');
 
     var app = document.querySelector('#app');
@@ -75,11 +77,20 @@
             '<section class="view view--report">' +
                 '<header class="report-header">' +
                     brandLine() +
-                    '<h1 class="report-header__title"><span aria-hidden="true">✦</span> ' + esc(callName(name)) + '의 선물 취향 리포트</h1>' +
+                    '<h1 class="report-header__title"><span aria-hidden="true">✦</span> <span class="report-header__name">' + esc(callName(name)) + '의 선물 취향 리포트</span></h1>' +
                 '</header>' +
                 body +
             '</section>'
         );
+        document.fonts.ready.then(function () { shortenTitle(name); });
+    }
+
+    // 좁은 화면에서 긴 이름 때문에 제목이 두 줄이 되면 짧은 제목으로 바꿉니다.
+    function shortenTitle(name) {
+        var title = app.querySelector('.report-header__name');
+        if (title && title.getClientRects().length > 1) {
+            title.textContent = callName(name) + ' 선물 리포트';
+        }
     }
 
     function callName(name) {
@@ -113,7 +124,7 @@
                 '<div class="locked">' +
                     '<svg class="locked__mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10.5h12v9H6zM8.5 10.5v-3a3.5 3.5 0 0 1 7 0v3"/></svg>' +
                     '<h1 class="locked__title">링크를 만든 분만<br>볼 수 있어요</h1>' +
-                    '<p class="locked__text">링크를 만들 때 저장해 둔<br>‘내 결과 확인 링크’로 접속해 주세요.</p>' +
+                    '<p class="locked__text">링크를 만들 때 저장해 둔<br>‘나만 보는 결과 링크’로 접속해 주세요.</p>' +
                 '</div>' +
                 '<nav class="next-links" aria-label="다음으로 할 일"><a class="next-link" href="' + esc(SESSION.pageUrl('home')) + '">개취존중 홈으로</a></nav>' +
             '</section>'
@@ -122,17 +133,17 @@
 
     // 미리보기로 테스트해도 친구의 결과로 저장되지 않게, 세션 없이 예산만 담은 주소로 엽니다.
     function previewUrl(session) {
-        return SESSION.pageUrl('test') + '#/?' + new URLSearchParams({ t: 'p' + session.id, b: session.budget });
+        return SESSION.pageUrl('test') + '#/?' + new URLSearchParams({ t: 'p' + session.id, b: session.budget, p: '1' });
     }
 
     function renderPending(name, session) {
         page(name,
             '<article class="report-card report-card--pending glass">' +
                 HOURGLASS +
-                '<h2 class="report-card__title">' + esc(callName(name)) + ' 결과를 기다리고 있어요</h2>' +
-                '<p class="pending__text">테스트를 마치면<br>이 화면에서 바로 확인할 수 있어요.</p>' +
-                '<button type="button" class="button button--navy button--refresh" data-action="refresh">' + REFRESH + '결과 새로고침</button>' +
-                '<button type="button" class="button button--light" data-action="copy">테스트 링크 다시 복사</button>' +
+                '<h2 class="report-card__title">' + '<span class="pending__part">' + esc(callName(name)) + '</span> <span class="pending__part">결과를 기다리고 있어요</span></h2>' +
+                '<p class="pending__text">선물 취향 테스트가 완료되면<br>이 화면에서 바로 확인할 수 있어요</p>' +
+                '<button type="button" class="button button--navy button--refresh" data-action="refresh">결과 새로고침하기' + REFRESH + '</button>' +
+                '<button type="button" class="button button--light button--copy" data-action="copy">링크 다시 복사하기' + COPY + '</button>' +
             '</article>' +
             '<div class="pending-toast" role="status"><p class="toast"></p></div>' +
             nextLinks('링크 미리보기', previewUrl(session)) +
