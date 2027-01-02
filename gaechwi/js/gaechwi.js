@@ -1,12 +1,15 @@
 (function () {
     'use strict';
 
+    // 카카오 JavaScript 키. 비워 두면 카카오톡 공유 대신 휴대폰 공유 창이나 복사를 씁니다.
+    var KAKAO_JS_KEY = '8f2f0c35a395ba109e4aa0764dcbbbde';
+
     var DATA = window.GAECHWI_DATA;
     var SESSION = window.GAECHWI_SESSION;
     var STORAGE_PREFIX = 'gaechwi:test:';
     var TRANSITION_MS = 280;     // 답변을 고른 뒤 선택 표시를 보여주는 시간
     var TOAST_MS = 2000;
-    var COPIED_MS = 2200;    // 복사 버튼이 완료 문구를 보여주는 시간
+    var COPIED_MS = { 'kakao': 1600, 'copy-report': 1500 };   // 복사 버튼(data-action)이 완료 문구를 보여주는 시간
     var HINT_SWAP_MS = 180;      // 안내 문구가 흐려지는 시간 (CSS .is-swapping 과 같은 값)
     var CONFETTI_COUNT = 18;     // CSS .confetti__piece 의 개수와 같은 값
     var LEAVE_MS = 130;          // 이전 화면이 페이드아웃하는 시간 (CSS .is-leaving 과 같은 값)
@@ -61,6 +64,7 @@
     var transitionTimer = null;
     var celebratedId = '';   // 콘페티를 이미 보여준 테스트 (뒤로 가기로 돌아왔을 때 반복하지 않음)
     var shareLink = '';      // 링크 완료 화면에서 보낼 테스트 주소 (화면에는 표시하지 않음)
+    var kakaoLink = '';      // 카카오톡으로 보낼 테스트 주소. 세션이 없는 이전 주소에서는 비어 있습니다.
     var reportNote = null;   // 링크 완료 화면에서 나에게 저장할 내용 { text, link }
 
     /* ---------- 공통 유틸 ---------- */
@@ -510,6 +514,8 @@
         var sessionId = params.get('s');
         var hasSession = SESSION.isId(sessionId);
         shareLink = hasSession ? SESSION.shareUrl(sessionId) : previewLink;
+        // 카카오톡이 # 뒤를 빼고 열어도 테스트를 찾도록 세션 id를 ?g= 에도 넣습니다. (gaechwi_test.js 가 읽습니다)
+        kakaoLink = hasSession ? SESSION.pageUrl('test') + '?g=' + sessionId + '#/g/' + sessionId : '';
         // 비밀키는 만든 브라우저에만 있습니다. 완료 화면 주소를 다른 곳에서 열면 리포트 버튼을 보여주지 않습니다.
         var reportKey = hasSession ? SESSION.findKey(sessionId) : '';
         var reportLink = reportKey && SESSION.reportUrl(sessionId, reportKey);
@@ -604,7 +610,7 @@
         copiedTimers[action] = window.setTimeout(function () {
             button.classList.remove('is-copied');
             status.textContent = '';
-        }, COPIED_MS);
+        }, COPIED_MS[action]);
     }
 
     function copyFromButton(button, text, link) {
@@ -629,23 +635,60 @@
         '</span>';
     }
 
-    function shareMessage() {
-        return SHARE_TEXT + '\n' + shareLink;
+    // SDK가 늦게 오거나 차단될 수 있어 누르는 순간에 확인합니다. Kakao.Share 는 초기화한 뒤에 생깁니다.
+    function kakaoShare() {
+        var Kakao = window.Kakao;
+        if (!KAKAO_JS_KEY || !Kakao) {
+            return null;
+        }
+        if (!Kakao.isInitialized()) {
+            Kakao.init(KAKAO_JS_KEY);
+        }
+        return Kakao.Share || null;
     }
 
-    // 카카오 앱 키가 없으므로 휴대폰에서는 공유 창(카카오톡 선택 가능)을 열고, PC에서는 복사로 대신합니다.
-    function handleKakao(button) {
-        var copyInstead = function () {
-            copyFromButton(button, shareMessage(), shareLink);
-        };
+    // 카카오톡 공유를 불렀으면 true. PC에서 팝업이 차단되지 않게 클릭 처리 안에서 기다림 없이 부릅니다.
+    function sendKakao() {
+        if (!kakaoLink) {
+            return false;
+        }
+        var link = { mobileWebUrl: kakaoLink, webUrl: kakaoLink };
+        try {
+            var share = kakaoShare();
+            if (!share) {
+                return false;
+            }
+            share.sendDefault({
+                objectType: 'feed',
+                content: {
+                    title: '이 릴스는 왜 나에게 떴을까?',
+                    description: '무심코 고른 답으로 내 무의식 해독하기',
+                    imageUrl: 'https://gaechwi.vercel.app/images/og/test.jpg?v=2',
+                    imageWidth: 1200,
+                    imageHeight: 630,
+                    link: link
+                },
+                buttons: [{ title: '테스트 시작하기', link: link }]
+            });
+            return true;
+        } catch (error) {
+            return false;
+        }
+    }
+
+    // 카카오톡 공유 → 휴대폰 공유 창 → 복사 순서로 되는 것을 씁니다. 버튼 글자는 복사했을 때만 바뀝니다.
+    function shareTestToFriend(button) {
+        if (sendKakao()) {
+            return;
+        }
         if (!SESSION.canShare()) {
-            copyInstead();
+            copyFromButton(button, shareLink, shareLink);
             return;
         }
         navigator.share({ title: '내 무의식 알고리즘 해독기', text: SHARE_TEXT, url: shareLink }).catch(function (error) {
-            // 사용자가 공유를 취소한 경우는 무시합니다.
-            if (error.name !== 'AbortError') {
-                copyInstead();
+            // 사용자가 취소했거나(AbortError) 연달아 눌러 공유 창이 이미 떠 있으면(InvalidStateError) 그대로 둡니다.
+            if (error.name !== 'AbortError' && error.name !== 'InvalidStateError') {
+                copyFromButton(button, shareLink, shareLink);
             }
         });
     }
@@ -1063,7 +1106,7 @@
                 goNext();
                 break;
             case 'kakao':
-                handleKakao(button);
+                shareTestToFriend(button);
                 break;
             case 'copy-report':
                 copyFromButton(button, reportNote.text, reportNote.link);

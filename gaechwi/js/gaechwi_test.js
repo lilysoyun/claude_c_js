@@ -106,6 +106,7 @@
      * #/pick        결과 직전 선물 고르기
      * #/result      결과 (a 값이 있으면 공유받은 결과)
      * #/g/{id}      세션 링크의 인트로. 질문부터 결과까지 #/g/{id}/q1 처럼 뒤에 붙습니다.
+     * ?g={id}       카카오톡으로 보낸 주소에서 # 뒤가 빠졌을 때만 씁니다. #/g/{id} 로 넘깁니다.
      * 뒤에 붙는 t·b·d·o 는 gaechwi.html 의 링크 만들기에서 넘어온 값입니다. (이전 링크의 g 는 읽지 않습니다)
      * 이전 링크에 남아 있는 to(이름)도 읽지 않습니다.
      * from 은 선물 요청 없이 들어온 경로(share · report)이며 통계에만 씁니다.
@@ -1335,6 +1336,12 @@
                 dialog.close();
             }
         });
+
+        var linkedId = new URLSearchParams(window.location.search).get('g');
+        if (!window.location.hash && SESSION.isId(linkedId)) {
+            window.location.replace('#/g/' + linkedId);
+            return;
+        }
 
         var here = parseRoute();
         if (here.sessionId) {
