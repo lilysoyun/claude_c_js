@@ -13,11 +13,11 @@
         return;
     }
 
-    // 유형을 적지 않거나 없는 유형이면 sleep. 원픽은 그 유형의 5~9만 원대(premium) 상품이고, 상품이 없는 유형은 담요로 대신합니다.
+    // 유형을 적지 않거나 없는 유형이면 sleep. 원픽은 그 유형의 5–6만 원대(b4) 상품이고, 상품이 없는 유형은 담요로 대신합니다.
     window.GAECHWI_REPORT_DEMO = function (typeKey) {
         var key = window.GAECHWI_TEST_DATA.types[typeKey] ? typeKey : 'sleep';
         var picked = window.GAECHWI_PRODUCTS.PRODUCTS.filter(function (product) {
-            return product.type === key && product.budgetTier === 'premium';
+            return product.type === key && product.budgetTier === 'b4';
         })[0];
         return {
             to: '000',

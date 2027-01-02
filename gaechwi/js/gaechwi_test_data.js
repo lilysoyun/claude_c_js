@@ -29,7 +29,7 @@ window.GAECHWI_TEST_DATA = {
             id: 'q1', chapter: '무의식 진입',
             title: "모두가 잠든 새벽, 4개의 문이 열렸다!\n가장 먼저 열어보고 싶은 문은?",
             options: [
-                { id: 'q1-1', emoji: '🍰', label: '달콤한 디저트와 와인 잔 부딪히는 소리가 들리는 문', weights: { food: 3, bar: 2 } },
+                { id: 'q1-1', emoji: '🍰', label: '달콤한 디저트와 와인잔 부딪히는 소리가 나는 문', weights: { food: 3, bar: 2 } },
                 { id: 'q1-2', emoji: '🪞', label: '문틈 사이로 좋은 향기가 솔솔 새어 나오는 문', weights: { scent: 3, beauty: 1, fashion: 1 } },
                 { id: 'q1-3', emoji: '🌙', label: '따뜻한 조명 빛과 조용한 음악이 흘러나오는 문', weights: { mood: 2, desk: 1, sleep: 2 } },
                 { id: 'q1-4', emoji: '🗝️', label: '정해진 공간 없이 내 기분대로 바뀌는 자유의 문', weights: { voucher: 3 } }
@@ -120,6 +120,7 @@ window.GAECHWI_TEST_DATA = {
     types: {
         food: {
             displayName: '홈카페 미식가',
+            emoji: '🍰',   // 카톡 공유 문구
             track: '밥 배 디저트 배 따로',
             tags: ['#커피타임', '#디저트'],
             title: '맛있는 한 입이 최고의 쉼표',
@@ -137,6 +138,7 @@ window.GAECHWI_TEST_DATA = {
         },
         bar: {
             displayName: '홈바 큐레이터',
+            emoji: '🌃',   // 카톡 공유 문구
             track: '어른의 작은 낭만',
             tags: ['#와인한잔', '#페어링'],
             darkImage: true,
@@ -155,6 +157,7 @@ window.GAECHWI_TEST_DATA = {
         },
         scent: {
             displayName: '잔향 수집가',
+            emoji: '🌿',   // 카톡 공유 문구
             track: '스쳐간 자리의 향',
             tags: ['#향수', '#시그니처'],
             title: '스쳐 지나가는 잔향까지 내 취향',
@@ -172,6 +175,7 @@ window.GAECHWI_TEST_DATA = {
         },
         beauty: {
             displayName: '파우치 에디터',
+            emoji: '🪞',   // 카톡 공유 문구
             track: '거울 앞의 작은 의식',
             tags: ['#뷰티루틴', '#셀프케어'],
             title: '오늘의 나를 챙기는 가장 예쁜 루틴',
@@ -189,6 +193,7 @@ window.GAECHWI_TEST_DATA = {
         },
         mood: {
             displayName: '홈 무드메이커',
+            emoji: '🌙',   // 카톡 공유 문구
             track: '빛이 머무는 공간',
             tags: ['#조명', '#방꾸미기'],
             title: '조명 하나에 달라지는 방의 온도',
@@ -206,6 +211,7 @@ window.GAECHWI_TEST_DATA = {
         },
         fashion: {
             displayName: '포인트 센스쟁이',
+            emoji: '🕶️',   // 카톡 공유 문구
             track: '이거 어디 거야?',
             tags: ['#소품', '#데일리룩'],
             title: '가방 속 작은 소품까지 완벽한 무드',
@@ -223,6 +229,7 @@ window.GAECHWI_TEST_DATA = {
         },
         desk: {
             displayName: '데스크 디테일러',
+            emoji: '🖱️',   // 카톡 공유 문구
             track: '키보드 타건 ASMR',
             tags: ['#셋업', '#장비덕후'],
             title: '효율과 감성, 둘 다 잡는 데스크',
@@ -240,6 +247,7 @@ window.GAECHWI_TEST_DATA = {
         },
         sleep: {
             displayName: '집콕 힐링러',
+            emoji: '💤',   // 카톡 공유 문구
             track: '알람 끄고 5분 더',
             tags: ['#꿀잠', '#이불속'],
             title: '이불 밖은 위험해, 여기가 천국',
@@ -257,6 +265,7 @@ window.GAECHWI_TEST_DATA = {
         },
         wellness: {
             displayName: '활력 충전러',
+            emoji: '🔋',   // 카톡 공유 문구
             track: '배터리 100%',
             tags: ['#건강루틴', '#컨디션'],
             title: '내 몸은 소중해, 챙길 건 챙기는 편',
@@ -274,6 +283,7 @@ window.GAECHWI_TEST_DATA = {
         },
         voucher: {
             displayName: '합리적 큐레이터',
+            emoji: '📝',   // 카톡 공유 문구
             track: '결국 이것만 쓰게 돼',
             tags: ['#실용템', '#실패제로'],
             title: '실패 확률 0%, 가장 똑똑한 취향',

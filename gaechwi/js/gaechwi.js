@@ -58,6 +58,7 @@
     var transitionTimer = null;
     var celebratedId = '';   // 콘페티를 이미 보여준 테스트 (뒤로 가기로 돌아왔을 때 반복하지 않음)
     var shareLink = '';      // 링크 완료 화면에서 보낼 테스트 주소 (화면에는 표시하지 않음)
+    var reportNote = null;   // 링크 완료 화면에서 나에게 저장할 내용 { text, link }
 
     /* ---------- 공통 유틸 ---------- */
 
@@ -333,10 +334,10 @@
             if (!hero.isConnected) {
                 return;
             }
-            var name = DATA.cleanName(session.to);
+            var name = DATA.cleanName(mine.to);
             var done = session.status === 'completed';
             hero.insertAdjacentHTML('beforeend',
-                '<a class="return-banner" href="' + esc(SESSION.reportUrl(mine.id)) + '">' +
+                '<a class="return-banner" href="' + esc(SESSION.reportUrl(mine.id, mine.reportKey)) + '">' +
                     '<span class="return-banner__mark" aria-hidden="true">' + (done ? '✦' : '⏳') + '</span>' +
                     '<span class="return-banner__text">' + (done
                         ? esc(name ? name + '님' : '친구') + '의 선물 취향 리포트가 도착했어요'
@@ -372,12 +373,13 @@
                 stepHeader(backLink()) +
                 '<h1 class="page-title"><label class="to-line">' +
                     '<span class="to-line__to" lang="en">To.</span>' +
-                    '<span class="to-line__box"><input class="to-line__input" type="text" maxlength="' + DATA.nameMax + '" placeholder="이름/닉네임" aria-label="받는 사람 이름 또는 닉네임 (선택)" enterkeyhint="done" autocomplete="off"></span>' +
+                    '<span class="to-line__box"><input class="to-line__input" type="text" maxlength="' + DATA.nameMax + '" placeholder="이름·닉네임" aria-label="받는 사람 이름 또는 닉네임" aria-required="true" enterkeyhint="done" autocomplete="off"></span>' +
                     '<span class="to-line__suffix">에게</span>' +
                 '</label></h1>' +
                 '<form class="create-form" novalidate>' +
                     FIELDS.map(simpleRadioGroup).join('') +
                     '<p class="form-hint" aria-live="polite"></p>' +
+                    '<div class="form-toast" role="status"><p class="toast"></p></div>' +
                     '<button type="submit" class="button button--arrow" disabled>취향 선물 링크 만들기' + ICONS.arrow + '</button>' +
                 '</form>' +
             '</section>',
@@ -431,10 +433,24 @@
         form.querySelector('button[type="submit"]').disabled = left > 0;
     }
 
+    // 이름 칸이 보이게 올리고 표시합니다. 바로 입력을 시작하면 휴대폰 키보드가 토스트를 가려서 초점은 옮기지 않습니다.
+    function askForName() {
+        var input = app.querySelector('.to-line__input');
+        var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        input.value = '';   // 띄어쓰기만 적었을 때도 안내 글자가 다시 보이게 합니다.
+        input.setAttribute('aria-invalid', 'true');
+        input.scrollIntoView({ block: 'center', behavior: reduced ? 'auto' : 'smooth' });
+        showToast('간단한 이름을 적어주세요', 3000);
+    }
+
     function handleCreateSubmit(form) {
         var config = readFormConfig(form);
         if (!config) {
             updateCreateState();
+            return;
+        }
+        if (!config.to) {
+            askForName();
             return;
         }
         if (busy) {
@@ -450,7 +466,7 @@
             delivery: config.delivery.id,
             occasion: config.occasion.id
         }).then(function (created) {
-            SESSION.remember({ id: created.id, to: config.to, budget: config.budget.id, createdAt: Date.now() });
+            SESSION.remember({ id: created.id, reportKey: created.reportKey, to: config.to, budget: config.budget.id, createdAt: Date.now() });
             // 기다리는 동안 다른 화면으로 갔으면 끌고 오지 않습니다.
             if (form.isConnected && parseRoute().path === '/create') {
                 window.location.hash = '#/created?' + linkQuery(config, createTestId(), false) + '&s=' + created.id;
@@ -491,6 +507,10 @@
         var sessionId = params.get('s');
         var hasSession = SESSION.isId(sessionId);
         shareLink = hasSession ? SESSION.shareUrl(sessionId) : previewLink;
+        // 비밀키는 만든 브라우저에만 있습니다. 완료 화면 주소를 다른 곳에서 열면 리포트 버튼을 보여주지 않습니다.
+        var reportKey = hasSession ? SESSION.findKey(sessionId) : '';
+        var reportLink = reportKey && SESSION.reportUrl(sessionId, reportKey);
+        reportNote = reportKey && { text: '🔒 [나만 보기] ' + (config.to ? config.to + '님 ' : '') + '선물 리포트\n' + reportLink, link: reportLink };
 
         var confetti = celebratedId === testId ? '' : paperConfetti();
         celebratedId = testId;
@@ -516,10 +536,10 @@
                     '</div>' +
                 '</div>' +
                 '<div class="share-actions">' +
-                    '<button type="button" class="button" data-action="kakao">' + ICONS.chat + '카톡으로 보내기</button>' +
-                    '<button type="button" class="button button--soft" data-action="copy-link">링크만 복사하기</button>' +
+                    '<button type="button" class="button" data-action="kakao">' + ICONS.chat + '친구에게 테스트 링크 보내기</button>' +
+                    (reportKey ? '<button type="button" class="button button--soft" data-action="copy-report">' + ICONS.lock + '내 결과 확인 링크 복사해 두기</button>' : '') +
                 '</div>' +
-                (hasSession ? '<p class="auto-save-note">친구가 테스트를 마치면 결과가 자동 저장돼요. 보낸 카톡 링크를 다시 누르거나 개취존중 홈에 다시 들어오면 바로 확인할 수 있어요.</p>' : '') +
+                (reportKey ? '<p class="auto-save-note">친구가 테스트를 마치면 결과가 자동 저장돼요.<br>창을 닫아도 다시 볼 수 있게 결과 확인 링크를 나에게 저장해 두세요.</p>' : '') +
                 '<div class="sub-links">' +
                     '<a class="text-link" href="' + esc(previewLink) + '">링크 미리보기' + ICONS.arrow + '</a>' +
                     '<a class="text-link" href="#/create">다른 친구 링크 만들기' + ICONS.arrow + '</a>' +
@@ -530,12 +550,14 @@
     }
 
     // 다시 부르면 타이머가 처음부터 시작됩니다.
+    // 조건 설정 화면에서는 버튼을 가리지 않게 버튼 바로 위의 자리에 띄웁니다.
     function showToast(message, duration) {
+        var target = app.querySelector('.form-toast .toast') || toast;
         window.clearTimeout(toastTimer);
-        toast.textContent = message;
-        toast.classList.add('is-visible');
+        target.textContent = message;
+        target.classList.add('is-visible');
         toastTimer = window.setTimeout(function () {
-            toast.classList.remove('is-visible');
+            target.classList.remove('is-visible');
         }, duration || TOAST_MS);
     }
 
@@ -568,14 +590,14 @@
         return copied;
     }
 
-    function copyAndNotify(text, message, duration) {
+    function copyAndNotify(text, link, message, duration) {
         copyText(text).then(function (copied) {
             if (copied) {
                 showToast(message, duration);
                 return;
             }
             // 복사가 막힌 환경에서는 주소를 직접 복사할 수 있는 창을 띄웁니다.
-            window.prompt('자동으로 복사하지 못했어요. 아래 주소를 복사해 주세요.', shareLink);
+            window.prompt('자동으로 복사하지 못했어요. 아래 주소를 복사해 주세요.', link);
         });
     }
 
@@ -583,12 +605,12 @@
         return SHARE_TEXT + '\n' + shareLink;
     }
 
-    // 카카오 앱 키가 없으므로 기기의 공유 창(카카오톡 선택 가능)을 열고, 없으면 복사로 대신합니다.
+    // 카카오 앱 키가 없으므로 휴대폰에서는 공유 창(카카오톡 선택 가능)을 열고, PC에서는 복사로 대신합니다.
     function handleKakao() {
         var copyInstead = function () {
-            copyAndNotify(shareMessage(), '링크가 복사됐어요. 카톡에 붙여넣어 주세요', 3500);
+            copyAndNotify(shareMessage(), shareLink, '링크가 복사됐어요. 카톡에 붙여넣어 주세요', 3500);
         };
-        if (typeof navigator.share !== 'function') {
+        if (!SESSION.canShare()) {
             copyInstead();
             return;
         }
@@ -979,6 +1001,12 @@
         }
     });
 
+    app.addEventListener('input', function (event) {
+        if (event.target.matches('.to-line__input')) {
+            event.target.removeAttribute('aria-invalid');
+        }
+    });
+
     // 이름 입력 중 완료(Enter)를 누르면 키보드를 닫습니다.
     app.addEventListener('keydown', function (event) {
         if (event.key === 'Enter' && event.target.matches('.to-line__input')) {
@@ -1009,8 +1037,8 @@
             case 'kakao':
                 handleKakao();
                 break;
-            case 'copy-link':
-                copyAndNotify(shareLink, '링크가 복사됐어요');
+            case 'copy-report':
+                copyAndNotify(reportNote.text, reportNote.link, '✓ 복사 완료! 나와의 카톡방에 저장해 두세요', 3500);
                 break;
             case 'like':
                 handleLike(button);

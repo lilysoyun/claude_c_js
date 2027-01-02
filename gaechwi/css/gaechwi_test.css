@@ -1695,7 +1695,7 @@ a:focus-visible {
     word-break: keep-all;
 }
 
-/* 결과가 보낸 사람에게 전달됐는지 알려주는 배지 (세션 링크) */
+/* 결과를 저장하지 못했을 때만 보이는 안내 (세션 링크) */
 .save-status {
     display: flex;
     align-items: center;
@@ -1712,8 +1712,8 @@ a:focus-visible {
     text-align: center;
 }
 
-.save-status[data-status="saving"] {
-    color: var(--muted);
+.save-status[hidden] {
+    display: none;
 }
 
 .save-status__retry {
@@ -1724,10 +1724,6 @@ a:focus-visible {
     color: var(--ink);
     text-decoration: underline;
     text-underline-offset: 3px;
-}
-
-.report-link {
-    margin-top: 18px;
 }
 
 /* 불러오는 중 · 열 수 없는 링크 */
@@ -1852,7 +1848,8 @@ a:focus-visible {
     transform: none;
 }
 
-.save-dialog {
+.save-dialog,
+.share-dialog {
     width: min(360px, calc(100vw - 32px));
     max-height: calc(100dvh - 32px);
     padding: 18px;
@@ -1862,11 +1859,13 @@ a:focus-visible {
     text-align: center;
 }
 
-.save-dialog::backdrop {
+.save-dialog::backdrop,
+.share-dialog::backdrop {
     background: rgba(24, 28, 46, 0.5);
 }
 
-.save-dialog__text {
+.save-dialog__text,
+.share-dialog__text {
     font-weight: 600;
 }
 
@@ -1876,6 +1875,32 @@ a:focus-visible {
     height: auto;
     margin: 12px 0;
     border-radius: 14px;
+}
+
+.share-dialog__text {
+    word-break: keep-all;
+}
+
+/* 글자가 16px 보다 작으면 iOS 가 선택할 때 화면을 확대합니다. */
+.share-dialog__field {
+    box-sizing: border-box;
+    display: block;
+    width: 100%;
+    margin: 12px 0;
+    padding: 12px;
+    border: 1px solid rgba(33, 41, 61, 0.16);
+    border-radius: 14px;
+    background: #FFFFFF;
+    color: #3E455E;
+    font: inherit;
+    font-size: 16px;
+    line-height: 1.5;
+    word-break: break-all;
+    resize: none;
+}
+
+.share-dialog__copy {
+    margin-bottom: 8px;
 }
 
 .clipboard-helper {

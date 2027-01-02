@@ -23,12 +23,14 @@ async function call(handler, req) {
         json(body) { this.body = JSON.parse(JSON.stringify(body)); return this; }
     };
     req.query ??= {};
+    req.headers ??= {};
     await handler(req, res);
     return res;
 }
 
 const post = (body) => call(collection, { method: 'POST', body });
 const get = (id) => call(item, { method: 'GET', query: { id } });
+const report = (id, key) => call(item, { method: 'GET', query: { id }, headers: { 'x-report-key': key } });
 const patch = (id, body) => call(item, { method: 'PATCH', query: { id }, body });
 const invalidJson = (method, query = {}) => ({
     method,
@@ -50,18 +52,28 @@ beforeEach(() => {
     setEnv({ KV_REST_API_URL: fake.url, KV_REST_API_TOKEN: 'secret' });
 });
 
-test('POST 는 pending 세션을 30일 TTL 로 저장하고 201 과 id 를 돌려준다', async () => {
+test('POST 는 pending 세션을 30일 TTL 로 저장하고 201 과 id·비밀키만 돌려준다', async () => {
     const startedAt = Date.now();
     const res = await post({ to: ' 민지 ', budget: 'b3', delivery: 'hand', occasion: 'birthday' });
     assert.equal(res.statusCode, 201);
-    assert.deepEqual(Object.keys(res.body), ['id']);
+    assert.deepEqual(Object.keys(res.body), ['id', 'reportKey']);
+    assert.match(res.body.reportKey, /^[A-Za-z0-9_-]{12}$/);
     assert.match(res.body.id, /^[2-9A-HJ-NP-Za-km-z]{6}$/);
 
     const saved = fake.store.get('session:' + res.body.id);
     assert.equal(saved.ex, TTL);
     const { createdAt, ...rest } = JSON.parse(saved.value);
-    assert.deepEqual(rest, { id: res.body.id, to: '민지', budget: 'b3', delivery: 'hand', occasion: 'birthday', status: 'pending' });
+    assert.deepEqual(rest, { ...res.body, to: '민지', budget: 'b3', delivery: 'hand', occasion: 'birthday', status: 'pending' });
     assert.ok(createdAt >= startedAt && createdAt <= Date.now());
+});
+
+test('비밀키는 세션마다 다르고, 보낸 값으로 정할 수 없다', async () => {
+    const keys = [];
+    for (let i = 0; i < 20; i += 1) {
+        keys.push((await post({ budget: 'b1', reportKey: 'AAAAAAAAAAAA' })).body.reportKey);
+    }
+    assert.equal(new Set(keys).size, 20);
+    assert.equal(keys.includes('AAAAAAAAAAAA'), false);
 });
 
 test('POST 는 budget 만 있어도 저장한다', async () => {
@@ -107,6 +119,48 @@ test('GET 은 저장된 세션을 캐시 없이 돌려준다', async () => {
     assert.equal(res.headers['cache-control'], 'no-store');
 });
 
+test('친구용 조회에는 테스트와 결과 표시에 필요한 값만 있다', async () => {
+    const { id, reportKey } = (await post({ to: '민지', budget: 'b3', delivery: 'hand', occasion: 'birthday' })).body;
+    const friendResult = { typeKey: 'mood', pickedProductId: 'oh-1', answers: [1] };
+    assert.deepEqual((await get(id)).body, { id, status: 'pending', budget: 'b3' });
+    const done = await patch(id, friendResult);
+    assert.deepEqual(done.body, { id, status: 'completed', friendResult });
+    assert.deepEqual((await get(id)).body, done.body);
+    assert.equal(JSON.stringify([done, await get(id)]).includes(reportKey), false);
+});
+
+test('리포트 조회는 비밀키가 맞으면 헤더와 k 모두 열리고, 응답에 비밀키가 없다', async () => {
+    const { id, reportKey } = (await post({ to: '민지', budget: 'b3' })).body;
+    for (const res of [await report(id, reportKey), await call(item, { method: 'GET', query: { id, k: reportKey } })]) {
+        assert.equal(res.statusCode, 200);
+        assert.equal(res.body.to, '민지');
+        assert.equal(res.body.status, 'pending');
+        assert.equal(JSON.stringify(res).includes('reportKey') || JSON.stringify(res).includes(reportKey), false);
+        assert.equal(res.headers['cache-control'], 'no-store');
+    }
+});
+
+test('리포트 조회는 비밀키가 비었거나 다르면 403 FORBIDDEN 이다', async () => {
+    const { id, reportKey } = (await post({ to: '민지', budget: 'b3' })).body;
+    const other = (await post({ budget: 'b3' })).body.reportKey;
+    for (const key of ['', 'short', other, reportKey + 'x', reportKey.toLowerCase() + '!', '가'.repeat(4), [reportKey, reportKey]]) {
+        for (const res of [await report(id, key), await call(item, { method: 'GET', query: { id, k: key } })]) {
+            assert.equal(res.statusCode, 403, String(key));
+            assert.deepEqual(res.body, { error: 'FORBIDDEN' });
+        }
+    }
+    assert.equal((await report('zzzzzz', reportKey)).statusCode, 404);
+});
+
+test('비밀키가 없는 이전 세션은 리포트가 열리지 않고, 친구는 계속 쓸 수 있다', async () => {
+    fake.store.set('session:AAAAAA', { value: JSON.stringify({ id: 'AAAAAA', to: '민지', budget: 'b3', status: 'pending' }), ex: 1 });
+    for (const key of ['', 'undefined', 'AAAAAAAAAAAA']) {
+        assert.equal((await report('AAAAAA', key)).statusCode, 403);
+    }
+    assert.equal((await get('AAAAAA')).statusCode, 200);
+    assert.equal((await patch('AAAAAA', { typeKey: 'mood', pickedProductId: 'oh-1' })).statusCode, 200);
+});
+
 test('없는 세션은 GET·PATCH 모두 404 NOT_FOUND 이고 새로 만들지 않는다', async () => {
     for (const res of [await get('zzzzzz'), await patch('zzzzzz', { typeKey: 'mood', pickedProductId: 'oh-1' })]) {
         assert.equal(res.statusCode, 404);
@@ -123,13 +177,13 @@ test('형식이 다른 id 는 Redis 를 조회하지 않고 404 다', async () =
 });
 
 test('PATCH 는 결과를 병합하고 TTL 을 30일로 갱신한다', async () => {
-    const { id } = (await post({ to: '민지', budget: 'b3' })).body;
+    const { id, reportKey } = (await post({ to: '민지', budget: 'b3' })).body;
     const key = 'session:' + id;
     fake.store.get(key).ex = 10;
     const before = JSON.parse(fake.store.get(key).value);
     const res = await patch(id, { typeKey: 'mood', pickedProductId: 'oh-3611040', answers: [1, 2, 3] });
     assert.equal(res.statusCode, 200);
-    const { completedAt, ...rest } = res.body;
+    const { completedAt, ...rest } = JSON.parse(fake.store.get(key).value);
     assert.deepEqual(rest, {
         ...before,
         status: 'completed',
@@ -137,7 +191,19 @@ test('PATCH 는 결과를 병합하고 TTL 을 30일로 갱신한다', async () 
     });
     assert.ok(completedAt >= before.createdAt);
     assert.equal(fake.store.get(key).ex, TTL);
-    assert.deepEqual((await get(id)).body, res.body);
+    const { reportKey: hidden, ...visible } = JSON.parse(fake.store.get(key).value);
+    assert.equal(hidden, reportKey);
+    assert.deepEqual((await report(id, reportKey)).body, visible);
+});
+
+test('PATCH 는 먼저 저장된 결과를 덮어쓰지 않고 그대로 돌려준다', async () => {
+    const { id } = (await post({ budget: 'b3' })).body;
+    const first = await patch(id, { typeKey: 'mood', pickedProductId: 'oh-1' });
+    const saved = fake.store.get('session:' + id).value;
+    const second = await patch(id, { typeKey: 'bar', pickedProductId: 'oh-2' });
+    assert.equal(second.statusCode, 200);
+    assert.deepEqual(second.body, first.body);
+    assert.equal(fake.store.get('session:' + id).value, saved);
 });
 
 test('PATCH 는 answers 없이도 저장한다', async () => {
@@ -229,6 +295,18 @@ test('읽기 전용 토큰으로 쓰기가 거절되면 이유를 남기고 세�
     assert.deepEqual(res.body, { error: 'INTERNAL_ERROR' });
     assert.match(log(), /REDIS_REQUEST.*NOPERM/);
     assert.doesNotMatch(log(), /민지|session:/);
+});
+
+test('저장이나 비밀키 확인에 실패해도 비밀키를 로그에 남기지 않는다', async (t) => {
+    const log = captureLog(t);
+    const { id, reportKey } = (await post({ budget: 'b1' })).body;
+    assert.equal((await report(id, 'AAAAAAAAAAAA')).statusCode, 403);
+    assert.equal(log(), '');
+    fake.state.failing = true;
+    assert.equal((await post({ budget: 'b1' })).statusCode, 500);
+    assert.equal((await report(id, reportKey)).statusCode, 500);
+    assert.match(log(), /REDIS_REQUEST/);
+    assert.equal(/reportKey/.test(log()) || log().includes(reportKey), false);
 });
 
 test('Redis 장애를 없는 세션(404)으로 답하지 않는다', async (t) => {

@@ -58,8 +58,8 @@ vm.runInContext(readFileSync(join(root, 'js', 'gaechwi_test_data.js'), 'utf8'), 
 const escape = (text) => text.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
 const template = readFileSync(join(root, 'gaechwi_share.html'), 'utf8').replaceAll(DEFAULT_ORIGIN, origin);
 mkdirSync(join(dist, 'r'));
-Object.entries(data.window.GAECHWI_TEST_DATA.types).forEach(([type, { displayName, title }]) => {
-    const values = { type, title: escape('내 무의식 알고리즘은 "' + displayName + '"'), description: escape(title) };
+Object.entries(data.window.GAECHWI_TEST_DATA.types).forEach(([type, { displayName }]) => {
+    const values = { type, alt: escape('내 무의식 알고리즘은 ' + displayName) };   // 제목과 설명은 모든 유형이 같아 틀에 적혀 있습니다.
     const html = template.replace(/ *<!--[\s\S]*?-->\r?\n/, '').replace(/{{(\w+)}}/g, (match, name) => values[name]);
     checkFiles('r/' + type + '.html', html);
     writeFileSync(join(dist, 'r', type + '.html'), html);

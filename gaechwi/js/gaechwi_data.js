@@ -19,14 +19,14 @@ window.GAECHWI_DATA = {
     // 예산 구간 (원, 양 끝 포함)
     budgets: [
         { id: 'b1', label: '1만 원 미만', min: 0, max: 9999 },
-        { id: 'b2', label: '1–2만 원대', min: 10000, max: 19999 },
+        { id: 'b2', label: '1–2만 원대', min: 10000, max: 29999 },
         { id: 'b3', label: '3–4만 원대', min: 30000, max: 49999 },
         { id: 'b4', label: '5–6만 원대', min: 50000, max: 69999 },
         { id: 'b5', label: '7–9만 원대', min: 70000, max: 99999 },
         { id: 'b6', label: '10만 원 이상', min: 100000, max: Infinity }
     ],
 
-    // 받는 사람 이름(선택 입력). 앞뒤 공백과 끝의 '님'을 떼고 nameMax 글자까지만 씁니다. 없으면 빈 문자열입니다.
+    // 받는 사람 이름. 링크를 만들 때 적어야 합니다. 앞뒤 공백과 끝의 '님'을 떼고 nameMax 글자까지만 씁니다. 이름이 없는 이전 링크에서는 빈 문자열입니다.
     nameMax: 5,
     cleanName: function (value) {
         var name = String(value || '').replace(/\s+/g, ' ').trim();

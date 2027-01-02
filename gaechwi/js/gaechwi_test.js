@@ -30,10 +30,14 @@
     var app = document.querySelector('#app');
     var toast = document.querySelector('.toast');
     var saveDialog = document.querySelector('.save-dialog');
+    var shareDialog = document.querySelector('.share-dialog');
+    var shareText = document.querySelector('.share-dialog__text');
+    var shareField = document.querySelector('.share-dialog__field');
     var saveImage = document.querySelector('.save-dialog__image');
 
     var viewTimer = null;
     var toastTimer = null;
+    var RESEND_MS = 3000;    // 결과 저장에 실패했을 때 다시 보내기까지 기다리는 시간
     var busy = false;        // 전환 중 연속 탭 차단
     var saving = false;
     var memory = {};         // 저장소를 쓸 수 없을 때의 임시 보관
@@ -246,11 +250,11 @@
 
     /* ---------- 선물 고르기 ---------- */
 
-    // 보낸 사람이 정한 예산이 없으면 기본 예산대(standard)에서 고릅니다.
+    // 보낸 사람이 정한 예산이 없으면 기본 예산대(3–4만 원대)에서 고릅니다.
     function pickGifts(result, config) {
         return SHOP.getRecommendedProducts({
             resultType: result.type,
-            budgetTier: config.budget ? SHOP.TIER_BY_BUDGET[config.budget.id] : undefined,
+            budgetTier: config.budget ? config.budget.id : undefined,
             moodTag: result.moodTag,
             scores: result.scores
         });
@@ -659,11 +663,11 @@
         var linked = shared || isStandalone();
         return (shared ? deliveryGuide() : '') + '<div class="one-pick">' +
             '<p class="one-pick__text"><span class="one-pick__label">알고리즘 추천 원픽:</span> ' +
-                (linked ? '<a class="one-pick__name one-pick__name--link" href="' + esc(gift.affiliateUrl) + '" target="_blank" rel="noopener sponsored">' + name + '</a>'
+                (linked ? '<a class="one-pick__name one-pick__name--link" href="' + esc(gift.affiliateUrl) + '" target="_blank" rel="noopener' + (SHOP.isAffiliate(gift) ? ' sponsored' : '') + '">' + name + '</a>'
                     : '<span class="one-pick__name">' + name + '</span>') +
             '</p>' +
             (shared || parseRoute().sessionId ? '' : '<button type="button" class="one-pick__change" data-action="repick" aria-label="원픽 변경">변경</button>') +
-        '</div>' + (linked ? '<p class="one-pick__notice">' + esc(SHOP.AFFILIATE_DISCLOSURE) + '</p>' : '');
+        '</div>' + (linked && SHOP.isAffiliate(gift) ? '<p class="one-pick__notice">' + esc(SHOP.AFFILIATE_DISCLOSURE) + '</p>' : '');
     }
 
     // 선물할 사람에게만 보이는 한 줄 안내. 전달 방식을 정하지 않은 링크에서는 보여주지 않습니다.
@@ -751,21 +755,20 @@
         return { answers: answers, result: result, gifts: [], selectedGiftId: saved.pickedProductId };
     }
 
-    function renderSaveStatus(status) {
+    // 저장은 조용히 하고, 실패했을 때만 알립니다. 누구에게 전달되는지는 드러내지 않습니다.
+    function renderSaveStatus(failed) {
         var box = app.querySelector('.save-status');
         if (!box) {
             return;
         }
-        box.setAttribute('data-status', status);
-        box.innerHTML = {
-            saving: '취향 리포트를 전달하고 있어요',
-            saved: '✓ 선물 보낸 분에게 나의 취향 리포트가 자동 전달되었어요',
-            failed: '<span>리포트를 전달하지 못했어요</span><button type="button" class="save-status__retry" data-action="resend">다시 보내기</button>'
-        }[status];
+        box.hidden = !failed;
+        box.innerHTML = failed
+            ? '<span>결과를 저장하지 못했어요</span><button type="button" class="save-status__retry" data-action="resend">다시 시도</button>'
+            : '';
     }
 
-    // 다른 기기에서 먼저 끝낸 결과를 덮어쓰지 않도록, 저장하기 직전에 상태를 한 번 더 확인합니다.
-    function sendResult() {
+    // 다른 기기에서 먼저 끝낸 결과가 있으면 서버가 그 결과를 돌려줍니다. 실패하면 한 번은 알아서 다시 보냅니다.
+    function sendResult(isRetry) {
         var target = giver;
         var payload = {
             typeKey: current.result.type,
@@ -773,21 +776,24 @@
             answers: SESSION.toNumbers(QUESTIONS, current.answers),
             shownProductIds: productIds(current.gifts)   // 통계에만 쓰고 세션에는 저장되지 않습니다.
         };
-        renderSaveStatus('saving');
-        SESSION.get(target.id).then(function (session) {
-            return session.status === 'completed' ? session : SESSION.complete(target.id, payload);
-        }).then(function (session) {
+        renderSaveStatus(false);
+        SESSION.complete(target.id, payload).then(function (session) {
             var saved = session.friendResult;
             var mine = saved.typeKey === payload.typeKey && saved.pickedProductId === payload.pickedProductId &&
                 String(saved.answers) === String(payload.answers);
             target.session = session;
-            if (mine) {
-                renderSaveStatus('saved');
-            } else if (giver === target && parseRoute().sessionId === target.id) {
+            if (!mine && giver === target && parseRoute().sessionId === target.id) {
                 route();   // 먼저 저장된 결과를 보여줍니다.
             }
         }).catch(function () {
-            renderSaveStatus('failed');
+            if (giver !== target || parseRoute().sessionId !== target.id) {
+                return;
+            }
+            if (isRetry) {
+                renderSaveStatus(true);
+            } else {
+                window.setTimeout(function () { sendResult(true); }, RESEND_MS);
+            }
         });
     }
 
@@ -823,7 +829,7 @@
                     '<h1 class="result-header__title">내 무의식 알고리즘 해독 결과</h1>' +
                     '<button type="button" class="icon-button" data-action="share" aria-label="결과 공유하기">' + ICONS.share + '</button>' +
                 '</header>' +
-                (inSession && !completed ? '<div class="save-status glass" role="status"></div>' : '') +
+                (inSession && !completed ? '<div class="save-status glass" role="status" hidden></div>' : '') +
                 '<article class="phone">' +
                     '<span class="phone__key phone__key--mute" aria-hidden="true"></span>' +
                     '<span class="phone__key phone__key--up" aria-hidden="true"></span>' +
@@ -846,7 +852,6 @@
                     '<button type="button" class="button button--light" data-action="share">' + ICONS.chat + '카톡으로 결과 공유</button>' +
                 '</div>' +
                 onePick(shared) +
-                (completed ? '<a class="button button--light report-link" href="' + esc(SESSION.reportUrl(giver.id)) + '">🎁 선물 보낸 분 전용 리포트 열기 →</a>' : '') +
                 // 전달한 결과는 바꿀 수 없으므로 세션 링크에서는 다시하기와 원픽 변경을 보여주지 않습니다.
                 (inSession ? '' : '<button type="button" class="retry-button" data-action="retry">테스트 다시하기' + lineIcon('refresh') + '</button>') +
                 '<footer class="footer">' + footerText() + '</footer>' +
@@ -900,14 +905,57 @@
         return Promise.resolve(fallback());
     }
 
-    // 카카오 앱 키를 연동하기 전까지는 기기의 공유 창을 열고, 없으면 링크를 복사합니다.
+    // 앱 안 브라우저처럼 공유 창과 자동 복사가 모두 막힌 곳에서 직접 복사하게 합니다.
+    function openShareDialog(value) {
+        if (!shareDialog.showModal) {
+            window.prompt('아래 내용을 복사해 카톡에 붙여넣어 주세요.', value);
+            return;
+        }
+        shareText.textContent = '아래 내용을 복사해 카톡에 붙여넣어 주세요';
+        shareField.value = value;
+        if (!shareDialog.open) {
+            shareDialog.showModal();
+        }
+    }
+
+    // 버튼을 누른 순간에 바로 복사해야 허용하는 브라우저가 있어, 선택해서 복사하는 방법을 먼저 씁니다.
+    function copyFromDialog() {
+        var copied = false;
+        shareField.focus();
+        shareField.setSelectionRange(0, shareField.value.length);
+        try {
+            copied = document.execCommand('copy');
+        } catch (error) {
+            copied = false;
+        }
+        var done = function () {
+            shareDialog.close();
+            showToast('결과 링크를 복사했어요. 카톡에 붙여넣어 주세요');
+        };
+        var failed = function () {
+            shareText.textContent = '이 브라우저는 복사를 막고 있어요. 선택된 글자를 길게 누르거나 Ctrl+C로 복사해 주세요';
+        };
+        if (copied) {
+            done();
+        } else if (navigator.clipboard) {
+            navigator.clipboard.writeText(shareField.value).then(done, failed);
+        } else {
+            failed();
+        }
+    }
+
+    // 카카오 앱 키를 연동하기 전까지는 휴대폰에서는 공유 창을 열고, PC에서는 링크를 복사합니다.
     function shareOrCopy(text, link, copiedMessage) {
         var copyInstead = function () {
             copyText(text + '\n' + link).then(function (copied) {
-                showToast(copied ? copiedMessage : '링크를 복사하지 못했어요. 잠시 후 다시 시도해 주세요');
+                if (copied) {
+                    showToast(copiedMessage);
+                } else {
+                    openShareDialog(text + '\n' + link);
+                }
             });
         };
-        if (typeof navigator.share !== 'function') {
+        if (!SESSION.canShare()) {
             copyInstead();
             return;
         }
@@ -920,7 +968,7 @@
 
     function handleShare() {
         shareOrCopy(
-            '내 무의식 알고리즘은 "' + DATA.types[current.result.type].displayName + '"! ' + DATA.types[current.result.type].title,
+            '내 알고리즘은 "' + DATA.types[current.result.type].displayName + DATA.types[current.result.type].emoji + '"래!',
             resultLink(),
             '결과 링크를 복사했어요. 카톡에 붙여넣어 주세요'
         );
@@ -1282,14 +1330,22 @@
     function route() {
         window.clearTimeout(viewTimer);
         busy = false;
-        if (saveDialog.open) {
-            saveDialog.close();
-        }
+        [saveDialog, shareDialog].forEach(function (dialog) {
+            if (dialog.open) {
+                dialog.close();
+            }
+        });
 
         var here = parseRoute();
         if (here.sessionId) {
             if (!SESSION.isId(here.sessionId)) {
                 renderBrokenLink();
+                return;
+            }
+            // 링크를 만들었거나 리포트를 연 브라우저에서는 테스트 대신 리포트를 엽니다. 만든 사람의 답이 친구의 결과로 저장되지 않게 합니다.
+            var reportKey = SESSION.findKey(here.sessionId);
+            if (reportKey) {
+                window.location.replace(SESSION.reportUrl(here.sessionId, reportKey));
                 return;
             }
             if (!giver || giver.id !== here.sessionId) {
@@ -1397,7 +1453,7 @@
                 route();
                 break;
             case 'resend':
-                sendResult();
+                sendResult(true);
                 break;
             case 'save':
                 handleSave();
@@ -1412,6 +1468,8 @@
                 break;
         }
     });
+
+    document.querySelector('.share-dialog__copy').addEventListener('click', copyFromDialog);
 
     // 사진을 불러오지 못하면 깨진 그림 대신 빈 유리판(선물은 선물 아이콘)을 보여줍니다. (error는 버블링되지 않아 캡처로 듣습니다.)
     app.addEventListener('error', function (event) {

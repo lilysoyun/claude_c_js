@@ -190,6 +190,24 @@ button {
     transition-delay: 0s;
 }
 
+/* 조건 설정 화면의 토스트 자리. 높이 없이 안내 문구 끝에 놓여 버튼 바로 위에 뜨고, 버튼이 화면 밖이면 화면 아래에 머뭅니다. */
+.form-toast {
+    position: sticky;
+    bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+    z-index: 10;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    height: 0;
+    margin: -8px 0 -24px;   /* 합이 폼 간격(32px)과 같아 다른 요소의 간격은 그대로이고, 버튼과는 8px 떨어집니다. */
+    pointer-events: none;
+}
+
+.form-toast .toast {
+    position: static;
+    flex-shrink: 0;
+}
+
 /* ---------- 화면 전환 ----------
  * 이전 화면: 130ms 페이드아웃 → 다음 화면: 270ms 동안 살짝 올라오며 나타남
  */
@@ -950,6 +968,12 @@ button {
     box-shadow: 0 0 0 3px rgba(95, 111, 98, 0.12);
 }
 
+/* 이름을 적지 않고 링크를 만들려고 했을 때 */
+.to-line__input[aria-invalid="true"] {
+    border-color: #B4533C;
+    box-shadow: 0 0 0 3px rgba(180, 83, 60, 0.14);
+}
+
 .create-form {
     display: flex;
     flex-direction: column;
@@ -1115,6 +1139,10 @@ button {
     display: flex;
     flex-direction: column;
     gap: 8px;
+}
+
+.share-actions .icon--lock {
+    margin-right: 4px;
 }
 
 .auto-save-note {

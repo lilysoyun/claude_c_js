@@ -1,4 +1,4 @@
-// 선물 주는 사람 전용 리포트 (#/report/{id}). 가격이 나오는 화면은 이 페이지뿐입니다.
+// 선물 주는 사람 전용 리포트 (#/report/{id}/{비밀키}). 비밀키가 맞아야 열립니다. 가격이 나오는 화면은 이 페이지뿐입니다.
 // CSS 선택자로만 DOM 요소를 선택합니다.
 (function () {
     'use strict';
@@ -38,10 +38,19 @@
         toastTimer = window.setTimeout(function () { toast.classList.remove('is-visible'); }, TOAST_MS);
     }
 
-    // 주소의 세션 id. 형식이 다르면 빈 문자열
-    function currentId() {
-        var match = /^#\/report\/([^/?]+)/.exec(window.location.hash);
-        return match && SESSION.isId(match[1]) ? match[1] : '';
+    // 주소의 세션 id 와 비밀키. 형식이 다르면 빈 문자열
+    // #/report/{id}/{비밀키} 와 #/report/{id}?k={비밀키} 를 모두 읽습니다. 이 브라우저가 기억하는 세션이면 그 비밀키를 먼저 씁니다.
+    function parseRoute() {
+        var match = /^#\/report\/([^/?]+)(?:\/([^/?]*))?\/?(?:\?(.*))?$/.exec(window.location.hash);
+        var id = match && SESSION.isId(match[1]) ? match[1] : '';
+        var key = match && (match[2] || new URLSearchParams(match[3]).get('k'));
+        return { id: id, key: SESSION.findKey(id) || (SESSION.isKey(key) ? key : '') };
+    }
+
+    // 불러오는 동안 다른 주소로 옮겨 갔는지
+    function isCurrent(here) {
+        var now = parseRoute();
+        return now.id === here.id && now.key === here.key;
     }
 
     function setView(html) {
@@ -53,11 +62,15 @@
         title.focus({ preventScroll: true });
     }
 
+    function brandLine() {
+        return '<p class="report-header__top"><a class="report-header__brand" href="' + esc(SESSION.pageUrl('home')) + '">GAE-CHWI</a><span>개취존중</span></p>';
+    }
+
     function page(name, body) {
         setView(
             '<section class="view view--report">' +
                 '<header class="report-header">' +
-                    '<p class="report-header__top"><a class="report-header__brand" href="' + esc(SESSION.pageUrl('home')) + '">GAE-CHWI</a><span>개취존중</span></p>' +
+                    brandLine() +
                     '<h1 class="report-header__title"><span aria-hidden="true">✦</span> ' + esc(callName(name)) + '의 선물 취향 리포트</h1>' +
                 '</header>' +
                 body +
@@ -86,6 +99,21 @@
     function renderNotFound() {
         renderMessage('리포트를 찾을 수 없어요', '주소가 잘못되었거나 30일이 지나 사라진 리포트예요.',
             '<a class="button button--navy" href="' + esc(SESSION.pageUrl('home')) + '">개취존중 홈으로</a>');
+    }
+
+    // 비밀키가 없거나 틀릴 때
+    function renderLocked() {
+        setView(
+            '<section class="view view--report view--locked">' +
+                brandLine() +
+                '<div class="locked">' +
+                    '<svg class="locked__mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10.5h12v9H6zM8.5 10.5v-3a3.5 3.5 0 0 1 7 0v3"/></svg>' +
+                    '<h1 class="locked__title">링크를 만든 분만<br>볼 수 있어요</h1>' +
+                    '<p class="locked__text">링크를 만들 때 저장해 둔<br>‘내 결과 확인 링크’로 접속해 주세요.</p>' +
+                '</div>' +
+                '<nav class="next-links" aria-label="다음으로 할 일"><a class="next-link" href="' + esc(SESSION.pageUrl('home')) + '">개취존중 홈으로</a></nav>' +
+            '</section>'
+        );
     }
 
     function renderPending(name) {
@@ -126,7 +154,11 @@
     }
 
     function shopLinkAttributes(gift) {
-        return 'href="' + esc(gift.affiliateUrl) + '" target="_blank" rel="noopener noreferrer sponsored"';
+        return 'href="' + esc(gift.affiliateUrl) + '" target="_blank" rel="noopener noreferrer' + (SHOP.isAffiliate(gift) ? ' sponsored' : '') + '"';
+    }
+
+    function notice(show) {
+        return show ? '<p class="pick__notice">' + esc(SHOP.AFFILIATE_DISCLOSURE) + '</p>' : '';
     }
 
     function pickSection(gift, name) {
@@ -143,7 +175,7 @@
                     '<h2 class="pick__name">' + esc(info.lineName || gift.name) + '</h2>' +
                     (price ? '<p class="pick__price-row"><span class="pick__price-label">판매가</span>' + price + '</p>' : '') +
                     (info.note ? '<p class="pick__caution pick__caution--note">' + esc(info.note) + '</p>' : '') +
-                    '<p class="pick__caution">가격과 재고는 판매처에서 달라질 수 있어요</p>' +
+                    '<p class="pick__caution">' + esc(info.caution || '가격과 재고는 판매처에서 달라질 수 있어요') + '</p>' +
                 '</div>' +
             '</div>' +
             '<a class="pick__cta" ' + shopLinkAttributes(gift) + '>' +
@@ -151,7 +183,7 @@
                 '<span class="sr-only">(새 창)</span>' +
                 ARROW +
             '</a>' +
-            '<p class="pick__notice">' + esc(SHOP.AFFILIATE_DISCLOSURE) + '</p>' +
+            notice(SHOP.isAffiliate(gift)) +
         '</section>';
     }
 
@@ -182,13 +214,15 @@
         return '<li><a class="alternative" ' + shopLinkAttributes(gift) + '>' + body + '<span class="sr-only">(새 창)</span></a></li>';
     }
 
-    function alternatives(gifts) {
+    // 원픽에 고지가 없을 때만 후보 아래에 고지를 답니다.
+    function alternatives(gifts, picked) {
         if (!gifts.length) {
             return '';
         }
         return '<section class="alternatives">' +
             '<h2 class="alternatives__title">함께 고민해보기 좋은 후보</h2>' +
             '<ul class="alternatives__list">' + gifts.map(alternativeItem).join('') + '</ul>' +
+            notice(!(picked && SHOP.isAffiliate(picked)) && gifts.some(SHOP.isAffiliate)) +
         '</section>';
     }
 
@@ -217,7 +251,7 @@
                     pickedProductId: saved.pickedProductId,
                     budget: session.budget,
                     limit: ALTERNATIVE_MAX
-                })) +
+                }), picked) +
                 nextLinks()
         );
     }
@@ -230,22 +264,32 @@
             renderReport(DEMO(demo[1]));
             return;
         }
-        var id = currentId();
-        if (!id) {
+        var here = parseRoute();
+        if (!here.id) {
             renderNotFound();
             return;
         }
+        if (!here.key) {
+            renderLocked();
+            return;
+        }
         renderMessage('리포트를 불러오고 있어요');
-        SESSION.get(id).then(function (session) {
-            if (currentId() === id) {
+        SESSION.getReport(here.id, here.key).then(function (session) {
+            // 리포트를 연 브라우저도 만든 사람으로 기억합니다. 여기서 테스트 링크를 눌러도 리포트가 열립니다.
+            if (!SESSION.findKey(here.id)) {
+                SESSION.remember({ id: here.id, reportKey: here.key, to: session.to, budget: session.budget, createdAt: session.createdAt });
+            }
+            if (isCurrent(here)) {
                 renderReport(session);
             }
         }).catch(function (error) {
-            if (currentId() !== id) {
+            if (!isCurrent(here)) {
                 return;
             }
             if (error.status === 404) {
                 renderNotFound();
+            } else if (error.status === 403) {
+                renderLocked();
             } else {
                 renderMessage('리포트를 불러오지 못했어요', '연결 상태를 확인하고 다시 시도해 주세요.',
                     '<button type="button" class="button button--navy" data-action="reload">다시 불러오기</button>');
@@ -255,10 +299,10 @@
 
     // 대기 화면을 그대로 둔 채 상태만 확인합니다.
     function refresh(button) {
-        var id = currentId();
+        var here = parseRoute();
         button.disabled = true;
-        SESSION.get(id).then(function (session) {
-            if (currentId() !== id) {
+        SESSION.getReport(here.id, here.key).then(function (session) {
+            if (!isCurrent(here)) {
                 return;
             }
             if (session.status === 'completed') {
@@ -274,7 +318,7 @@
     }
 
     function copyLink() {
-        var link = SESSION.shareUrl(currentId());
+        var link = SESSION.shareUrl(parseRoute().id);
         var askToCopy = function () {
             window.prompt('자동으로 복사하지 못했어요. 아래 주소를 복사해 주세요.', link);
         };

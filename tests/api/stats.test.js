@@ -20,6 +20,7 @@ async function call(handler, req) {
         json(body) { this.body = JSON.parse(JSON.stringify(body)); return this; }
     };
     req.query ??= {};
+    req.headers ??= {};
     await handler(req, res);
     return res;
 }
